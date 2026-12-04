@@ -8,7 +8,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const phases: CertPhase[] = ['now', 'next', 'later'];
+// Leere Etappen nicht zeigen; bleibt nur eine, fallen Ueberschrift und Spalten weg
+const phases = (['now', 'next', 'later'] as CertPhase[]).filter((ph) => certificates.some((c) => c.phase === ph));
+const single = phases.length === 1;
 const statusLabel = {
   planned: t('certs.planned'),
   learning: t('certs.learning'),
@@ -24,10 +26,10 @@ const done = certificates.filter((c) => c.status === 'done').length;
     <p class="lede" data-reveal style="--i:1">{t('certs.lede')}</p>
     <p class="count mono" data-reveal style="--i:2">{done} / {certificates.length} {t('certs.count')}</p>
   </div>
-  <div class="phases">
+  <div class:list={['phases', { single }]}>
     {phases.map((ph, i) => (
-      <section class="phase" data-reveal style={`--i:${i}`} aria-labelledby={`certs-${ph}`}>
-        <h3 id={`certs-${ph}`}>{t(`certs.phase.${ph}` as UiKey)}</h3>
+      <section class="phase" data-reveal style={`--i:${i}`} aria-labelledby={single ? undefined : `certs-${ph}`}>
+        {!single && <h3 id={`certs-${ph}`}>{t(`certs.phase.${ph}` as UiKey)}</h3>}
         <ul>
           {certificates.filter((c) => c.phase === ph).map((c) => (
             <li class:list={['cert', `is-${c.status}`]}>
@@ -65,6 +67,8 @@ const done = certificates.filter((c) => c.status === 'done').length;
     border-bottom: 1px solid var(--border);
   }
   .phase ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .phases.single { grid-template-columns: 1fr; }
+  .single .phase ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
   .cert {
     position: relative;
     border: 1px solid var(--border-soft);

@@ -86,7 +86,7 @@ const en: Record<keyof typeof de, string> = {
   'coding.note': 'Everything else I build with AI agents, see below.',
   'certs.kicker': 'Learning path',
   'certs.title': 'Certificates',
-  'certs.lede': 'I am getting the hands-on AI work I do officially certified, one exam at a time. This list is honest about what is planned, in progress and done.',
+  'certs.lede': 'I am getting the hands-on AI work I do officially certified, one course at a time. Each one links to its credential.',
   'certs.count': 'completed',
   'certs.planned': 'planned',
   'certs.learning': 'in progress',

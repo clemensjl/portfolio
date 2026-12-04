@@ -9,7 +9,7 @@ category: agent-labs
 order: 3
 featured: true
 flagship: 1
-variant: right
+variant: stage
 preview: agent-deck
 facts:
   - { value: "4.4.4", label: "aktuelle Version" }

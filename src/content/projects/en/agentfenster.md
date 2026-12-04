@@ -11,7 +11,7 @@ category: agent-labs
 order: 5
 featured: false
 flagship: 2
-variant: left
+variant: stage
 preview: agentfenster
 facts:
   - { value: "2,700", label: "commits" }

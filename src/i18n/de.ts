@@ -84,7 +84,7 @@ export default {
   'coding.note': 'Alles Weitere baue ich mit KI-Agenten, siehe unten.',
   'certs.kicker': 'Lernpfad',
   'certs.title': 'Zertifikate',
-  'certs.lede': 'Was ich mit KI praktisch mache, lasse ich nach und nach offiziell prüfen. Hier steht ehrlich, was geplant, in Arbeit und abgeschlossen ist.',
+  'certs.lede': 'Was ich mit KI praktisch mache, lasse ich nach und nach offiziell prüfen. Jeder Kurs ist mit seinem Nachweis verlinkt.',
   'certs.count': 'abgeschlossen',
   'certs.planned': 'geplant',
   'certs.learning': 'in Arbeit',
