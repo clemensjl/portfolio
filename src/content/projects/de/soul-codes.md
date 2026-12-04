@@ -18,12 +18,12 @@ facts:
 story:
   - title: "Vier Angaben, acht Systeme"
     text: "Name, Geburtsdatum, Uhrzeit und Ort genügen. Daraus rechnet die App Human Design, Numerologie, Astrologie, Astrocartographie, chinesische Metaphysik, Kabbala, Maya und das keltische Baumhoroskop."
-  - title: "Das Geburtschart, im Browser berechnet"
-    text: "Die Planetenpositionen entstehen direkt auf dem Gerät, ohne dass Geburtsdaten verschickt werden. Ein Tipp auf ein Symbol oder ein Haus erklärt, worum es dort geht."
+  - title: "Acht Systeme in einer App"
+    text: "Numerologie, chinesische Metaphysik, Astrologie, Human Design, Kabbala, Nine Star Ki, Maya und Astrocartographie stehen nebeneinander, jedes mit eigenem Bereich in der Auswertung."
   - title: "Die eigenen Linien auf der Weltkarte"
     text: "Die Astrocartographie legt für jeden Planeten MC, IC, AC und DC über die Karte, markiert den Geburtsort und zeigt, wo sich mehrere Linien kreuzen."
-  - title: "Eine Auswertung, fünf Sprachen"
-    text: "Deutsch, Englisch, Spanisch, Portugiesisch und Französisch lassen sich jederzeit umschalten, samt allen Deutungstexten."
+  - title: "Ein Bauplan fürs eigene Business"
+    text: "Aus der Auswertung werden konkrete Hinweise: wie man am besten arbeitet, wann ein Launch passt, welche Tage Rückenwind haben und wo auf der Welt die eigenen Linien verlaufen. Gerechnet wird im Browser, die Geburtsdaten bleiben auf dem Gerät, in fünf Sprachen."
 ---
 
 Die Soul Codes App ist das Produkt von Elite Leaders: eine Beratungs-App, die aus wenigen Geburtsangaben einen ausführlichen Report über acht Systeme erstellt. Seit dem Start am 15. September 2026 läuft sie auf soulcodes.app, der Zugang wird in Paketen über Digistore24 verkauft.
