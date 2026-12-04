@@ -39,7 +39,7 @@ export const timeline: { when: Record<Lang, string>; title: Record<Lang, string>
   {
     when: { de: 'Juli 2026', en: 'July 2026' },
     title: { de: 'Praktikum bei der Informatik Werkstatt', en: 'Internship at Informatik Werkstatt' },
-    text: { de: 'Zwei Monate lang das Social Media übernommen: Videos und Posts erstellt, dazu Einblick in die Workshops und dort mitgemacht. Von Mai bis Ende August parallel wieder Verkäufer bei G&D Gelato.', en: 'Two months running their social media, making videos and posts. I also got a look inside their workshops and joined in. From May to the end of August I was back selling ice cream at G&D Gelato as well.' },
+    text: { de: 'Einen Monat lang das Social Media übernommen: Videos und Posts erstellt, dazu Einblick in die Workshops und dort mitgemacht. Von Mai bis Ende August parallel wieder Verkäufer bei G&D Gelato.', en: 'A month running their social media, making videos and posts. I also got a look inside their workshops and joined in. From May to the end of August I was back selling ice cream at G&D Gelato as well.' },
   },
   {
     when: { de: 'August 2026', en: 'August 2026' },
