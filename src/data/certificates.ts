@@ -22,7 +22,7 @@ export const certificates: Certificate[] = [
     issuer: 'Anthropic Academy',
     url: 'https://anthropic.skilljar.com/ai-fluency-framework-foundations',
     phase: 'now',
-    status: 'planned',
+    status: 'done',
     topic: { de: 'Mit KI sinnvoll und verantwortungsvoll arbeiten', en: 'Working with AI effectively and responsibly' },
   },
   {

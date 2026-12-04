@@ -12,7 +12,7 @@ flagship: 1
 variant: right
 preview: agent-deck
 facts:
-  - { value: "4.4.2", label: "current version" }
+  - { value: "4.4.4", label: "current version" }
   - { value: "6", label: "coding agents" }
 story:
   - title: "One cockpit for every session"
@@ -35,4 +35,6 @@ Version 3.4 added a master mode. One session gets the master role and can list o
 
 Since version 4.4 you choose the model and reasoning effort at launch, pulled live from whatever the CLI currently offers. Agent Deck also updates outdated agent CLIs when it starts.
 
-The source code is private. The installer and update metadata live in a public release repository. Current version: 4.4.2.
+Version 4.4.4 adds the board: tasks sit as cards in the columns To do, Next, Working, Open and Done. A master session hands the cards to free sessions or starts new ones, and each card moves on by itself once its session starts, asks a question or finishes. The usage display now covers every account, even without a running session.
+
+The source code is private. The installer and update metadata live in a public release repository. Current version: 4.4.4.

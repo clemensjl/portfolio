@@ -15,4 +15,6 @@ The core is the cryptography: Argon2id for key derivation, XChaCha20-Poly1305 fo
 
 Around that sits a monorepo: a PWA as the web interface, a desktop app built with Tauri, and a browser extension for Chrome and Firefox that only fills in a login after an explicit command and an exact origin check. There is also a generator for passwords and passphrases and a built-in TOTP/HOTP authenticator. Backups are signed with HMAC, and unsigned ones are rejected.
 
-The project deliberately does not call itself 1.0. Native passkey providers, mobile clients, sharing and recovery are listed as open release gates in the feature matrix, and without an independent security audit, OpenPass should not hold the only copy of real credentials. Until then it stays a learning project that runs locally. Nothing has been published yet.
+Since November there is an Android client with sync and autofill, a first passkey core that also runs as an experimental passkey provider in the browser extension, and encrypted backups with a verified restore.
+
+The project deliberately does not call itself 1.0 and sits at 0.1.0-alpha.1. Sharing and a finished passkey provider are still missing, and without an independent security audit, OpenPass should not hold the only copy of real credentials. Until then it stays a learning project that runs locally. Nothing has been published yet.

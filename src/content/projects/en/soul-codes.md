@@ -33,3 +33,5 @@ The reading itself is one very large web file that does all the calculations in 
 I work on the app and the server as part of the team. My work includes the Spanish, Portuguese and French versions with all interpretation banks, fixes to the astrocartography map, and the search engine setup for the landing page with structured data, a sitemap and IndexNow.
 
 In late October I redesigned the app interface over five rounds: the input form, the report, the language picker and the add-on modules. I also made a chapter-style PDF report with a cover page and a divider page for each system, plus a new app icon.
+
+The app kept growing in November. Sophia, an AI assistant, answers questions about your own reading in all five languages, with a fixed cost limit per account and day. New sections followed: a daily numerology view, a planner with a monthly chart, a name finder, a partner comparison and a business suite for course participants.

@@ -13,7 +13,7 @@ const en: Record<keyof typeof de, string> = {
   'hero.ctaGithub': 'GitHub',
   'hero.ctaEmail': 'Email me',
   'hero.sub':
-    'Student at HTL Mössingerstraße, a technical school in Klagenfurt, Austria. I build tools for AI agents and Windows, plus two apps with Racep Labs.',
+    'Student at HTL Mössingerstraße, a technical school in Klagenfurt, Austria. I build tools for AI agents, Windows utilities and a lot more.',
   'home.caseStudy': 'Project page',
   'home.ventureMore': 'More about Racep Labs',
   'home.moreTitle': 'More projects',
@@ -40,6 +40,8 @@ const en: Record<keyof typeof de, string> = {
   'projects.role': 'Role',
   'projects.stack': 'Stack',
   'projects.backToOverview': 'Back to all projects',
+  'projects.cat.games': 'Games',
+  'projects.cat.games.lede': 'Built as a team with Philipp and Raphael.',
   'projects.cat.agent-labs': 'Agent Labs',
   'projects.cat.agent-labs.lede': 'Tools for coding agents, built with Philipp and Raphael.',
   'projects.cat.claude-skills': 'Claude Skills',

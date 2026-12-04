@@ -26,7 +26,7 @@ const projects = (await getCollection('projects', ofLang)).sort(
 const ventures = (await getCollection('ventures', ofLang)).sort((a, b) => a.data.order - b.data.order);
 
 // Reihenfolge der Rubriken; Racep Labs kommt aus der ventures-Collection.
-const order = ['agent-labs', 'claude-skills', 'racep-labs', 'client', 'apps', 'experiments'] as const;
+const order = ['games', 'agent-labs', 'claude-skills', 'racep-labs', 'client', 'apps', 'experiments'] as const;
 const groups = order
   .map((cat) => ({ cat, items: cat === 'racep-labs' ? [] : projects.filter((p) => p.data.category === cat) }))
   .filter((g) => g.cat === 'racep-labs' ? ventures.length > 0 : g.items.length > 0);

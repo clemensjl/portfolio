@@ -10,7 +10,7 @@ flagship: 5
 variant: left
 preview: lifemate
 facts:
-  - { value: "121", label: "commits" }
+  - { value: "122", label: "commits" }
   - { value: "2", label: "frontends, one codebase" }
 story:
   - title: "Your whole day on one dashboard"

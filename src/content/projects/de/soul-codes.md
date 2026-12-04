@@ -33,3 +33,5 @@ Die Auswertung selbst ist eine einzige, sehr große Web-Datei, die alles im Brow
 Ich arbeite im Team mit an der App und am Server. Von mir stammen unter anderem die spanische, portugiesische und französische Fassung mit allen Deutungsbanken, Korrekturen an der Astrocartographie-Karte und die Suchmaschinen-Anbindung der Startseite mit strukturierten Daten, Sitemap und IndexNow.
 
 Ende Oktober habe ich die Oberfläche der App in fünf Runden neu gestaltet: Eingabeformular, Bericht, Sprachwahl und Zusatzmodule, dazu ein PDF-Report im Kapitel-Stil mit Deckblatt und einer Trennseite pro System sowie ein neues App-Icon.
+
+Im November ist die App weiter gewachsen: Sophia, eine KI-Assistentin, beantwortet Fragen zur eigenen Auswertung in jeder der fünf Sprachen, mit einer festen Kostengrenze pro Konto und Tag. Dazu kamen ein täglicher Numerologie-Bereich, ein Planer mit Monatschart, ein Namensgeber, ein Partner-Vergleich und eine Business Suite für Kursteilnehmer.

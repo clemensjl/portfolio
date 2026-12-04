@@ -11,7 +11,7 @@ export default {
   'hero.ctaGithub': 'GitHub',
   'hero.ctaEmail': 'E-Mail schreiben',
   'hero.sub':
-    'Schüler an der HTL Klagenfurt. Ich baue Werkzeuge für KI-Agenten, Windows-Tools und mit Racep Labs zwei Apps.',
+    'Schüler an der HTL Mössingerstraße. Ich baue Werkzeuge für KI-Agenten, Windows-Tools und vieles mehr.',
   'home.caseStudy': 'Projektseite',
   'home.ventureMore': 'Mehr zu Racep Labs',
   'home.moreTitle': 'Weitere Projekte',
@@ -38,6 +38,8 @@ export default {
   'projects.role': 'Rolle',
   'projects.stack': 'Stack',
   'projects.backToOverview': 'Zurück zur Übersicht',
+  'projects.cat.games': 'Spiele',
+  'projects.cat.games.lede': 'Im Team mit Philipp und Raphael gebaut.',
   'projects.cat.agent-labs': 'Agent Labs',
   'projects.cat.agent-labs.lede': 'Werkzeuge für Coding-Agenten, gebaut mit Philipp und Raphael.',
   'projects.cat.claude-skills': 'Claude Skills',

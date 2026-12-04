@@ -12,7 +12,7 @@ flagship: 1
 variant: right
 preview: agent-deck
 facts:
-  - { value: "4.4.2", label: "aktuelle Version" }
+  - { value: "4.4.4", label: "aktuelle Version" }
   - { value: "6", label: "Coding-Agenten" }
 story:
   - title: "Ein Cockpit für alle Sessions"
@@ -35,4 +35,6 @@ Seit Version 3.4 gibt es den Master-Modus: Eine Session bekommt die Rolle Master
 
 Mit Version 4.4 wählt man Modell und Denkaufwand direkt beim Start, live aus dem, was die jeweilige CLI gerade anbietet. Veraltete Agent-CLIs aktualisiert Agent Deck beim Start selbst.
 
-Der Quellcode ist privat; der Installer und die Update-Metadaten liegen in einem öffentlichen Release-Repo. Aktuell bei Version 4.4.2.
+Version 4.4.4 bringt das Board: Aufgaben stehen als Zettel in den Spalten To do, Als Nächstes, Arbeitet, Offen und Fertig. Ein Master verteilt die Zettel selbst an freie Sessions oder startet neue, und die Phase wandert mit, sobald eine Session loslegt, nachfragt oder fertig ist. Die Kontingent-Anzeige zeigt jetzt alle Konten, auch ohne laufende Session.
+
+Der Quellcode ist privat; der Installer und die Update-Metadaten liegen in einem öffentlichen Release-Repo. Aktuell bei Version 4.4.4.

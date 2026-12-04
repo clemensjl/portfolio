@@ -15,4 +15,6 @@ Der Kern ist die Kryptografie: Argon2id für die Schlüsselableitung, XChaCha20-
 
 Drumherum liegt ein Monorepo: eine PWA als Weboberfläche, eine Desktop-App über Tauri, eine Browser-Erweiterung für Chrome und Firefox, die nur nach ausdrücklichem Befehl und exakter Origin-Prüfung ausfüllt, dazu Generator für Passwörter und Passphrasen sowie ein eingebauter TOTP/HOTP-Authenticator. Backups sind HMAC-signiert, unsignierte werden abgelehnt.
 
-Das Projekt nennt sich bewusst nicht 1.0. Native Passkey-Provider, mobile Clients, Sharing und Wiederherstellung stehen als offene Freigabestufen in der Feature-Matrix, und ohne unabhängiges Sicherheitsaudit sollte OpenPass nicht die einzige Kopie echter Zugangsdaten sein. Bis dahin bleibt es ein Lernprojekt, das lokal läuft; nichts davon ist bisher veröffentlicht.
+Seit November gibt es einen Android-Client mit Sync und Autofill, einen ersten Passkey-Kern, der auch in der Browser-Erweiterung als experimenteller Passkey-Anbieter läuft, und verschlüsselte Backups mit geprüfter Wiederherstellung.
+
+Das Projekt nennt sich bewusst nicht 1.0 und steht bei 0.1.0-alpha.1. Sharing und ein fertiger Passkey-Anbieter fehlen noch, und ohne unabhängiges Sicherheitsaudit sollte OpenPass nicht die einzige Kopie echter Zugangsdaten sein. Bis dahin bleibt es ein Lernprojekt, das lokal läuft; nichts davon ist bisher veröffentlicht.

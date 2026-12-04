@@ -6,7 +6,7 @@ import type { Lang } from '../i18n';
 // working = baue gerade, waiting = wartet auf etwas (Freigabe, Umzug, Pruefung), done = zuletzt fertig
 export type SessionState = 'working' | 'waiting' | 'done';
 
-export const nowUpdated = '2026-11-15';
+export const nowUpdated = '2026-12-04';
 
 export interface Session {
   title: string;
@@ -17,12 +17,12 @@ export interface Session {
 
 export const sessions: Session[] = [
   {
-    title: 'Perfect Tracking',
-    href: 'projects/perfect-tracking/',
+    title: 'MX Royale',
+    href: '#mx-royale',
     state: 'working',
     log: {
-      de: ['Kalorien zählen mit österreichischen Lebensmitteln', 'Neuer Look: Tagesziel als Halbkreis, Gewicht auf einem Lineal', 'Barcode-Scan, eigene Rezepte und Freunde sind schon drin'],
-      en: ['Calorie tracking with Austrian food', 'New look: your daily goal as a half circle, weight on a ruler', 'Barcode scanning, your own recipes and friends are already in'],
+      de: ['Motocross im Browser, jetzt auch auf CrazyGames', 'Neues Logo mit Krone', 'Rangliste direkt im Menü'],
+      en: ['Motocross in the browser, now on CrazyGames too', 'New logo with a crown', 'Leaderboard right in the menu'],
     },
   },
   {
@@ -30,17 +30,8 @@ export const sessions: Session[] = [
     href: '#agent-deck',
     state: 'working',
     log: {
-      de: ['Version 4.4.2 ist da', 'Das KI-Modell wählst du jetzt direkt beim Start', 'Die nächste Version ist in Arbeit'],
-      en: ['Version 4.4.2 is out', 'You now pick the AI model right at launch', 'The next version is in the works'],
-    },
-  },
-  {
-    title: 'Iris RGB',
-    href: 'projects/iris-rgb/',
-    state: 'working',
-    log: {
-      de: ['RGB-Licht für Windows, ohne Konto und ohne Werbung', 'Läuft schon auf dem ersten echten PC'],
-      en: ['RGB lighting for Windows, no account and no ads', 'Already running on the first real PC'],
+      de: ['Version 4.4.4 ist da', 'Neu: ein Board, auf dem Aufgaben von selbst zu den Sessions wandern', 'Die nächste Version ist in Arbeit'],
+      en: ['Version 4.4.4 is out', 'New: a board that hands tasks to sessions on its own', 'The next version is in the works'],
     },
   },
   {
@@ -48,8 +39,8 @@ export const sessions: Session[] = [
     href: 'projects/hengst-client/',
     state: 'working',
     log: {
-      de: ['Ein eigener Minecraft-Launcher', 'Lädt schon jede Spielversion herunter'],
-      en: ['My own Minecraft launcher', 'Already downloads any game version'],
+      de: ['Ein eigener Minecraft-Launcher', 'Desktop-App mit Mods und Modpacks steht', 'Jetzt geht es um mehr FPS'],
+      en: ['My own Minecraft launcher', 'Desktop app with mods and modpacks is in place', 'Now it is all about more FPS'],
     },
   },
   {
@@ -57,8 +48,8 @@ export const sessions: Session[] = [
     href: '#soul-codes',
     state: 'done',
     log: {
-      de: ['Neue Oberfläche ist live', 'Der PDF-Bericht ist jetzt in Kapitel gegliedert'],
-      en: ['The new design is live', 'The PDF report now comes in chapters'],
+      de: ['Sophia beantwortet Fragen zur eigenen Auswertung', 'Neu: Planer mit Monatschart und Namensgeber'],
+      en: ['Sophia answers questions about your own reading', 'New: a planner with a monthly chart and a name finder'],
     },
   },
   {
@@ -66,8 +57,8 @@ export const sessions: Session[] = [
     href: '#zertifikate',
     state: 'done',
     log: {
-      de: ['Vier Kurse bestanden', 'Zuletzt: Claude Code in Action'],
-      en: ['Passed four courses', 'Latest: Claude Code in Action'],
+      de: ['Fünf Kurse bestanden', 'Zuletzt: AI Fluency'],
+      en: ['Passed five courses', 'Latest: AI Fluency'],
     },
   },
 ];

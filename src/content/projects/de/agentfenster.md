@@ -14,7 +14,7 @@ flagship: 2
 variant: left
 preview: agentfenster
 facts:
-  - { value: "2.400", label: "Commits" }
+  - { value: "2.700", label: "Commits" }
   - { value: "13", label: "MCP-Werkzeuge" }
   - { value: "16", label: "Desktops maximal parallel" }
 story:
