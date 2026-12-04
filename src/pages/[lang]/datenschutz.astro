@@ -1,0 +1,188 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { useTranslations, langStaticPaths, type Lang } from '../../i18n';
+import { LEGAL_READY, LEGAL_STAND, WOHNORT } from '../../data/legal';
+
+// Funktionsform, kein Arrow (Astro-5-Build). Ohne Wohnort wird die Seite nicht gebaut.
+export function getStaticPaths() {
+  return LEGAL_READY ? langStaticPaths() : [];
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+type Section = { h: string; p: string[] };
+
+// OFFEN (vor Livegang klaeren): Speicherdauer der Vercel-Logs, Sitz und Uebermittlungsgrundlage von proxycheck.io und ipapi.is.
+const sections: Record<Lang, Section[]> = {
+  de: [
+    {
+      h: '1. Verantwortlicher',
+      p: [
+        `Verantwortlich für die Datenverarbeitung auf dieser Website ist Clemens Jele, ${WOHNORT}, Österreich, E-Mail: <a href="mailto:clemens@jele.at">clemens@jele.at</a>. Einen Datenschutzbeauftragten gibt es nicht.`,
+      ],
+    },
+    {
+      h: '2. Überblick',
+      p: [
+        'Diese Website setzt keine Cookies, speichert nichts im Browser (kein localStorage) und verwendet keine Analyse- oder Werbedienste. Schriften werden von dieser Website selbst ausgeliefert, nicht von Fremdservern. Personenbezogene Daten entstehen nur bei den unten beschriebenen Vorgängen.',
+      ],
+    },
+    {
+      h: '3. Hosting und Server-Logfiles',
+      p: [
+        'Die Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, gehostet. Beim Aufruf verarbeitet der Server technisch notwendige Daten, darunter die IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, die übertragene Datenmenge und Browser-Angaben (User-Agent).',
+        'Zweck: Auslieferung der Website, Betriebssicherheit und Abwehr von Missbrauch. Rechtsgrundlage: Art 6 Abs 1 lit f DSGVO. Das berechtigte Interesse liegt im sicheren und stabilen Betrieb der Website. Die Daten werden nur so lange gespeichert, wie es dafür erforderlich ist; die Dauer richtet sich nach den Einstellungen des Anbieters.',
+        'Mit Vercel besteht ein Auftragsverarbeitungsvertrag (Art 28 DSGVO). Da Vercel seinen Sitz in den USA hat, liegt eine Übermittlung in ein Drittland vor. Grundlage ist der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art 45 DSGVO).',
+      ],
+    },
+    {
+      h: '4. Kontakt per E-Mail',
+      p: [
+        'Wenn Sie mir schreiben, verarbeite ich Ihre E-Mail-Adresse, den Inhalt der Nachricht und die Zeit des Eingangs, um Ihre Anfrage zu beantworten. Rechtsgrundlage: Art 6 Abs 1 lit f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen), bei Anbahnung eines Vertrags Art 6 Abs 1 lit b DSGVO. Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine weitere Kommunikation zu erwarten ist. Eine Weitergabe erfolgt nicht.',
+      ],
+    },
+    {
+      h: '5. Telefonnummer abrufen („Telefon und WhatsApp anzeigen“)',
+      p: [
+        'Meine Telefonnummer steht nicht im Seitentext. Sie wird erst nach einem Klick auf „Telefon und WhatsApp anzeigen“ ausgegeben, um sie vor automatisiertem Auslesen und Missbrauch zu schützen. Dabei ruft Ihr Browser die Funktion /api/kontakt auf. Diese prüft, ob die Anfrage von einem Programm stammt (anhand von User-Agent und Browser-Kopfzeilen), und sendet Ihre IP-Adresse zur Prüfung auf VPN-, Proxy- und Rechenzentrums-Netze an zwei Dienste: proxycheck.io und ipapi.is. Bei auffälligem Ergebnis oder wenn die Prüfung nicht möglich ist, wird die Nummer nicht ausgegeben.',
+        'Zweck: Schutz meiner Telefonnummer vor Missbrauch, Belästigung und Massenabfrage. Rechtsgrundlage: Art 6 Abs 1 lit f DSGVO. Das berechtigte Interesse ist der Schutz meiner Privatsphäre als Betreiber, insbesondere weil die Nummer öffentlich abrufbar wäre. Die Prüfung findet nur nach Ihrem aktiven Klick statt. Diese Website speichert Ihre IP-Adresse dafür nicht; die beiden Dienste verarbeiten sie nach ihren eigenen Datenschutzbestimmungen. Die Entscheidung erfolgt automatisiert, hat aber keine rechtliche Wirkung für Sie: Sie können mich weiterhin per E-Mail erreichen.',
+        'Die Dienste werden von Anbietern außerhalb Österreichs betrieben, eine Übermittlung in Drittländer kann daher nicht ausgeschlossen werden.',
+      ],
+    },
+    {
+      h: '6. WhatsApp-Link',
+      p: [
+        'Nach der Freigabe der Nummer erscheint ein Link auf wa.me (WhatsApp, Meta Platforms Ireland Ltd., Dublin). Erst wenn Sie ihn anklicken, wird eine Verbindung zu WhatsApp hergestellt; ab dann gilt dessen Datenschutzerklärung. Vorher werden keine Daten an WhatsApp übertragen.',
+      ],
+    },
+    {
+      h: '7. Links auf andere Websites',
+      p: [
+        'Links auf GitHub, LinkedIn, X und andere Seiten sind reine Verweise. Beim Anklicken verlassen Sie diese Website; für die Datenverarbeitung dort ist der jeweilige Betreiber verantwortlich.',
+      ],
+    },
+    {
+      h: '8. Empfänger',
+      p: [
+        'Empfänger sind Vercel (Hosting, Auftragsverarbeiter) sowie proxycheck.io und ipapi.is (nur bei der Prüfung nach Abschnitt 5). Darüber hinaus gebe ich keine Daten weiter.',
+      ],
+    },
+    {
+      h: '9. Erforderlichkeit und automatisierte Entscheidungen',
+      p: [
+        'Die Verarbeitung der Server-Logfiles ist für die Nutzung der Website technisch erforderlich. Alle anderen Angaben machen Sie freiwillig; ohne sie kann ich aber etwa eine Anfrage nicht beantworten. Profiling oder eine automatisierte Entscheidung mit rechtlicher Wirkung findet nicht statt.',
+      ],
+    },
+    {
+      h: '10. Ihre Rechte',
+      p: [
+        'Ihnen stehen die Rechte auf Auskunft (Art 15 DSGVO), Berichtigung (Art 16), Löschung (Art 17), Einschränkung der Verarbeitung (Art 18), Datenübertragbarkeit (Art 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art 21) zu. Eine Nachricht an <a href="mailto:clemens@jele.at">clemens@jele.at</a> genügt.',
+        'Sie können sich außerdem bei der Aufsichtsbehörde beschweren. Zuständig ist in Österreich die Datenschutzbehörde, Barichgasse 40–42, 1030 Wien, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.',
+      ],
+    },
+    {
+      h: '11. Änderungen',
+      p: ['Ich passe diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.'],
+    },
+  ],
+  en: [
+    {
+      h: '1. Controller',
+      p: [
+        `The controller for data processing on this website is Clemens Jele, ${WOHNORT}, Austria, email: <a href="mailto:clemens@jele.at">clemens@jele.at</a>. There is no data protection officer.`,
+      ],
+    },
+    {
+      h: '2. Overview',
+      p: [
+        'This website sets no cookies, stores nothing in your browser (no localStorage) and uses no analytics or advertising services. Fonts are served by this website itself, not by third-party servers. Personal data arises only in the cases described below.',
+      ],
+    },
+    {
+      h: '3. Hosting and server log files',
+      p: [
+        'The website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. When you visit, the server processes technically necessary data, including your IP address, date and time, the page requested, the amount of data transferred and browser information (user agent).',
+        'Purpose: delivering the website, operational security and preventing abuse. Legal basis: Art 6(1)(f) GDPR. The legitimate interest is the secure and stable operation of the website. Data is kept only as long as necessary for this; the retention period depends on the provider\'s settings.',
+        'A data processing agreement with Vercel is in place (Art 28 GDPR). As Vercel is based in the USA, this is a transfer to a third country. The basis is the European Commission\'s adequacy decision on the EU-US Data Privacy Framework (Art 45 GDPR).',
+      ],
+    },
+    {
+      h: '4. Contact by email',
+      p: [
+        'If you write to me, I process your email address, the content of your message and the time it arrived in order to answer you. Legal basis: Art 6(1)(f) GDPR (legitimate interest in answering enquiries), or Art 6(1)(b) GDPR if a contract is being prepared. The data is deleted once the enquiry is settled and no further communication is expected. It is not passed on.',
+      ],
+    },
+    {
+      h: '5. Retrieving the phone number ("Show phone and WhatsApp")',
+      p: [
+        'My phone number is not part of the page text. It is only returned after you click "Show phone and WhatsApp", to protect it from automated scraping and misuse. Your browser then calls the function /api/kontakt. It checks whether the request comes from a program (based on user agent and browser headers) and sends your IP address to two services to check for VPN, proxy and data-centre networks: proxycheck.io and ipapi.is. If the result is suspicious, or the check cannot be done, the number is not returned.',
+        'Purpose: protecting my phone number from misuse, harassment and bulk retrieval. Legal basis: Art 6(1)(f) GDPR. The legitimate interest is the protection of my privacy as the site owner, since the number would otherwise be publicly retrievable. The check only takes place after your active click. This website does not store your IP address for it; the two services process it under their own privacy terms. The decision is automated but has no legal effect on you: you can still reach me by email.',
+        'The services are operated by providers outside Austria, so a transfer to third countries cannot be ruled out.',
+      ],
+    },
+    {
+      h: '6. WhatsApp link',
+      p: [
+        'Once the number is released, a link to wa.me (WhatsApp, Meta Platforms Ireland Ltd., Dublin) appears. A connection to WhatsApp is only made when you click it; from then on WhatsApp\'s privacy policy applies. No data is sent to WhatsApp beforehand.',
+      ],
+    },
+    {
+      h: '7. Links to other websites',
+      p: [
+        'Links to GitHub, LinkedIn, X and other sites are plain links. When you click them you leave this website; the respective operator is responsible for data processing there.',
+      ],
+    },
+    {
+      h: '8. Recipients',
+      p: [
+        'Recipients are Vercel (hosting, processor) and proxycheck.io and ipapi.is (only for the check in section 5). I do not pass data on beyond that.',
+      ],
+    },
+    {
+      h: '9. Necessity and automated decisions',
+      p: [
+        'Processing server log files is technically necessary to use the website. All other information is provided voluntarily; without it I cannot, for example, answer an enquiry. There is no profiling and no automated decision with legal effect.',
+      ],
+    },
+    {
+      h: '10. Your rights',
+      p: [
+        'You have the rights of access (Art 15 GDPR), rectification (Art 16), erasure (Art 17), restriction of processing (Art 18), data portability (Art 20) and objection to processing based on legitimate interests (Art 21). A message to <a href="mailto:clemens@jele.at">clemens@jele.at</a> is enough.',
+        'You can also lodge a complaint with the supervisory authority. In Austria this is the Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.',
+      ],
+    },
+    {
+      h: '11. Changes',
+      p: ['I update this policy when the website or the law changes. The version published here applies.'],
+    },
+  ],
+};
+---
+
+<Base lang={lang} title={`${t('legal.datenschutz.title')} | Clemens Jele`} description={t('legal.datenschutz.description')} path="/datenschutz/">
+  <Header lang={lang} path="/datenschutz/" />
+  <main id="main" class="container legal">
+    <Fragment set:html={"<!-- ENTWURF – juristisch nicht freigegeben -->"} />
+    <h1>{t('legal.datenschutz.title')}</h1>
+    {sections[lang].map((s) => (
+      <section>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => <p set:html={p} />)}
+      </section>
+    ))}
+    <p class="stand">{t('legal.stand')}: {LEGAL_STAND}</p>
+  </main>
+  <Footer lang={lang} path="/datenschutz/" />
+</Base>
+
+<style>
+  .legal { max-width: 46rem; padding-block: clamp(3rem, 8vh, 6rem) 3rem; }
+  h1 { margin-bottom: 1.5rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+  p { color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
+  :global(.legal a) { text-decoration: underline; text-underline-offset: 0.15em; }
+  .stand { margin-top: 2.5rem; color: var(--muted); font-size: 0.9rem; }
+</style>

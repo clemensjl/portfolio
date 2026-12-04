@@ -14,17 +14,22 @@ const items = [
   { href: `/${lang}/#work`, label: t('nav.projects'), match: undefined },
   { href: `/${lang}/startup/`, label: t('nav.startup'), match: `/${lang}/startup/` },
   { href: `/${lang}/about/`, label: t('nav.about'), match: `/${lang}/about/` },
+  // Anker setzt about.astro (#lebenslauf bzw. #cv), der Kontaktblock liegt im Footer der Startseite
+  { href: `/${lang}/about/#${lang === 'de' ? 'lebenslauf' : 'cv'}`, label: t('nav.cv'), match: undefined },
+  { href: `/${lang}/#kontakt`, label: t('nav.contact'), match: undefined },
 ];
+const navLabel = lang === 'de' ? 'Hauptnavigation' : 'Main navigation';
+const menuLabel = lang === 'de' ? 'Menü' : 'Menu';
 const current = Astro.url.pathname;
 ---
 
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href={`/${lang}/`} aria-label="Clemens Jele">
+    <a class="brand" href={`/${lang}/`}>
       <span class="mark" aria-hidden="true">CJ</span>
       <span class="name">Clemens Jele</span>
     </a>
-    <nav aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
+    <nav class="main" aria-label={navLabel}>
       {items.map((item) => (
         <a href={item.href} aria-current={item.match && current.startsWith(item.match) ? 'page' : undefined}>
           {item.label}
@@ -34,9 +39,32 @@ const current = Astro.url.pathname;
     <div class="end">
       <LangSwitch lang={lang} path={path} />
       <a class="btn mail" href={EMAIL_HREF}>{t('hero.ctaEmail')}</a>
+      <details class="menu" data-menu>
+        <summary aria-label={menuLabel}>
+          <span class="bars" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-text">{menuLabel}</span>
+        </summary>
+        <nav class="panel" aria-label={navLabel}>
+          {items.map((item) => (
+            <a href={item.href} aria-current={item.match && current.startsWith(item.match) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </details>
     </div>
   </div>
 </header>
+
+<script>
+  // Menue schliesst nach Klick auf einen Link (Anker auf derselben Seite laden nicht neu), Escape oder Tap daneben
+  document.querySelectorAll<HTMLDetailsElement>('[data-menu]').forEach((m) => {
+    const close = () => m.removeAttribute('open');
+    m.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('.panel a')) close(); });
+    document.addEventListener('click', (e) => { if (!m.contains(e.target as Node)) close(); });
+    m.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); m.querySelector('summary')?.focus(); } });
+  });
+</script>
 
 <style>
   .site-header {
@@ -44,9 +72,8 @@ const current = Astro.url.pathname;
     top: 0;
     z-index: var(--z-header);
     height: var(--header-h);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    /* deckend: beim Scrollen scheint kein Inhalt mehr durch */
+    background: var(--bg);
     border-bottom: 1px solid var(--border-soft);
   }
   .bar {
@@ -55,7 +82,7 @@ const current = Astro.url.pathname;
     align-items: center;
     gap: clamp(1rem, 3vw, 2.5rem);
   }
-  .brand { display: flex; align-items: center; gap: 0.65rem; color: var(--text); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 0.65rem; color: var(--text); font-weight: 600; white-space: nowrap; min-height: 44px; }
   .brand:hover { text-decoration: none; }
   .mark {
     display: grid;
@@ -70,21 +97,59 @@ const current = Astro.url.pathname;
     font-size: 0.8rem;
     font-weight: 700;
   }
-  nav { display: flex; gap: clamp(0.9rem, 2vw, 1.6rem); margin-left: auto; }
-  nav a { color: var(--muted); font-size: 0.95rem; transition: color var(--dur-quick) ease; }
+  nav.main { display: flex; gap: clamp(0.9rem, 2vw, 1.6rem); margin-left: auto; }
+  nav a { color: var(--muted); font-size: 0.95rem; white-space: nowrap; transition: color var(--dur-quick) ease; }
+  nav.main a { display: inline-flex; align-items: center; min-height: 44px; }
   nav a:hover { color: var(--text); text-decoration: none; }
   nav a[aria-current='page'] { color: var(--text); }
   .end { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; }
-  .end :global(a[rel='alternate']) { color: var(--muted); }
-  .mail { padding: 0.45rem 1rem; font-size: 0.88rem; }
+  .end :global(a[rel='alternate']) { color: var(--muted); display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .mail { padding: 0.45rem 1rem; min-height: 44px; font-size: 0.88rem; }
 
-  @media (max-width: 720px) {
-    .name, .mail { display: none; }
-    nav { gap: 0.9rem; }
-    nav a { font-size: 0.9rem; }
+  .menu { display: none; position: static; }
+  .menu summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding-inline: 0.5rem 0.25rem;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 550;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
   }
+  .menu summary::-webkit-details-marker { display: none; }
+  .bars { display: grid; gap: 5px; width: 18px; }
+  .bars i { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform var(--dur-quick) var(--ease-out); }
+  .menu[open] .bars i:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu[open] .bars i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    padding: 0.25rem var(--gutter) 0.75rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .panel a { display: flex; align-items: center; min-height: 48px; font-size: 1rem; border-bottom: 1px solid var(--border-soft); }
+  .panel a:last-child { border-bottom: 0; }
 
-  @media (prefers-reduced-transparency: reduce) {
-    .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* Fuenf Punkte plus Sprache plus Mail passen erst ab ca. 940px in eine Zeile */
+  @media (max-width: 940px) {
+    nav.main, .mail { display: none; }
+    .menu { display: block; }
+    .end { margin-left: auto; gap: 0.25rem; }
+  }
+  @media (max-width: 720px) {
+    /* nur visuell weg: bleibt Name des Startseiten-Links fuer Screenreader */
+    .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .menu summary:hover { color: var(--accent); }
   }
 </style>

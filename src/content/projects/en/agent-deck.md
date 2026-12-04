@@ -8,7 +8,7 @@ imageAlt: "Agent Deck: a session asks a question through a clickable dialog, wit
 category: agent-labs
 order: 3
 featured: true
-flagship: 1
+flagship: 0
 variant: stage
 preview: agent-deck
 facts:

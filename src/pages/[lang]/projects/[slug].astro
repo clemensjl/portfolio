@@ -5,6 +5,7 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import PreviewSlot from '../../../components/PreviewSlot.astro';
 import { useTranslations, type Lang } from '../../../i18n';
+import sharp from 'sharp';
 
 export async function getStaticPaths() {
   const entries = await getCollection('projects');
@@ -20,15 +21,93 @@ const slug = Astro.params.slug as string;
 const t = useTranslations(lang);
 const { Content } = await render(entry);
 const d = entry.data;
+
+// Seitentitel: "<Titel> – <kurzer Nutzen> | Clemens Jele", Nutzen = Summary bis zum ersten Doppelpunkt oder Komma
+const benefit = d.summary.split(/[:,]/)[0].trim().replace(/\.$/, '');
+const fullTitle = `${d.title} – ${benefit} | Clemens Jele`;
+const pageTitle = benefit && fullTitle.length <= 72 ? fullTitle : `${d.title} | Clemens Jele`;
+
+// Vorschaubild fuer Open Graph samt Massen
+const ogImage = !d.image || d.image.endsWith('.svg') ? undefined : d.image;
+const ogMeta = ogImage ? await sharp(`public${ogImage}`).metadata() : undefined;
+
+// Strukturierte Daten: Software je Projekt, MX Royale als Browserspiel
+const site = (Astro.site?.href ?? 'https://jele.at/').replace(/\/$/, '');
+const pageUrl = `${site}/${lang}/projects/${slug}/`;
+const software: Record<string, { category: string; os?: string }> = {
+  'agent-deck': { category: 'DeveloperApplication', os: 'Windows' },
+  agentfenster: { category: 'DeveloperApplication', os: 'Windows' },
+  agentshot: { category: 'UtilitiesApplication', os: 'Windows 11' },
+  'iris-rgb': { category: 'UtilitiesApplication', os: 'Windows' },
+  'kern-clean': { category: 'UtilitiesApplication', os: 'Windows' },
+  kernmind: { category: 'ProductivityApplication', os: 'Web browser' },
+  'soul-codes': { category: 'LifestyleApplication', os: 'Web browser' },
+  specmatch: { category: 'ShoppingApplication', os: 'Web browser' },
+  'panini-tracker': { category: 'EntertainmentApplication', os: 'Web browser' },
+  'perfect-tracking': { category: 'HealthApplication' },
+  openpass: { category: 'SecurityApplication' },
+  'hengst-client': { category: 'GameApplication' },
+  authcodegenerator: { category: 'DeveloperApplication' },
+  'claude-skills': { category: 'DeveloperApplication' },
+};
+const sw = software[slug];
+const common = {
+  '@id': `${pageUrl}#app`,
+  name: d.title,
+  description: d.summary,
+  url: d.live ?? pageUrl,
+  mainEntityOfPage: pageUrl,
+  inLanguage: lang,
+  author: { '@type': 'Person', '@id': 'https://jele.at/#clemens', name: 'Clemens Jele', url: 'https://jele.at/' },
+  ...(ogImage ? { image: `${site}${ogImage}` } : {}),
+  ...(d.repo ? { codeRepository: d.repo } : {}),
+  ...(d.download ? { downloadUrl: d.download } : {}),
+};
+const main =
+  slug === 'mx-royale'
+    ? {
+        '@type': 'VideoGame',
+        ...common,
+        url: 'https://mxroyale.com',
+        gamePlatform: 'Web browser',
+        applicationCategory: 'GameApplication',
+        genre: lang === 'de' ? 'Motocross-Rennspiel' : 'Motocross racing',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      }
+    : slug === 'garmopol-web'
+      ? { '@type': 'WebSite', ...common }
+      : {
+          '@type': 'SoftwareApplication',
+          ...common,
+          applicationCategory: sw?.category ?? 'DeveloperApplication',
+          ...(sw?.os ? { operatingSystem: sw.os } : {}),
+        };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    main,
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('nav.home'), item: `${site}/${lang}/` },
+        { '@type': 'ListItem', position: 2, name: t('nav.projects'), item: `${site}/${lang}/projects/` },
+        { '@type': 'ListItem', position: 3, name: d.title, item: pageUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <Base
   lang={lang}
-  title={`${d.title} | Clemens Jele`}
+  title={pageTitle}
   description={d.summary}
   path={`/projects/${slug}/`}
-  image={!d.image || d.image.endsWith('.svg') ? undefined : d.image}
+  image={ogImage}
+  imageWidth={ogMeta?.width}
+  imageHeight={ogMeta?.height}
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <Header lang={lang} path={`/projects/${slug}/`} />
   <main id="main" class="container detail">
     <p class="back"><a href={`/${lang}/#${d.flagship !== undefined && d.story ? slug : 'more'}`}><span aria-hidden="true">←</span> {t('projects.backToOverview')}</a></p>

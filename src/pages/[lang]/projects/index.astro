@@ -64,7 +64,7 @@ const groups = order
                   </a>
                 );
               })
-            : g.items.map((p, i) => <ProjectCard lang={lang} project={p} index={i} />)}
+            : g.items.map((p, i) => <ProjectCard lang={lang} project={p} index={i} priority={g === groups[0] && i === 0} />)}
         </div>
       </section>
     ))}

@@ -1,6 +1,7 @@
 ---
 import LangSwitch from './LangSwitch.astro';
 import { getCollection } from 'astro:content';
+import { LEGAL_READY } from '../data/legal';
 import { useTranslations, EMAIL_HREF, GITHUB_URL, SOCIALS, type Lang } from '../i18n';
 
 interface Props {
@@ -25,6 +26,8 @@ const ofLang = (e: { id: string }) => e.id.startsWith(`${lang}/`);
 const sites = big
   ? [...(await getCollection('ventures', ofLang)), ...(await getCollection('projects', ofLang))]
       .sort((a, b) => (a.data.flagship ?? 99) - (b.data.flagship ?? 99) || a.data.order - b.data.order)
+      // Hauptprojekte und die Startup-Apps, der Rest steht unter "Alle Projekte"
+      .filter((e) => e.collection === 'ventures' || e.data.flagship !== undefined)
       .flatMap((e) => {
         const d = e.data as { title: string; live?: string; repo?: string; download?: string };
         const href = d.live ?? d.repo ?? d.download;
@@ -35,7 +38,7 @@ const sites = big
 
 <footer id="contact">
   {big && (
-    <div class="container contact">
+    <div class="container contact" id="kontakt">
       <h2 data-reveal>{t('home.contactTitle')}</h2>
       <p class="lede" data-reveal style="--i:1">{t('home.contactText')}</p>
       <p class="mail-wrap" data-reveal style="--i:2">
@@ -47,12 +50,13 @@ const sites = big
       <div class="channels" data-reveal style="--i:3">
         <!-- Nummer kommt erst nach Klick von api/kontakt.js (IP-Pruefung gegen VPN, Proxy, Tor, Rechenzentren) -->
         <div class="phone" data-phone data-wa-text={waText}>
-          <button type="button" class="btn" data-phone-reveal>{t('contact.reveal')}</button>
+          <button type="button" class="btn" data-phone-reveal data-label={t('contact.reveal')} data-checking={t('contact.checking')} data-retry={t('contact.retry')}>{t('contact.reveal')}</button>
           <ul class="pills" data-phone-links hidden>
             <li><a class="btn" data-tel href="#">{t('contact.phone')} <span class="mono" data-tel-label></span></a></li>
             <li><a class="btn btn-primary" data-wa href="#" rel="noopener" target="_blank">{t('contact.whatsapp')} <span class="arrow" aria-hidden="true">↗</span></a></li>
           </ul>
           <p class="phone-note" data-phone-denied hidden>{t('contact.denied')}</p>
+          <p class="phone-note" data-phone-retry-note role="status" hidden>{t('contact.retryNote')}</p>
         </div>
         <div class="lists">
           <div>
@@ -70,6 +74,7 @@ const sites = big
                 {sites.map((p) => (
                   <li><a href={p.href} rel="noopener" target="_blank"><span>{p.title}</span> <span class="mono host">{p.host}</span></a></li>
                 ))}
+                <li><a class="all" href={`/${lang}/projects/`}><span>{t('contact.allProjects')}</span> <span class="arrow" aria-hidden="true">→</span></a></li>
               </ul>
             </div>
           )}
@@ -82,6 +87,8 @@ const sites = big
     <div class="links">
       {!big && <a href={EMAIL_HREF}>{t('footer.email')}</a>}
       <a href={GITHUB_URL} rel="me noopener" target="_blank">{t('footer.github')}</a>
+      {LEGAL_READY && <a href={`/${lang}/impressum/`}>{t('legal.impressum.title')}</a>}
+      {LEGAL_READY && <a href={`/${lang}/datenschutz/`}>{t('legal.datenschutz.title')}</a>}
       <LangSwitch lang={lang} path={path} />
     </div>
   </div>
@@ -93,21 +100,37 @@ const sites = big
     const btn = box.querySelector<HTMLButtonElement>('[data-phone-reveal]');
     const links = box.querySelector<HTMLElement>('[data-phone-links]');
     const denied = box.querySelector<HTMLElement>('[data-phone-denied]');
+    const retryNote = box.querySelector<HTMLElement>('[data-phone-retry-note]');
     btn?.addEventListener('click', async () => {
+      if (btn.disabled) return;
       btn.disabled = true;
+      btn.textContent = btn.dataset.checking ?? '';
+      retryNote?.setAttribute('hidden', '');
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
       try {
-        const r = await fetch('/api/kontakt/', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+        const r = await fetch('/api/kontakt/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal });
+        // 403: echte Ablehnung (VPN, Proxy, Bot). Alles andere (5xx, Timeout, Netz) darf erneut versucht werden.
+        if (r.status === 403) {
+          denied?.removeAttribute('hidden');
+          btn.remove();
+          return;
+        }
         const d = await r.json();
-        if (!r.ok || !d.ok) throw new Error('denied');
+        if (!r.ok || !d.ok) throw new Error('retry');
         const tel = box.querySelector<HTMLAnchorElement>('[data-tel]')!;
         tel.href = d.tel;
         box.querySelector<HTMLElement>('[data-tel-label]')!.textContent = d.phone;
         box.querySelector<HTMLAnchorElement>('[data-wa]')!.href = `${d.whatsapp}?text=${encodeURIComponent(box.dataset.waText ?? '')}`;
         links?.removeAttribute('hidden');
+        btn.remove();
       } catch {
-        denied?.removeAttribute('hidden');
+        btn.disabled = false;
+        btn.textContent = btn.dataset.retry ?? '';
+        retryNote?.removeAttribute('hidden');
+      } finally {
+        clearTimeout(timer);
       }
-      btn.remove();
     });
   });
 </script>
@@ -118,6 +141,8 @@ const sites = big
   /* .pills setzt display: flex und wuerde das hidden-Attribut sonst ueberstimmen */
   .phone [hidden] { display: none; }
   .phone-note { color: var(--muted); margin: 0; max-width: 34rem; }
+  .phone-note:not([hidden]) { margin-top: 0.75rem; }
+  .phone .btn:disabled { opacity: 0.7; cursor: progress; }
   footer { border-top: 1px solid var(--border-soft); margin-top: 4rem; color: var(--muted); }
   .contact { padding-block: clamp(5rem, 14vh, 10rem) clamp(3rem, 8vh, 6rem); }
   .contact h2 { color: var(--text); margin-bottom: 1rem; }
@@ -134,6 +159,7 @@ const sites = big
     color: var(--text);
     background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0% 0.06em;
     padding-bottom: 0.12em;
+    min-height: 44px;
     transition: background-size 260ms var(--ease-out), color var(--dur-quick) ease;
   }
   .mail-wrap { margin: 0; }
@@ -155,12 +181,13 @@ const sites = big
     padding-top: 2rem;
   }
   .lists h3 { font-size: 0.9rem; font-weight: 500; color: var(--muted); margin: 0 0 1rem; }
-  .lists ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-  .sites { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem 2rem; }
-  .lists a { color: var(--text); display: inline-flex; gap: 0.6rem; align-items: baseline; }
-  .sites a { display: flex; flex-direction: column; gap: 0.1rem; }
+  .lists ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .sites { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 2rem; }
+  .lists a { color: var(--text); display: inline-flex; gap: 0.6rem; align-items: center; min-height: 44px; }
+  .sites a { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.1rem; padding-block: 0.3rem; }
+  .sites a.all { flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.6rem; }
   .lists a:hover { color: var(--accent); text-decoration: none; }
-  .host { color: var(--faint); font-size: 0.8rem; overflow-wrap: anywhere; }
+  .host { color: var(--faint); font-size: 0.8rem; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 700px) { .lists { grid-template-columns: 1fr; } }
 
   .inner {
@@ -172,7 +199,7 @@ const sites = big
     padding-block: 1.5rem;
     font-size: 0.9rem;
   }
-  .links { display: flex; gap: 1.25rem; }
-  .links a { color: var(--muted); }
-  .links a:hover { color: var(--text); }
+  .links { display: flex; align-items: center; gap: 0.5rem; }
+  .links :global(a) { color: var(--muted); display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 0.5rem; }
+  .links :global(a:hover) { color: var(--text); }
 </style>

@@ -58,11 +58,18 @@ const paragraphs: Record<Lang, string[]> = {
   <section class="container ki" aria-labelledby="timeline-title">
     <Timeline lang={lang} />
   </section>
-  <section class="container ki" aria-label={t('ai.title')}>
+  <section class="container ki" id="ki" aria-label={t('ai.title')}>
     <AiSkills lang={lang} />
   </section>
-  <section class="container ki" aria-labelledby="certs-title">
+  <section class="container ki" id="zertifikate" aria-labelledby="certs-title">
     <Certificates lang={lang} />
+  </section>
+  <section class="container ki cv" id={lang === 'de' ? 'lebenslauf' : 'cv'} aria-labelledby="cv-title">
+    <h2 id="cv-title" data-reveal>{t('about.cvTitle')}</h2>
+    <p class="lede" data-reveal style="--i:1">{t('about.cvText')}</p>
+    <p data-reveal style="--i:2">
+      <a class="btn btn-primary" href={t('about.cvFile')} download>{t('about.cvButton')} <span class="arrow" aria-hidden="true">↓</span></a>
+    </p>
   </section>
   <Footer lang={lang} path="/about/" big />
 </Base>
@@ -86,5 +93,8 @@ const paragraphs: Record<Lang, string[]> = {
     .page { grid-template-columns: 1fr; }
     .photo { position: static; max-width: 14rem; }
   }
-  .ki { padding-block: clamp(3rem, 8vh, 6rem) 1rem; }
+  .ki { padding-block: clamp(3rem, 8vh, 6rem) 1rem; scroll-margin-top: var(--header-h); }
+  .cv h2 { margin-bottom: 1rem; }
+  .cv .lede { margin-bottom: 1.75rem; max-width: 36rem; }
+  .cv { padding-bottom: clamp(3rem, 8vh, 6rem); }
 </style>

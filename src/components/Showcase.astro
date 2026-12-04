@@ -143,9 +143,9 @@ const t = useTranslations(lang);
   .steps {
     list-style: none;
     margin: 0;
-    padding: calc(var(--pin-h) * 0.32) 0;
+    padding: calc(var(--pin-h) * 0.2) 0;
     display: grid;
-    gap: calc(var(--pin-h) * 0.3);
+    gap: calc(var(--pin-h) * 0.15);
   }
   .step {
     position: relative;
@@ -190,8 +190,8 @@ const t = useTranslations(lang);
   .showcase-stage .steps {
     max-width: 34rem;
     margin-inline: auto;
-    padding: 8dvh 0 calc(var(--pin-h) * 0.3);
-    gap: calc(var(--pin-h) * 0.17);
+    padding: 6dvh 0 calc(var(--pin-h) * 0.15);
+    gap: calc(var(--pin-h) * 0.09);
   }
 
   @media (max-width: 900px) {
@@ -201,15 +201,17 @@ const t = useTranslations(lang);
     .pin {
       height: auto;
       z-index: 1;
-      padding-block: 0.75rem 1rem;
-      background: linear-gradient(var(--bg) calc(100% - 1rem), transparent);
+      padding-block: 0.75rem 2.5rem;
+      background: linear-gradient(var(--bg) calc(100% - 2.5rem), transparent);
     }
     .showcase-left .pin { order: 0; }
+    /* Vorschau ueber die Container-Raender hinaus: mehr Bild auf schmalen Schirmen */
+    .pin { margin-inline: -0.75rem; }
     .pin-inner :global(.pv),
     .showcase-stage .pin-inner :global(.pv) { max-width: calc(var(--pin-h) * 0.46 * 1.6); }
     .stack { display: none; }
     .steps,
-    .showcase-stage .steps { padding: 8dvh 0 22dvh; gap: 20dvh; max-width: none; }
+    .showcase-stage .steps { padding: 6dvh 0 12dvh; gap: 9dvh; max-width: none; }
   }
 
   /* Vorschau faehrt beim Eintritt in den Viewport hoch. Nur wo der Browser scroll-driven

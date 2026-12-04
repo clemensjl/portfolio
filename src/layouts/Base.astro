@@ -14,10 +14,20 @@ interface Props {
   description: string;
   path: string;
   image?: string;
+  // Masse des Vorschaubilds fuer og:image:width/height; Standardbild ist 1200x630
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
   noindex?: boolean;
 }
 
 const { lang, title, description, path, image = '/og-default.png', noindex = false } = Astro.props;
+const isDefaultImage = image === '/og-default.png';
+const imageWidth = Astro.props.imageWidth ?? (isDefaultImage ? 1200 : undefined);
+const imageHeight = Astro.props.imageHeight ?? (isDefaultImage ? 630 : undefined);
+const imageAlt = Astro.props.imageAlt ?? title;
+const locale = lang === 'de' ? 'de_AT' : 'en_GB';
+const altLocale = lang === 'de' ? 'en_GB' : 'de_AT';
 const site = (Astro.site?.href ?? '').replace(/\/$/, '');
 ---
 
@@ -43,9 +53,16 @@ const site = (Astro.site?.href ?? '').replace(/\/$/, '');
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clemens Jele" />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:locale:alternate" content={altLocale} />
     <meta property="og:url" content={`${site}/${lang}${path}`} />
     <meta property="og:image" content={`${site}${image}`} />
+    {imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+    {imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="theme-color" content="#0d0f12" />
     <slot name="head" />
     {noindex && <meta name="robots" content="noindex" />}

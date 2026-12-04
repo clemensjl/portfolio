@@ -8,16 +8,18 @@ interface Props {
   lang: Lang;
   project: CollectionEntry<'projects'>;
   index?: number;
+  // erste Karte der Seite: Bild sofort laden (LCP)
+  priority?: boolean;
 }
 
-const { lang, project, index = 0 } = Astro.props;
+const { lang, project, index = 0, priority = false } = Astro.props;
 const slug = project.id.split('/')[1];
 const d = project.data;
 ---
 
 <a class="project-card" href={`/${lang}/projects/${slug}/`} data-reveal style={`--i:${index % 3}`}>
   {hasShots(d.preview) ? (
-    <div class="live"><PreviewSlot lang={lang} name={d.preview} decorative /></div>
+    <div class="live"><PreviewSlot lang={lang} name={d.preview} decorative priority={priority} /></div>
   ) : d.image && (
     <div class="shot">
       <img src={d.image} alt="" width="1200" height="675" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />

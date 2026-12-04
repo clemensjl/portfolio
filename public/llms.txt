@@ -1,0 +1,20 @@
+# Clemens Jele
+
+> Schüler an der HTL Mössingerstraße in Klagenfurt (Österreich). Baut Werkzeuge für Coding-Agenten, Apps und das kostenlose Browserspiel MX Royale. Mitgründer von Racep Labs. Student at HTL Mössingerstraße in Klagenfurt, Austria; builds agent tools, apps and the browser game MX Royale.
+
+Die Seite gibt es auf Deutsch und Englisch. The site is available in German and English.
+
+## Hauptprojekte / Main projects
+
+- [MX Royale](https://jele.at/de/projects/mx-royale/): Kostenloses 3D-Motocross im Browser mit eigener Bike-Physik, KI-Gegnern, Online-Rennen und Streckeneditor. Spielen: https://mxroyale.com
+- [Agent Deck](https://jele.at/de/projects/agent-deck/): Windows-Cockpit für Coding-Agenten wie Claude Code, Codex und Gemini CLI, jede Sitzung im eigenen Terminal.
+- [agentfenster](https://jele.at/de/projects/agentfenster/): Klick-Agenten arbeiten auf einem unsichtbaren zweiten Desktop, den man live verfolgen kann. https://agentfenster.com
+- [Soul Codes App](https://jele.at/de/projects/soul-codes/): Web-App für Elite Leaders, aus Geburtsdaten entsteht eine Auswertung über acht Systeme. https://soulcodes.app
+
+## Mehr / More
+
+- [Alle Projekte](https://jele.at/de/projects/)
+- [Racep Labs (Startup)](https://jele.at/de/startup/)
+- [Über mich](https://jele.at/de/about/)
+- [Projects (English)](https://jele.at/en/projects/)
+- [GitHub](https://github.com/clemensjl)

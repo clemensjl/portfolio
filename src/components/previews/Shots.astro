@@ -14,12 +14,34 @@ interface Props {
   layout?: 'desktop' | 'phone';
   // Hintergrund hinter den Geraeten im Hochformat, Farbe der echten App
   bg?: string;
+  // Erste sichtbare Vorschau der Seite: Bild 0 sofort und mit hoher Prioritaet laden
+  priority?: boolean;
+  // Anzeigebreite fuer srcset; Standard passt zu grossen Vorschauen (bis 1000px), Kacheln geben ihre eigene mit
+  sizes?: string;
 }
 
-const { lang, slug, title, layout = 'desktop', bg } = Astro.props;
+const { lang, slug, title, layout = 'desktop', bg, priority = false, sizes } = Astro.props;
 const label = lang === 'de' ? `Screenshots von ${title}` : `Screenshots of ${title}`;
 const steps = [0, 1, 2, 3];
 const size = layout === 'phone' ? { width: 780, height: 1688 } : { width: 1600, height: 1000 };
+// Varianten liegen neben dem Original (siehe scripts/images/variants.mjs)
+const widths = layout === 'phone' ? [240, 420] : [640, 960];
+const full = size.width;
+const base = `/images/shots/${slug}`;
+const srcset = (i: number) =>
+  [...widths.map((w) => `${base}/${i}-${w}.webp ${w}w`), `${base}/${i}.webp ${full}w`].join(', ');
+const fallback = (i: number) => `${base}/${i}-${widths[1]}.webp`;
+const imgSizes = sizes ?? (layout === 'phone' ? '(min-width: 1100px) 230px, 23vw' : '(min-width: 1100px) 1000px, 100vw');
+// Schritt 0 laedt normal (oder eager bei priority). Bei Desktop liegen die Schritte 1 bis 3
+// uebereinander und waeren sofort im Viewport: sie warten auf data-src, motion.ts holt sie,
+// sobald die Vorschau nahe kommt. Hochformat-Bilder sind klein und laden nativ lazy.
+const deferred = (i: number) => layout !== 'phone' && i > 0;
+const attrs = (i: number) =>
+  deferred(i)
+    ? { 'data-src': fallback(i), 'data-srcset': srcset(i), sizes: imgSizes, loading: 'lazy' as const }
+    : i === 0 && priority
+      ? { src: fallback(i), srcset: srcset(i), sizes: imgSizes, loading: 'eager' as const, fetchpriority: 'high' as const }
+      : { src: fallback(i), srcset: srcset(i), sizes: imgSizes, loading: 'lazy' as const };
 ---
 
 <div
@@ -34,13 +56,13 @@ const size = layout === 'phone' ? { width: 780, height: 1688 } : { width: 1600, 
     <div class="track">
       {steps.map((i) => (
         <div class="phone" data-i={i}>
-          <img src={`/images/shots/${slug}/${i}.webp`} alt="" {...size} loading="lazy" decoding="async" />
+          <img alt="" {...size} {...attrs(i)} decoding="async" />
         </div>
       ))}
     </div>
   ) : (
     steps.map((i) => (
-      <img class="shot" data-i={i} src={`/images/shots/${slug}/${i}.webp`} alt="" {...size} loading="lazy" decoding="async" />
+      <img class="shot" data-i={i} alt="" {...size} {...attrs(i)} decoding="async" />
     ))
   )}
 </div>

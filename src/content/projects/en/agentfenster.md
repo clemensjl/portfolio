@@ -10,7 +10,7 @@ imageAlt: "agentfenster: live view of the agent desktop filling in a customer fo
 category: agent-labs
 order: 5
 featured: false
-flagship: 2
+flagship: 1
 variant: stage
 preview: agentfenster
 facts:

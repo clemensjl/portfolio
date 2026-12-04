@@ -1,13 +1,15 @@
 import type de from './de';
 
 const en: Record<keyof typeof de, string> = {
-  'site.title': 'Clemens Jele',
+  'site.title': 'Clemens Jele – Agent tools, apps, browser game MX Royale',
   'site.description':
     'Student at HTL Mössingerstraße, a technical secondary school in Klagenfurt, Austria. I build practical tools: desktop utilities, web apps and automation for real workflows.',
   'nav.home': 'Home',
   'nav.projects': 'Projects',
   'nav.startup': 'Startup',
   'nav.about': 'About',
+  'nav.cv': 'CV',
+  'nav.contact': 'Contact',
   'hero.tagline':
     'I build practical tools: desktop utilities, web apps and automation for real workflows.',
   'hero.ctaGithub': 'GitHub',
@@ -31,9 +33,16 @@ const en: Record<keyof typeof de, string> = {
   'home.startupTeaser':
     'With two friends I am building Märchenfuchs and Lifemate: two apps, one small startup.',
   'home.startupCta': 'More about the startup',
+  'home.ventureRowTitle': 'Racep Labs',
+  'home.ventureRowText': 'Märchenfuchs and Lifemate: two apps I am building with two friends.',
+  'home.ventureRowMeta': '2 apps',
+  'about.cvTitle': 'CV',
+  'about.cvText': 'School, internships, jobs, projects and certificates on two pages, ready to download.',
+  'about.cvButton': 'CV (PDF)',
+  'about.cvFile': '/cv/clemens-jele-cv.pdf',
   'home.skills': 'Stack',
   'projects.title': 'Projects',
-  'projects.description': 'All projects by Clemens Jele: desktop tools, web apps and automation.',
+  'projects.description': 'All projects by Clemens Jele: the browser game MX Royale, tools for coding agents such as Agent Deck and agentfenster, Windows utilities and web apps.',
   'projects.repo': 'Repository',
   'projects.live': 'View live',
   'projects.download': 'Download',
@@ -55,11 +64,11 @@ const en: Record<keyof typeof de, string> = {
   'projects.cat.experiments': 'Experiments',
   'projects.cat.experiments.lede': 'Small libraries and side projects.',
   'startup.title': 'Startup: Racep Labs',
-  'startup.description': 'Racep Labs: what we are building with Märchenfuchs and Lifemate, my role and where things stand.',
+  'startup.description': 'Racep Labs is the startup behind Märchenfuchs and Lifemate: what we are building, what role Clemens Jele plays and where the project stands right now.',
   'startup.role': 'Role',
   'startup.status': 'Status',
   'about.title': 'About me',
-  'about.description': 'Clemens Jele, student at HTL Mössingerstraße, a technical secondary school in Klagenfurt, Austria.',
+  'about.description': 'Clemens Jele is a student at HTL Mössingerstraße in Klagenfurt, Austria, and builds agent tools, apps and the browser game MX Royale. This is how he works.',
   'footer.email': 'Email',
   'footer.github': 'GitHub',
   'contact.phone': 'Call',
@@ -75,6 +84,10 @@ const en: Record<keyof typeof de, string> = {
   'timeline.kicker': 'Background',
   'timeline.title': 'So far',
   'contact.reveal': 'Show phone and WhatsApp',
+  'contact.checking': 'Checking …',
+  'contact.retry': 'Try again',
+  'contact.retryNote': 'The check is not reachable right now. Please try again.',
+  'contact.allProjects': 'All projects',
   'contact.denied': 'My number only shows up for visitors without a VPN or proxy. Feel free to email me instead, I will reply.',
   'contact.profiles': 'Profiles',
   'contact.sites': 'Projects on the web',
@@ -97,6 +110,11 @@ const en: Record<keyof typeof de, string> = {
   'notfound.title': 'Page not found',
   'notfound.text': 'This page does not exist, or no longer does.',
   'notfound.back': 'Back to home',
+  'legal.impressum.title': 'Legal notice',
+  'legal.impressum.description': 'Legal notice and disclosure for Clemens Jele.',
+  'legal.datenschutz.title': 'Privacy policy',
+  'legal.datenschutz.description': 'How this website handles personal data.',
+  'legal.stand': 'Last updated',
 };
 
 export default en;

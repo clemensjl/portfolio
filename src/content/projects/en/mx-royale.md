@@ -8,7 +8,7 @@ image: /images/projects/mx-royale.jpg
 category: games
 order: 0
 featured: true
-flagship: 0
+flagship: 2
 variant: stage
 preview: mx-royale
 facts:

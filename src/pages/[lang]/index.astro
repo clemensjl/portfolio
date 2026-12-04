@@ -6,9 +6,6 @@ import Footer from '../../components/Footer.astro';
 import Showcase from '../../components/Showcase.astro';
 import PreviewSlot from '../../components/PreviewSlot.astro';
 import { useTranslations, langStaticPaths, GITHUB_URL, EMAIL_HREF, SOCIALS, type Lang } from '../../i18n';
-import AiSkills from '../../components/AiSkills.astro';
-import CodingSkills from '../../components/CodingSkills.astro';
-import Certificates from '../../components/Certificates.astro';
 import SessionBoard from '../../components/SessionBoard.astro';
 import { hasShots } from '../../lib/shots';
 
@@ -151,17 +148,17 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
               </li>
             );
           })}
+          <li data-reveal style={`--i:${restPlain.length}`}>
+            <a class="row" href={`/${lang}/startup/`}>
+              <h3>{t('home.ventureRowTitle')}</h3>
+              <p>{t('home.ventureRowText')}</p>
+              <span class="row-stack mono">{t('home.ventureRowMeta')}</span>
+              <span class="row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
         </ul>
         <p class="all" data-reveal><a class="btn" href={`/${lang}/projects/`}>{t('home.allProjects')} <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
-    </section>
-
-    <section class="ki container" id="ki" aria-labelledby="ki-title">
-      <AiSkills lang={lang} />
-    </section>
-
-    <section class="certs-sec container" id="zertifikate" aria-labelledby="certs-title">
-      <Certificates lang={lang} />
     </section>
 
     <section class="about container" id="about" aria-labelledby="about-title">
@@ -179,7 +176,6 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
         <h2 id="about-title" data-reveal>{t('home.aboutTitle')}</h2>
         <p class="lede" data-reveal style="--i:1">{t('home.aboutText')}</p>
         <p data-reveal style="--i:2"><a class="btn" href={`/${lang}/about/`}>{t('home.aboutCta')} <span class="arrow" aria-hidden="true">→</span></a></p>
-        <div class="stack" data-reveal style="--i:3"><CodingSkills lang={lang} /></div>
       </div>
     </section>
   </main>
@@ -259,15 +255,17 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
   .row {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.6fr) auto 1.5rem;
-    gap: 0.5rem clamp(1rem, 3vw, 3rem);
+    --row-gap: clamp(1rem, 3vw, 3rem);
+    --shot-w: 14rem;
+    grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.6fr) minmax(14rem, auto) 1.5rem;
+    gap: 0.5rem var(--row-gap);
     align-items: baseline;
     padding: 1.6rem 0.25rem;
     color: var(--text);
   }
   .row:hover { text-decoration: none; }
   .row p { margin: 0; color: var(--muted); }
-  .row-stack { color: var(--faint); white-space: nowrap; }
+  .row-stack { color: var(--faint); white-space: nowrap; transition: opacity 160ms ease; }
   .row-arrow { color: var(--faint); transition: transform 180ms var(--ease-out), color var(--dur-quick) ease; }
   .row:hover .row-arrow { color: var(--text); }
   .row h3 { transition: color var(--dur-quick) ease, transform 180ms var(--ease-out); }
@@ -275,12 +273,13 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
     .row:hover h3 { transform: translateX(0.6rem); }
     .row:hover .row-arrow { transform: translateX(4px); }
   }
-  /* Bild schwebt beim Hover neben der Zeile ein; nur mit Maus, nie auf Touch */
+  /* Bild ersetzt beim Hover die Stack-Spalte (rechts, ueber dem Stack-Text, der dafuer ausblendet);
+     Titel und Beschreibung bleiben frei. Nur mit Maus, nie auf Touch */
   .row-shot {
     position: absolute;
-    right: 6rem;
+    right: calc(1.5rem + var(--row-gap));
     top: 50%;
-    width: 17rem;
+    width: var(--shot-w);
     height: auto;
     border-radius: var(--radius);
     border: 1px solid var(--border);
@@ -294,6 +293,7 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
   }
   @media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
     .row:hover .row-shot, .row:focus-visible .row-shot { opacity: 1; transform: translateY(-50%) rotate(-1.5deg); }
+    .row:has(.row-shot):hover .row-stack, .row:has(.row-shot):focus-visible .row-stack { opacity: 0; }
   }
 
   .all { margin: 2.5rem 0 0; }
@@ -309,9 +309,6 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
   .about-photo img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); filter: saturate(0.92); }
   .about h2 { margin-bottom: 1.5rem; }
   .about .lede { margin-bottom: 1.75rem; }
-  .stack { margin-top: 2.5rem; }
-  .stack-label { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.7rem; }
-  .stack .tags { list-style: none; margin: 0; padding: 0; }
 
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; align-items: start; min-height: 0; padding-block: 3rem 4rem; }
@@ -323,6 +320,4 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
     .about { grid-template-columns: 1fr; }
     .about-photo { max-width: 14rem; }
   }
-  .ki { padding-block: clamp(5rem, 12vh, 9rem); }
-  .certs-sec { padding-block: 0 clamp(5rem, 12vh, 9rem); }
 </style>

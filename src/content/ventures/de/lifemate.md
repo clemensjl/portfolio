@@ -6,8 +6,6 @@ status: In Entwicklung, das Backend zieht gerade auf Vercel um
 stack: ["Next.js", "React", "TypeScript", "Firebase", "Express"]
 live: https://life-mate.tech
 order: 2
-flagship: 5
-variant: left
 preview: lifemate
 facts:
   - { value: "122", label: "Commits" }

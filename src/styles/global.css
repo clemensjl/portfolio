@@ -151,6 +151,8 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--border);
 }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+/* Handy: Tags und Status-Pillen nicht unter 13 px */
+@media (max-width: 720px) { .tag { font-size: 0.8125rem; } }
 
 /* Rahmen aller Projekt-Vorschauen (Vertrag: src/components/previews/README.md) */
 .pv {

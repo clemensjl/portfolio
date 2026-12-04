@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { useTranslations, langStaticPaths, type Lang } from '../../i18n';
+import { LEGAL_READY, LEGAL_STAND, WOHNORT, VERTRETUNG } from '../../data/legal';
+
+// Funktionsform, kein Arrow (Astro-5-Build). Ohne Wohnort wird die Seite nicht gebaut.
+export function getStaticPaths() {
+  return LEGAL_READY ? langStaticPaths() : [];
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const de = lang === 'de';
+---
+
+<Base lang={lang} title={`${t('legal.impressum.title')} | Clemens Jele`} description={t('legal.impressum.description')} path="/impressum/">
+  <Header lang={lang} path="/impressum/" />
+  <main id="main" class="container legal">
+    <Fragment set:html={"<!-- ENTWURF – juristisch nicht freigegeben -->"} />
+    <h1>{t('legal.impressum.title')}</h1>
+    {de ? (
+      <Fragment>
+        <p>Angaben gemäß § 5 E-Commerce-Gesetz (ECG) sowie §§ 24 und 25 Mediengesetz (MedienG).</p>
+
+        <h2>Medieninhaber, Herausgeber und Diensteanbieter</h2>
+        <p>
+          Clemens Jele<br />
+          {WOHNORT}, Österreich
+        </p>
+        {VERTRETUNG && <p>Gesetzlich vertreten durch: {VERTRETUNG}</p>}
+
+        <h2>Kontakt</h2>
+        <p>
+          E-Mail: <a href="mailto:clemens@jele.at">clemens@jele.at</a><br />
+          Telefon und WhatsApp: über den Knopf „Telefon und WhatsApp anzeigen“ im Kontaktbereich der Startseite abrufbar.
+        </p>
+
+        <h2>Unternehmensdaten</h2>
+        <p>
+          Diese Website wird privat betrieben und dient der Darstellung meiner Person und meiner Projekte.
+          Es besteht kein Gewerbe; Firmenbuchnummer, UID-Nummer, Gewerbeberechtigung, Kammerzugehörigkeit und
+          Aufsichtsbehörde gibt es deshalb nicht.
+        </p>
+
+        <h2>Offenlegung gemäß § 25 Mediengesetz</h2>
+        <p>
+          Medieninhaber: Clemens Jele, Wohnort: {WOHNORT.split(',').pop()?.trim()}. Die Website stellt
+          ausschließlich meine Person und meine Projekte dar und hat keinen darüber hinausgehenden
+          Informationsgehalt, der geeignet wäre, die öffentliche Meinungsbildung zu beeinflussen. Es genügt
+          daher die verkürzte Offenlegung nach § 25 Abs 5 MedienG.
+        </p>
+
+        <h2>Urheberrecht</h2>
+        <p>
+          Texte, Grafiken und Bilder dieser Website sind urheberrechtlich geschützt (UrhG). Namen und Logos
+          genannter Produkte und Dienste gehören ihren jeweiligen Inhabern.
+        </p>
+
+        <h2>Links auf andere Websites</h2>
+        <p>
+          Verlinkte Profile und Seiten (GitHub, LinkedIn, X und andere) betreibe ich nicht. Für deren Inhalte
+          sind die jeweiligen Betreiber verantwortlich. Hinweise auf rechtswidrige Inhalte bitte an die oben
+          genannte E-Mail-Adresse.
+        </p>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <p>Information pursuant to Section 5 of the Austrian E-Commerce Act (ECG) and Sections 24 and 25 of the Austrian Media Act (MedienG).</p>
+
+        <h2>Media owner, publisher and service provider</h2>
+        <p>
+          Clemens Jele<br />
+          {WOHNORT}, Austria
+        </p>
+        {VERTRETUNG && <p>Legally represented by: {VERTRETUNG}</p>}
+
+        <h2>Contact</h2>
+        <p>
+          Email: <a href="mailto:clemens@jele.at">clemens@jele.at</a><br />
+          Phone and WhatsApp: available via the "Show phone and WhatsApp" button in the contact area of the home page.
+        </p>
+
+        <h2>Business details</h2>
+        <p>
+          This website is run privately and presents me and my projects. There is no business registration,
+          so there is no commercial register number, VAT number, trade licence, chamber membership or
+          supervisory authority to list.
+        </p>
+
+        <h2>Disclosure under Section 25 MedienG</h2>
+        <p>
+          Media owner: Clemens Jele, place of residence: {WOHNORT.split(',').pop()?.trim()}. The website only
+          presents me and my projects and has no further informational content capable of influencing public
+          opinion. The shortened disclosure under Section 25 (5) MedienG therefore applies.
+        </p>
+
+        <h2>Copyright</h2>
+        <p>
+          Texts, graphics and images on this website are protected by copyright (Austrian UrhG). Names and
+          logos of products and services mentioned belong to their respective owners.
+        </p>
+
+        <h2>Links to other websites</h2>
+        <p>
+          I do not operate linked profiles and pages (GitHub, LinkedIn, X and others). Their operators are
+          responsible for their content. Please report unlawful content to the email address above.
+        </p>
+      </Fragment>
+    )}
+    <p class="stand">{t('legal.stand')}: {LEGAL_STAND}</p>
+  </main>
+  <Footer lang={lang} path="/impressum/" />
+</Base>
+
+<style>
+  .legal { max-width: 46rem; padding-block: clamp(3rem, 8vh, 6rem) 3rem; }
+  h1 { margin-bottom: 1.5rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+  p { color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
+  :global(.legal a) { text-decoration: underline; text-underline-offset: 0.15em; }
+  .stand { margin-top: 2.5rem; color: var(--muted); font-size: 0.9rem; }
+</style>

@@ -54,7 +54,7 @@ export const sessions: Session[] = [
   },
   {
     title: 'Anthropic Academy',
-    href: '#zertifikate',
+    href: 'about/#zertifikate',
     state: 'done',
     log: {
       de: ['Fünf Kurse bestanden', 'Zuletzt: AI Fluency'],

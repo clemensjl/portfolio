@@ -9,7 +9,7 @@ imageAlt: "Soul Codes App: Auswertung einer Demo-Person mit den Bereichen Human 
 category: client
 order: 2
 featured: true
-flagship: 4
+flagship: 3
 variant: stage
 preview: soul-codes
 facts:

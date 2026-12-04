@@ -4,9 +4,9 @@
 //
 // Abgelehnt wird, wenn
 //  - der Aufruf nach Bot aussieht (User-Agent, fehlende Browser-Header, kein POST),
-//  - ip-api.com die IP als Proxy/VPN oder Rechenzentrum meldet,
+//  - ipapi.is (HTTPS, ohne Key) die IP einem Rechenzentrum/VPN zuordnet,
 //  - proxycheck.io sie als Proxy/VPN/Tor meldet oder das Risiko hoch ist,
-//  - keiner der beiden Dienste antwortet (im Zweifel nichts herausgeben).
+//  - keiner der beiden Dienste antwortet (im Zweifel nichts herausgeben; dann 503, damit die Seite "Erneut versuchen" zeigt).
 
 const BOT_UA = /bot|crawl|spider|slurp|curl|wget|python|httpclient|axios|node-fetch|go-http|java\/|headless|phantom|scrapy|playwright|puppeteer|selenium/i;
 
@@ -23,15 +23,24 @@ async function json(url, ms = 2500) {
   }
 }
 
+// Der Gratis-Tarif von ipapi.is liefert keine is_vpn/is_datacenter-Felder, nur Firma und ASN.
+// Kommen die Felder (anderer Tarif), gelten sie; sonst entscheidet der Firmenname.
+const HOSTING = /hosting|datacenter|data center|cloud|server|hetzner|ovh|amazon|aws|digitalocean|vultr|linode|akamai|azure|contabo|leaseweb|choopa|m247|packet|vpn|proxy/i;
+
 export async function pruefeIp(ip) {
   const [a, b] = await Promise.all([
-    json(`http://ip-api.com/json/${encodeURIComponent(ip)}?fields=status,proxy,hosting`),
+    json(`https://api.ipapi.is/?q=${encodeURIComponent(ip)}`),
     json(`https://proxycheck.io/v2/${encodeURIComponent(ip)}?vpn=1&risk=1`),
   ]);
-  const ipApi = a?.status === 'success' ? a : null;
+  const ipApi = a && typeof a === 'object' && a.ip ? a : null;
   const pc = b?.status === 'ok' || b?.status === 'warning' ? b[ip] : null;
   if (!ipApi && !pc) return { ok: false, grund: 'unbekannt' };
-  if (ipApi && (ipApi.proxy || ipApi.hosting)) return { ok: false, grund: 'netz' };
+  if (ipApi) {
+    const firma = `${ipApi.company?.name ?? ipApi.company ?? ''} ${ipApi.asn?.org ?? ipApi.asn ?? ''}`;
+    if (ipApi.is_vpn || ipApi.is_proxy || ipApi.is_tor || ipApi.is_datacenter || HOSTING.test(firma)) {
+      return { ok: false, grund: 'netz' };
+    }
+  }
   if (pc && (pc.proxy === 'yes' || /vpn|tor|proxy|hosting/i.test(pc.type ?? '') || (pc.risk ?? 0) >= 67)) {
     return { ok: false, grund: 'netz' };
   }
@@ -51,7 +60,8 @@ export default async function handler(req, res) {
   if (!phone || !ip || !lang || BOT_UA.test(ua)) return res.status(403).json({ ok: false });
 
   const pruefung = await pruefeIp(ip);
-  if (!pruefung.ok) return res.status(403).json({ ok: false });
+  // Dienste nicht erreichbar: kein Urteil ueber den Besucher, Seite darf es erneut versuchen
+  if (!pruefung.ok) return res.status(pruefung.grund === 'unbekannt' ? 503 : 403).json({ ok: false });
 
   const digits = phone.replace(/\D/g, '');
   return res.status(200).json({

@@ -12,6 +12,8 @@ interface Props {
   imageAlt?: string;
   // In Links (Kacheln, Karten): Vorschau ist Schmuck, der Linkname kommt aus Titel und Text daneben
   decorative?: boolean;
+  // Erste sichtbare Vorschau der Seite: Bild 0 eager + fetchpriority high
+  priority?: boolean;
 }
 
 // Hochformat-Apps bekommen Geraeterahmen auf dem Hintergrund der echten App
@@ -29,16 +31,18 @@ const registry: Record<string, { title: string; layout?: 'desktop' | 'phone'; bg
   'perfect-tracking': { title: 'Perfect Tracking', layout: 'phone' },
 };
 
-const { lang, name, image, imageAlt = '', decorative = false } = Astro.props;
+const { lang, name, image, imageAlt = '', decorative = false, priority = false } = Astro.props;
 // Bilder ohne Registry-Eintrag: trotzdem zeigen, Titel ist dann der Slug
+// Kacheln (decorative) sind schmal, grosse Vorschauen bis 1000px breit
+const sizes = decorative ? '(min-width: 700px) 400px, 100vw' : undefined;
 const entry = name && hasShots(name) ? (registry[name] ?? { title: name }) : undefined;
 ---
 
 {entry && name ? (
   decorative ? (
-    <div aria-hidden="true"><Shots lang={lang} slug={name} {...entry} /></div>
+    <div aria-hidden="true"><Shots lang={lang} slug={name} {...entry} priority={priority} sizes={sizes} /></div>
   ) : (
-    <Shots lang={lang} slug={name} {...entry} />
+    <Shots lang={lang} slug={name} {...entry} priority={priority} sizes={sizes} />
   )
 ) : image ? (
   <div class="pv pv-image">

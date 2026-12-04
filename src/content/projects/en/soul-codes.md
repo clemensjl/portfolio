@@ -9,7 +9,7 @@ imageAlt: "Soul Codes App: a reading for a demo person with sections for Human D
 category: client
 order: 2
 featured: true
-flagship: 4
+flagship: 3
 variant: stage
 preview: soul-codes
 facts:
