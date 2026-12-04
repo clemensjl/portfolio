@@ -5,6 +5,7 @@
 // damit Showcase, Kacheln und Autoplay unveraendert weiterlaufen.
 //   desktop: 1600x1000, Schritte blenden ineinander
 //   phone:   780x1688 Hochformat, vier Geraete nebeneinander, der aktive Schritt faehrt in die Mitte
+import { existsSync } from 'node:fs';
 import type { Lang } from '../../i18n';
 
 interface Props {
@@ -28,8 +29,14 @@ const size = layout === 'phone' ? { width: 780, height: 1688 } : { width: 1600, 
 const widths = layout === 'phone' ? [240, 420] : [640, 960];
 const full = size.width;
 const base = `/images/shots/${slug}`;
+// Scharfe Aufnahmen mit Geraetefaktor 2 (<i>@2x.webp, 2560 breit) gibt es nur fuer manche Projekte
+const has2x = (i: number) => existsSync(`public${base}/${i}@2x.webp`);
 const srcset = (i: number) =>
-  [...widths.map((w) => `${base}/${i}-${w}.webp ${w}w`), `${base}/${i}.webp ${full}w`].join(', ');
+  [
+    ...widths.map((w) => `${base}/${i}-${w}.webp ${w}w`),
+    `${base}/${i}.webp ${full}w`,
+    ...(has2x(i) ? [`${base}/${i}@2x.webp 2560w`] : []),
+  ].join(', ');
 const fallback = (i: number) => `${base}/${i}-${widths[1]}.webp`;
 const imgSizes = sizes ?? (layout === 'phone' ? '(min-width: 1100px) 230px, 23vw' : '(min-width: 1100px) 1000px, 100vw');
 // Schritt 0 laedt normal (oder eager bei priority). Bei Desktop liegen die Schritte 1 bis 3

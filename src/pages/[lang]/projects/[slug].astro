@@ -113,7 +113,7 @@ const jsonLd = {
     <p class="back"><a href={`/${lang}/#${d.flagship !== undefined && d.story ? slug : 'more'}`}><span aria-hidden="true">←</span> {t('projects.backToOverview')}</a></p>
     <header class="top">
       <div>
-        {d.role && <p class="kicker mono">{d.role}</p>}
+        {d.role && <p class="kicker">{d.role}</p>}
         <h1 style={`view-transition-name: title-${slug}`}>{d.title}</h1>
         <p class="lede">{d.summary}</p>
       </div>
@@ -165,7 +165,7 @@ const jsonLd = {
     align-items: end;
     margin-bottom: clamp(2rem, 5vh, 3.5rem);
   }
-  .kicker { color: var(--muted); margin: 0 0 1rem; }
+  .kicker { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
   .top h1 { margin-bottom: 1.25rem; }
   .top .lede { margin: 0; }
   .links { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; }
@@ -180,13 +180,12 @@ const jsonLd = {
   .meta h2 { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: 0.7rem; }
   .meta .tags { list-style: none; margin: 0; padding: 0; }
   .facts { display: grid; gap: 1.25rem; margin: 0 0 2rem; }
-  .facts div { display: flex; flex-direction: column-reverse; gap: 0.15rem; }
-  .facts dd { margin: 0; font-family: var(--font-display); font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
-  .facts dt { color: var(--muted); font-size: 0.85rem; }
+  /* Schrift der Zahl: global.css (.facts dd), gleich wie auf der Startseite */
+  .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.3rem; }
   .prose { max-width: 40rem; font-size: 1.08rem; }
   .prose :global(p) { margin-bottom: 1.3em; color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
   .prose :global(p:first-child) { font-size: 1.2em; color: var(--text); }
-  .prose :global(code) { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); padding: 0.1em 0.4em; border-radius: 6px; }
+  .prose :global(code) { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); padding: 0.1em 0.4em; border-radius: var(--radius); }
 
   @media (max-width: 900px) {
     .top { grid-template-columns: 1fr; align-items: start; }

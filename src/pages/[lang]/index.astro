@@ -141,7 +141,7 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
                 <a class="row" href={`/${lang}/projects/${slug}/`}>
                   <h3 style={`view-transition-name: title-${slug}`}>{p.data.title}</h3>
                   <p>{p.data.summary}</p>
-                  <span class="row-stack mono">{p.data.stack.slice(0, 3).join(' / ')}</span>
+                  <span class="row-stack">{p.data.stack.slice(0, 3).join(' / ')}</span>
                   <span class="row-arrow" aria-hidden="true">→</span>
                   {p.data.image && <img class="row-shot" src={p.data.image} alt="" width="480" height="270" loading="lazy" decoding="async" />}
                 </a>
@@ -152,7 +152,7 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
             <a class="row" href={`/${lang}/startup/`}>
               <h3>{t('home.ventureRowTitle')}</h3>
               <p>{t('home.ventureRowText')}</p>
-              <span class="row-stack mono">{t('home.ventureRowMeta')}</span>
+              <span class="row-stack">{t('home.ventureRowMeta')}</span>
               <span class="row-arrow" aria-hidden="true">→</span>
             </a>
           </li>
@@ -196,7 +196,7 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
     font-size: clamp(3.6rem, 1.2rem + 8.5vw, 8.5rem);
     line-height: 0.9;
     letter-spacing: -0.055em;
-    font-weight: 680;
+    font-weight: var(--weight-display);
     margin-bottom: clamp(1.5rem, 4vh, 2.75rem);
   }
   .line { display: block; overflow: clip; overflow-clip-margin: 0.12em; padding-bottom: 0.08em; }
@@ -229,7 +229,8 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
   }
 
   /* Weitere Projekte */
-  .more, .about { content-visibility: auto; contain-intrinsic-size: auto 120vh; }
+  /* Kein content-visibility hier: uebersprungene Abschnitte melden falsche Positionen,
+     dann gelten die Footer-Links in Pruefwerkzeugen als verdeckt (Lighthouse target-size). */
   .more { padding-block: clamp(6rem, 14vh, 10rem) 0; border-top: 1px solid var(--border-soft); margin-top: clamp(4rem, 10vh, 8rem); }
   .more h2 { margin-bottom: 1rem; }
   .duo {
@@ -265,7 +266,7 @@ const restPlain = rest.filter((p) => !hasShots(p.data.preview));
   }
   .row:hover { text-decoration: none; }
   .row p { margin: 0; color: var(--muted); }
-  .row-stack { color: var(--faint); white-space: nowrap; transition: opacity 160ms ease; }
+  .row-stack { color: var(--faint); font-size: 0.9rem; white-space: nowrap; transition: opacity 160ms ease; }
   .row-arrow { color: var(--faint); transition: transform 180ms var(--ease-out), color var(--dur-quick) ease; }
   .row:hover .row-arrow { color: var(--text); }
   .row h3 { transition: color var(--dur-quick) ease, transform 180ms var(--ease-out); }

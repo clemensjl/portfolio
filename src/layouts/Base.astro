@@ -40,7 +40,9 @@ const site = (Astro.site?.href ?? '').replace(/\/$/, '');
     <meta name="description" content={description} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {!noindex && (
       <Fragment>
       <link rel="canonical" href={`${site}/${lang}${path}`} />

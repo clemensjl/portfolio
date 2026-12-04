@@ -1,5 +1,6 @@
 ---
-// Eigener Bereich: was Clemens mit KI kann. Sechs Karten, jede mit Beleg aus den Projekten.
+// Eigener Bereich: was Clemens mit KI kann. Die ersten zwei Faehigkeiten stehen gross mit Beleg,
+// der Rest als ruhige Liste darunter. Keine Nummern: die Punkte sind keine Abfolge.
 import { withAi } from '../data/skills';
 import { useTranslations, type Lang } from '../i18n';
 
@@ -7,56 +8,74 @@ interface Props { lang: Lang; headingLevel?: 'h2' | 'h3' }
 const { lang, headingLevel = 'h2' } = Astro.props;
 const t = useTranslations(lang);
 const H = headingLevel;
+const items = withAi[lang];
+const lead = items.slice(0, 2);
+const rest = items.slice(2);
 ---
 
 <div class="ai">
   <div class="ai-head">
-    <p class="kicker mono" data-reveal>{t('ai.kicker')}</p>
+    <p class="kicker" data-reveal>{t('ai.kicker')}</p>
     <H class="ai-title" id="ki-title" data-reveal>{t('ai.title')}</H>
     <p class="lede" data-reveal style="--i:1">{t('ai.lede')}</p>
   </div>
-  <ol class="cards">
-    {withAi[lang].map((c, i) => (
-      <li class="card" data-reveal style={`--i:${i % 3}`}>
-        <span class="num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+  <ul class="lead">
+    {lead.map((c, i) => (
+      <li data-reveal style={`--i:${i}`}>
         <h3>{c.title}</h3>
         <p>{c.text}</p>
         <p class="proof"><span>{t('ai.proof')}</span> {c.proof}</p>
       </li>
     ))}
-  </ol>
+  </ul>
+  <ul class="rest">
+    {rest.map((c, i) => (
+      <li data-reveal style={`--i:${i % 3}`}>
+        <h3>{c.title}</h3>
+        <div>
+          <p>{c.text}</p>
+          <p class="proof"><span>{t('ai.proof')}</span> {c.proof}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
 </div>
 
 <style>
   .ai-head { max-width: 46rem; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
-  .kicker { color: var(--muted); margin: 0 0 1rem; }
+  .kicker { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
   .ai-title { margin-bottom: 1.25rem; }
   .ai-head .lede { margin: 0; }
-  .cards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    /* feste Spaltenzahl: sechs Karten gehen in 3, 2 und 1 Spalten ohne Leerfeld auf */
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--border-soft);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding: clamp(1.4rem, 2.5vw, 2rem);
-    background: var(--bg);
-  }
-  .num { color: var(--accent); font-size: 0.85rem; }
-  .card h3 { margin: 0.25rem 0 0; font-size: clamp(1.15rem, 1rem + 0.4vw, 1.35rem); }
-  .card p { margin: 0; color: var(--muted); }
-  .proof { margin-top: auto !important; padding-top: 0.75rem; font-size: 0.9rem; color: var(--text) !important; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  p { margin: 0; color: var(--muted); }
+  .proof { font-size: 0.9rem; color: var(--text); }
   .proof span { color: var(--faint); }
-  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+  /* Zwei Belege gross nebeneinander, getrennt durch eine Linie oben statt durch Kartenrahmen */
+  .lead {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+  }
+  .lead li { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .lead h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.1; }
+  .lead p:not(.proof) { font-size: 1.05rem; max-width: 34em; }
+  .lead .proof { margin-top: auto; padding-top: 0.5rem; }
+
+  /* Der Rest als Liste: Titel links, Text und Beleg rechts */
+  .rest { margin-top: clamp(3rem, 7vh, 4.5rem); border-top: 1px solid var(--border-soft); }
+  .rest li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: 0.5rem clamp(1.5rem, 4vw, 4rem);
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .rest h3 { font-size: clamp(1.1rem, 1rem + 0.3vw, 1.25rem); }
+  .rest div { display: grid; gap: 0.4rem; max-width: 38rem; }
+
+  @media (max-width: 760px) {
+    .lead { grid-template-columns: 1fr; }
+    .rest li { grid-template-columns: 1fr; }
+  }
 </style>

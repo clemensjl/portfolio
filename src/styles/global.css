@@ -18,10 +18,14 @@
   --accent: var(--st-waiting);
   --accent-ink: #0f1319;
 
-  /* Radien: Flaechen 14/22, interaktive Elemente Pille */
-  --radius: 14px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
+  /* Radien: kantig. Knoepfe, Tags, Karten 4 px; Fotos und Vorschauen hoechstens 6 px */
+  --radius: 4px;
+  --radius-lg: 6px;
+
+  /* Ein Schriftgewicht fuer Hero, Ueberschriften und Fakt-Zahlen */
+  --weight-display: 600;
+  /* Fakt-Zahlen der Projekte: eine feste Groesse je Breakpoint, auf jeder Seite gleich */
+  --fact-size: 2.25rem;
 
   --font-display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
   --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -68,7 +72,7 @@ img, svg, video { display: block; max-width: 100%; }
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 640;
+  font-weight: var(--weight-display);
   line-height: 1.04;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -98,7 +102,7 @@ a:hover { text-decoration: underline; }
   padding: 0.6rem 1rem;
   background: var(--accent);
   color: var(--accent-ink);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   font-weight: 600;
 }
 /* Tastaturaktion: erscheint sofort, ohne Animation */
@@ -121,7 +125,7 @@ a:hover { text-decoration: underline; }
   gap: 0.5em;
   padding: 0.7rem 1.3rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   color: var(--text);
   background: var(--surface);
   font-weight: 550;
@@ -134,7 +138,7 @@ a:hover { text-decoration: underline; }
 }
 .btn:hover { background: var(--surface-2); border-color: var(--faint); text-decoration: none; }
 .btn:active { transform: scale(0.97); }
-.btn-primary { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 650; }
+.btn-primary { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
 .btn-primary:hover { background: #ffffff; border-color: #ffffff; }
 .btn .arrow { transition: transform var(--dur-quick) var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
@@ -143,16 +147,28 @@ a:hover { text-decoration: underline; }
 
 .tag {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius);
   color: var(--muted);
   border: 1px solid var(--border);
 }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-/* Handy: Tags und Status-Pillen nicht unter 13 px */
-@media (max-width: 720px) { .tag { font-size: 0.8125rem; } }
+
+/* Fakt-Zahlen (Startseite und Projektseiten): Wert oben, Label darunter darf umbrechen */
+.facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fact-size);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.facts dt { color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
+@media (max-width: 900px) { :root { --fact-size: 1.875rem; } }
 
 /* Rahmen aller Projekt-Vorschauen (Vertrag: src/components/previews/README.md) */
 .pv {

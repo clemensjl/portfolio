@@ -16,7 +16,9 @@ const en = useTranslations('en');
     <title>404 | Clemens Jele</title>
     <meta name="description" content="Seite nicht gefunden. Page not found." />
     <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <main id="main" class="container notfound">
@@ -37,7 +39,9 @@ const en = useTranslations('en');
 
 <style>
   .notfound { padding-block: clamp(4rem, 14vh, 9rem); display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .notfound h1 { grid-column: 1 / -1; font-size: clamp(5rem, 22vw, 16rem); line-height: 0.85; color: var(--accent); }
+  .notfound h1 { grid-column: 1 / -1; font-size: clamp(5rem, 22vw, 16rem); line-height: 0.85; letter-spacing: -0.055em; color: var(--text); }
+  /* Zwei Sprachen als Spalten mit Linie oben, wie die Listen der Seite */
+  .notfound section { border-top: 1px solid var(--border); padding-top: 1.5rem; }
   .notfound h2 { font-size: 1.6rem; margin-bottom: 0.75rem; }
   .notfound p { color: var(--muted); }
 </style>

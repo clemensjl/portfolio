@@ -1,5 +1,5 @@
 ---
-// Zertifikate als Lernpfad in drei Etappen. Abgeschlossene zeigen den Nachweis-Link,
+// Zertifikate als ruhige Liste, bei mehreren Etappen eine Liste je Etappe. Abgeschlossene zeigen den Nachweis-Link,
 // alles andere ist klar als geplant oder in Arbeit markiert.
 import { certificates, type CertPhase } from '../data/certificates';
 import { useTranslations, type Lang, type UiKey } from '../i18n';
@@ -21,7 +21,7 @@ const done = certificates.filter((c) => c.status === 'done').length;
 
 <div class="certs">
   <div class="certs-head">
-    <p class="kicker mono" data-reveal>{t('certs.kicker')}</p>
+    <p class="kicker" data-reveal>{t('certs.kicker')}</p>
     <h2 id="certs-title" data-reveal>{t('certs.title')}</h2>
     <p class="lede" data-reveal style="--i:1">{t('certs.lede')}</p>
     <p class="count mono" data-reveal style="--i:2">{done} / {certificates.length} {t('certs.count')}</p>
@@ -38,7 +38,7 @@ const done = certificates.filter((c) => c.status === 'done').length;
                 <span class="issuer">{c.issuer}</span>
                 <span class="topic">{c.topic[lang]}</span>
               </a>
-              <span class="status mono">{statusLabel[c.status]}</span>
+              <span class="status">{statusLabel[c.status]}</span>
             </li>
           ))}
         </ul>
@@ -49,59 +49,46 @@ const done = certificates.filter((c) => c.status === 'done').length;
 
 <style>
   .certs-head { max-width: 46rem; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
-  .kicker { color: var(--muted); margin: 0 0 1rem; }
+  .kicker { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
   .certs-head h2 { margin-bottom: 1.25rem; }
   .certs-head .lede { margin: 0 0 1rem; }
-  .count { color: var(--muted); margin: 0; font-size: 0.9rem; }
+  /* Zaehlerstand ist Zustandsdaten: Mono */
+  .count { color: var(--muted); margin: 0; font-size: 0.85rem; }
   .phases {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1.5rem, 3vw, 2.5rem);
   }
-  .phase h3 {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--muted);
-    margin: 0 0 0.9rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .phase ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-  .phases.single { grid-template-columns: 1fr; }
-  .single .phase ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
+  .phases.single { grid-template-columns: 1fr; max-width: 56rem; }
+  .phase h3 { font-size: 0.9rem; font-weight: 500; color: var(--muted); margin: 0 0 0.5rem; }
+  .phase ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+
+  /* Eine Zeile je Zertifikat: links Name, Anbieter, Thema; rechts der Zustand als farbiger Text */
   .cert {
-    position: relative;
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius);
-    background: var(--bg-raised);
-    transition: border-color var(--dur-quick) ease;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border-soft);
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--c, var(--border));
   }
-  .cert:hover { border-color: var(--border); }
+  .is-done { --c: var(--st-done); }
+  .is-learning { --c: var(--st-working); }
+  .is-planned { --c: var(--st-idle); }
   .cert a {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 1rem 1.1rem;
-    padding-right: 6.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    padding-block: 0.9rem;
     color: var(--text);
   }
   .cert a:hover { text-decoration: none; }
+  .cert a:hover .name { color: var(--accent); }
   .name { font-weight: 600; line-height: 1.3; }
   .issuer { color: var(--muted); font-size: 0.9rem; }
-  .topic { color: var(--faint); font-size: 0.85rem; margin-top: 0.2rem; }
-  .status {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-size: 0.72rem;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    pointer-events: none;
-  }
-  .is-learning .status { color: var(--text); border-color: var(--muted); }
-  .is-done { border-color: color-mix(in srgb, var(--st-done) 45%, var(--border)); }
-  .is-done .status { color: var(--bg); background: var(--st-done); border-color: var(--st-done); }
+  .topic { color: var(--faint); font-size: 0.85rem; }
+  .status { font-family: var(--font-mono); font-size: 0.78rem; color: var(--c); white-space: nowrap; }
+  .is-planned .status { color: var(--muted); }
   @media (max-width: 900px) { .phases { grid-template-columns: 1fr; } }
 </style>
