@@ -2,7 +2,7 @@
 title: agentfenster
 summary: "A control room for agents that click through Windows apps: the agent works on an invisible second desktop that you can watch live and take over at any time."
 stack: ["Python", "Win32", "MCP", "ConPTY"]
-role: Contributor in a team of two, Philipp is the main developer
+role: Co-developer in a team of two
 repo: https://github.com/clemensjl/agentfenster-mcp
 live: https://agentfenster.com
 image: /images/projects/agentfenster.jpg

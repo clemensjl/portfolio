@@ -29,6 +29,6 @@ MX Royale ist ein Motocross-Spiel, das ganz im Browser läuft. Es soll sich anf�
 
 Dahinter steht eine eigene Bike-Physik mit 240 Schritten pro Sekunde, gerendert mit Three.js. Dazu kommen 17 Strecken, Zeitfahren mit Geister-Fahrt, Rennen gegen KI-Fahrer, eine Tages-Challenge, Konten mit Rangliste, Online-Rennen über einen eigenen Server, bei denen alle in einer gemeinsamen Lobby landen und freie Plätze mit Bots aufgefüllt werden und Clips zum Teilen, alles in fünf Sprachen.
 
-Das Spiel entsteht im Team: Den Großteil von Physik, Strecken und Online-Teil baut Philipp, Raphael kümmert sich um die Menüs und den Auftritt auf CrazyGames. Von mir stammen die Bike-Modelle (die KTM 450 EXC aus Blender aufbereitet und ins Spiel gebracht, dazu die Stark Varg), der Sturz mit abfliegendem Fahrer, Dreck-Effekte, flüssigere Gegner im Online-Rennen, Ergänzungen an Garage und Startgatter-Menü und die Patchnotes für den Discord-Bot.
+Das Spiel entsteht im Team: Den Großteil von Physik, Strecken und Online-Teil baut Philipp, Raphael kümmert sich um die Menüs und den Auftritt auf CrazyGames. Von mir stammen die Bike-Modelle (die KTM 450 EXC aus Blender aufbereitet und ins Spiel gebracht, dazu die Stark Varg), die Garage und das Startgatter-Menü, der Sturz mit abfliegendem Fahrer, Dreck-Effekte, flüssigere Gegner im Online-Rennen, die Rangliste im Menü und das neue Kronen-Logo.
 
 MX Royale ist auf mxroyale.com spielbar, seit Ende November auch auf CrazyGames. Der Quellcode ist privat.

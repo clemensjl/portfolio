@@ -27,4 +27,4 @@ It is more than a text generator. The stories follow age-appropriate story patte
 
 The app is built and running, the payment model is in place, and new features go to a separate development instance before they go live. Right now we are looking for our first beta families before we open up.
 
-The three of us are building Märchenfuchs as Racep Labs. I work on the technical side: the Flutter app, the Supabase backend and the story pipeline behind it. Philipp writes most of the code.
+The three of us are building Märchenfuchs as Racep Labs. I am responsible for the technical side: the Flutter app, the Supabase backend and the story pipeline behind it.
