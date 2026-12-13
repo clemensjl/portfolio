@@ -24,7 +24,7 @@ const d = entry.data;
 
 // Seitentitel: "<Titel> – <kurzer Nutzen> | Clemens Jele", Nutzen = Summary bis zum ersten Doppelpunkt oder Komma
 const benefit = d.summary.split(/[:,]/)[0].trim().replace(/\.$/, '');
-const fullTitle = `${d.title} – ${benefit} | Clemens Jele`;
+const fullTitle = `${d.title}: ${benefit} | Clemens Jele`;
 const pageTitle = benefit && fullTitle.length <= 72 ? fullTitle : `${d.title} | Clemens Jele`;
 
 // Vorschaubild fuer Open Graph samt Massen
