@@ -31,4 +31,4 @@ Dahinter steht eine eigene Bike-Physik mit 240 Schritten pro Sekunde, gerendert 
 
 Das Spiel entsteht im Team: Den Großteil von Physik, Strecken und Online-Teil baut Philipp, Raphael kümmert sich um die Menüs und den Auftritt auf CrazyGames. Von mir stammen die Bike-Modelle (die KTM 450 EXC aus Blender aufbereitet und ins Spiel gebracht, dazu die Stark Varg), die Garage und das Startgatter-Menü, der Sturz mit abfliegendem Fahrer, Dreck-Effekte, flüssigere Gegner im Online-Rennen, die Rangliste im Menü und das neue Kronen-Logo.
 
-MX Royale ist auf mxroyale.com spielbar, seit Ende November auch auf CrazyGames. Der Quellcode ist privat.
+MX Royale ist auf mxroyale.com spielbar, seit Ende November auch auf CrazyGames.

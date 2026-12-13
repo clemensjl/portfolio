@@ -1,7 +1,7 @@
 // Mini-Cockpit im Agent-Deck-Bereich: drei Sessions, deren Terminals getaktet nachlaufen.
 // Eine stellt eine Rueckfrage als Dialog; die Antwort landet im Terminal und die Session
 // arbeitet weiter. Laeuft nur, solange der Bereich sichtbar, der Tab im Vordergrund und nicht
-// pausiert ist (Knopf in der Kopfleiste; mit prefers-reduced-motion beginnt es pausiert).
+// pausiert ist (Knopf in der Kopfleiste; mit prefers-reduced-motion entfaellt nur das Tippen).
 // Texte kommen als JSON aus der Komponente (src/i18n), hier steht nur das Verhalten.
 import type { Cockpit, CockpitLine } from '../i18n/de';
 
@@ -233,7 +233,6 @@ export function initCockpit() {
   orient();
 
   restart();
-  if (reduced.matches) setPaused(true);
   new IntersectionObserver((entries) => {
     inView = entries[entries.length - 1].isIntersecting;
     resume();

@@ -26,7 +26,7 @@ export default {
   'hero.ph.win': 'Fenster',
   'hero.ph.btn': 'Knopf',
   'deck.demo':
-    'Ein oranger Rahmen heißt, ein Agent braucht mich. Grün heißt, er ist fertig. Rückfragen kommen als Dialog zum Anklicken, und ein Board verteilt Aufgaben von selbst an freie Sessions. Unten läuft eine kleine Nachbildung. Die Rückfrage beantwortest du.',
+    'Du siehst auf einen Blick, welcher Agent arbeitet, welcher fertig ist und welcher auf dich wartet. Rückfragen beantwortest du mit einem Klick, und das Board verteilt deine Aufgaben von selbst an freie Sessions. Probier es unten aus.',
   'deck.more': 'Mehr zu Agent Deck',
   'deck.restart': 'Neu starten',
   'deck.pause': 'Pause',
@@ -54,9 +54,9 @@ export default {
   'mx.alt0': 'Hauptmenü von MX Royale mit Zeitfahren im Sunvale MX Park',
   'mx.alt1': 'Rennen in MX Royale, Blick von hinten auf das Fahrerfeld',
   'mx.alt2': 'Garage in MX Royale mit Farbauswahl für das Motorrad',
-  'mx.alt3': 'Streckeneditor von MX Royale mit Hindernissen und Tempoangaben',
+  'mx.alt3': 'Streckeneditor von MX Royale mit Hindernissen und Höhenprofil',
   'soul.text':
-    'Web-App und Landingpage, gebaut als Auftrag im Team, mit Konto, Testphase und Paketen.',
+    'Eine Auftragsarbeit. Wir haben die komplette Web-App gebaut und die Landingpage dazu.',
   'soul.alt': 'Landingpage der Soul Codes App mit Anmeldung und einer Übersicht der acht Systeme',
   'reg.count': 'Einträge',
   'home.caseStudy': 'Projektseite',

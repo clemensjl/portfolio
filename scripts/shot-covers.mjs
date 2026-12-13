@@ -1,6 +1,6 @@
 // Projektbilder (OG-Bild, Fallback in Listen) aus den echten Screenshots unter
 // public/images/shots/<slug>/: je Projekt ein aussagekraeftiger Schritt als JPEG 1200x750.
-//   node scripts/shot-covers.mjs
+//   node scripts/shot-covers.mjs [slug ...]
 import sharp from 'sharp';
 
 const covers = {
@@ -13,7 +13,10 @@ const covers = {
   'iris-rgb': 1,
 };
 
+const only = process.argv.slice(2);
+
 for (const [slug, step] of Object.entries(covers)) {
+  if (only.length && !only.includes(slug)) continue;
   const out = `public/images/projects/${slug}.jpg`;
   await sharp(`public/images/shots/${slug}/${step}.webp`)
     .resize(1200, 750)

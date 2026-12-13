@@ -29,7 +29,7 @@ const en: Record<keyof typeof de, string> = {
   'hero.ph.win': 'Window',
   'hero.ph.btn': 'Button',
   'deck.demo':
-    'An orange frame means an agent needs me. Green means it is done. Questions show up as a dialog you can click, and a board hands tasks to idle sessions on its own. Below is a small working replica. The question is yours to answer.',
+    'See at a glance which agent is working, which one is done and which one is waiting for you. Answer its questions with one click, and let the board hand your tasks to idle sessions. Try it below.',
   'deck.more': 'More about Agent Deck',
   'deck.restart': 'Restart',
   'deck.pause': 'Pause',
@@ -57,9 +57,9 @@ const en: Record<keyof typeof de, string> = {
   'mx.alt0': 'MX Royale main menu with a time trial at Sunvale MX Park',
   'mx.alt1': 'A race in MX Royale, seen from behind the pack',
   'mx.alt2': 'The MX Royale garage with colour options for the bike',
-  'mx.alt3': 'The MX Royale track editor with obstacles and speed markers',
+  'mx.alt3': 'The MX Royale track editor with obstacles and an elevation profile',
   'soul.text':
-    'A web app and landing page, built as client work in a team, with accounts, a free trial and paid plans.',
+    'Client work. We built the entire web app and the landing page that goes with it.',
   'soul.alt': 'Landing page of the Soul Codes App with sign-up and an overview of the eight systems',
   'reg.count': 'entries',
   'home.caseStudy': 'Project page',
