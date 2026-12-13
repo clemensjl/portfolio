@@ -1,11 +1,11 @@
 ---
-import '@fontsource-variable/bricolage-grotesque/wght.css';
-import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/funnel-display/wght.css';
+import '@fontsource-variable/funnel-sans/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 // Die zwei Schriften des ersten Viewports vorladen: der Name im Hero ist das LCP-Element.
-import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
-import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url';
+import textFont from '@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2?url';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -65,7 +65,7 @@ const site = (Astro.site?.href ?? '').replace(/\/$/, '');
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image:alt" content={imageAlt} />
-    <meta name="theme-color" content="#0d0f12" />
+    <meta name="theme-color" content="#f3f4f6" />
     <slot name="head" />
     {noindex && <meta name="robots" content="noindex" />}
     <script is:inline>

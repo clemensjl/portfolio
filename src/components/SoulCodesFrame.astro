@@ -1,0 +1,64 @@
+---
+// Bereich Soul Codes App: eine grosse Aufnahme im Browserrahmen, darunter zwei Saetze.
+// Auftragsarbeit: der Text sagt nur, was gebaut wurde.
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../i18n';
+import { shot } from '../lib/shots';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'projects'>;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const d = project.data;
+const slug = project.id.split('/')[1];
+const img = shot(d.preview ?? slug, 0);
+const host = d.live ? new URL(d.live).host.replace(/^www\./, '') : undefined;
+---
+
+<section class="sec soul" id={slug} aria-labelledby={`${slug}-title`}>
+  <div class="container">
+    <figure class="browser">
+      <div class="browser-bar" aria-hidden="true">
+        <span class="nav-dots"><i></i><i></i></span>
+        {host && <span class="url mono">{host}</span>}
+        <span class="wc"><i class="w-min"></i><i class="w-max"></i><i class="w-x"></i></span>
+      </div>
+      <img src={img.src} srcset={img.srcset} sizes="(max-width: 1240px) 92vw, 1140px" width={img.width} height={img.height} loading="lazy" decoding="async" alt={t('soul.alt')} />
+    </figure>
+    <div class="soul-text">
+      <div>
+        <h2 id={`${slug}-title`} style={`view-transition-name: title-${slug}`}>{d.title}</h2>
+        <p>{t('soul.text')}</p>
+      </div>
+      <div>
+        <dl class="sec-facts">
+          {d.facts.map((f) => (
+            <div><dd>{f.value}</dd><dt>{f.label}</dt></div>
+          ))}
+        </dl>
+        <div class="sec-links">
+          {d.live && <a class="btn btn-primary" href={d.live} rel="noopener" target="_blank">{t('projects.live')} <span class="arrow" aria-hidden="true">↗</span></a>}
+          <a class="btn" href={`/${lang}/projects/${slug}/`}>{t('home.caseStudy')} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .browser { max-width: 71.5rem; margin: 0 auto; border: 1px solid var(--text); border-radius: 8px; background: var(--bg-raised); overflow: hidden; box-shadow: 0 26px 44px -30px rgb(20 22 26 / 0.5); }
+  .browser-bar { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--text); color: var(--muted); }
+  .nav-dots { display: flex; gap: 6px; }
+  .nav-dots i { display: block; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; }
+  .url { flex: 1; min-width: 0; max-width: 26rem; margin-inline: auto; padding: 4px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); font-size: 0.72rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .browser img { width: 100%; height: auto; }
+
+  .soul-text { max-width: 71.5rem; margin: clamp(1.5rem, 3vw, 2.5rem) auto 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 5rem); align-items: start; }
+  h2 { margin-bottom: 1rem; }
+  .soul-text p { margin: 0; color: var(--muted); max-width: 46ch; }
+  .soul-text :global(.sec-facts) { margin-top: 0.6rem; padding-top: 0; border-top: 0; }
+  @media (max-width: 899.98px) { .soul-text { grid-template-columns: minmax(0, 1fr); } }
+</style>

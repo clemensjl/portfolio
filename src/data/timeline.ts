@@ -34,7 +34,6 @@ export const timeline: { when: Record<Lang, string>; title: Record<Lang, string>
     when: { de: 'Juli 2026', en: 'July 2026' },
     title: { de: 'Erstes Portfolio und garmopol-web', en: 'First portfolio and garmopol-web' },
     text: { de: 'Die erste Fassung dieser Seite geht online, dazu die Website für garmopol.', en: 'The first version of this site goes live, along with the website for garmopol.' },
-    href: 'projects/garmopol-web/',
   },
   {
     when: { de: 'Juli 2026', en: 'July 2026' },

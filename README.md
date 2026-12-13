@@ -7,11 +7,11 @@ Seit dem Redesign 2026 ist [jele.at](https://jele.at) selbst das Portfolio (Repo
 ## Portfolio
 
 - Content Collections (`src/content/projects`, `src/content/ventures`): neues Projekt = zwei Markdown-Dateien (de/en), sonst nichts
-- Die Startseite ist das Portfolio: Einträge mit `flagship`, `preview`, `facts` und `story` (genau vier Schritte) bekommen eine eigene Scroll-Sektion mit gepinnter Vorschau (`src/components/Showcase.astro`)
+- Die Startseite ist das Portfolio: Hero mit Agenten-Ablauf (`HeroAgent.astro`), danach je Hauptprojekt eine eigene Inszenierung (`AgentDeckDemo`, `AgentfensterStage`, `MxStack`, `SoulCodesFrame`). Reihenfolge und Fakt-Zahlen kommen aus `flagship` und `facts` im Content, die Zuordnung Slug zu Komponente steht in `src/pages/[lang]/index.astro`. Alle übrigen Projekte landen in der Liste (`ProjectRegister.astro`) mit Punkt-Ikone nach Slug (`DotIcon.astro`, unbekannte Slugs bekommen eine neutrale Ikone)
 - Vorschauen sind handgebaute Mini-UIs der echten Produkte in `src/components/previews/`; der Vertrag (cqw-Einheiten, `data-step` 0 bis 3, `.is-live`, Reduced Motion) steht in `src/components/previews/README.md`, neue Komponenten werden in `src/components/PreviewSlot.astro` registriert
 - Labor-Seiten unter `/lab/<name>/` zeigen jede Vorschau in drei Breiten mit Schritt-Schaltern (noindex, nicht in der Sitemap)
-- Bewegung ohne Bibliothek: `src/scripts/motion.ts` (IntersectionObserver, kein scroll-Listener) plus CSS scroll-driven animations hinter `@supports`
-- Wichtig: um eine Vorschau (`.pv`, Size-Container) nie ein Grid oder Flex legen, das sie vermisst. Das hat das erste Layout von 1 s auf 11 s getrieben (siehe Kommentar an `.pin-inner`)
+- Bewegung ohne Bibliothek, nur transform und opacity, kein scroll-Listener: `src/scripts/motion.ts` (Einblenden, Vorschauen) und je Inszenierung ein Modul (`hero-agent.ts`, `cockpit.ts`, `mx-stack.ts`, `agentfenster.ts`)
+- Wichtig: um eine Vorschau (`.pv`, Size-Container) nie ein Grid oder Flex legen, das sie vermisst. Das hat das erste Layout von 1 s auf 11 s getrieben
 - i18n über `[lang]`-Routen mit gemeinsamem Dictionary (`src/i18n`)
 - SEO: hreflang-Paare, Sitemap, OG-Image pro Seite
 

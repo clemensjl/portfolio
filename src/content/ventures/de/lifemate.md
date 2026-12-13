@@ -2,13 +2,13 @@
 title: Lifemate
 summary: "KI-gestützter Alltags-Companion: Kalender, Fitness, Ernährung, Finanzen und Lernen in einer App."
 role: Founder, Entwicklung
-status: In Entwicklung, das Backend zieht gerade auf Vercel um
+status: Pausiert, Backend abgeschaltet
 stack: ["Next.js", "React", "TypeScript", "Firebase", "Express"]
 live: https://life-mate.tech
 order: 2
 preview: lifemate
 facts:
-  - { value: "122", label: "Commits" }
+  - { value: "138", label: "Commits" }
   - { value: "2", label: "Frontends, eine Codebasis" }
 story:
   - title: "Der ganze Alltag auf einem Dashboard"
@@ -29,4 +29,4 @@ Technisch ist Lifemate ein Monorepo mit zwei Frontends (eine Web-App für Deskto
 
 Lifemate ist mein eigenes Projekt bei Racep Labs, von der Architektur bis zum Deployment.
 
-Gerade zieht das Backend von Google Cloud auf Vercel um. Bis das abgeschlossen ist, lässt sich die Oberfläche ansehen, Einträge werden aber noch nicht gespeichert.
+Das Backend läuft derzeit nicht, weil die Cloud-Kosten für ein Projekt ohne Nutzer zu hoch waren. Die Oberfläche lässt sich ansehen, Einträge werden aber nicht gespeichert.

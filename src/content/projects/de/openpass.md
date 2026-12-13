@@ -9,7 +9,7 @@ order: 6
 featured: false
 ---
 
-Passwort-Manager sind die eine Anwendung, bei der man dem Anbieter am meisten vertrauen muss und am wenigsten nachsehen kann. OpenPass dreht das um: Der Tresor wird auf dem Gerät verschlüsselt, der Server sieht nur Blobs, und der Server ist ein einzelnes Rust-Binary, das man selbst betreibt: Auf einem Raspberry Pi genügt Docker Compose.
+Passwort-Manager sind die eine Anwendung, bei der man dem Anbieter am meisten vertrauen muss und am wenigsten nachsehen kann. OpenPass dreht das um: Der Tresor wird auf dem Gerät verschlüsselt, der Server sieht nur Blobs, und der Server ist ein einzelnes Rust-Binary, das man selbst betreibt. Gedacht ist ein Raspberry Pi mit Docker Compose; das habe ich auf einem Pi noch nicht ausprobiert.
 
 Der Kern ist die Kryptografie: Argon2id für die Schlüsselableitung, XChaCha20-Poly1305 für den Tresor, ed25519 für Signaturen, jeweils gegen feste Testvektoren geprüft. Die Synchronisation arbeitet mit Vektor-Uhren und unveränderlichen Revisionen: ein Konflikt überschreibt nichts, sondern behält beide Stände.
 

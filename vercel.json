@@ -82,22 +82,22 @@
     },
     {
       "source": "/de/projects/techcompare",
-      "destination": "/de/projects/specmatch/",
+      "destination": "/de/projects/",
       "permanent": true
     },
     {
       "source": "/de/projects/techcompare/",
-      "destination": "/de/projects/specmatch/",
+      "destination": "/de/projects/",
       "permanent": true
     },
     {
       "source": "/en/projects/techcompare",
-      "destination": "/en/projects/specmatch/",
+      "destination": "/en/projects/",
       "permanent": true
     },
     {
       "source": "/en/projects/techcompare/",
-      "destination": "/en/projects/specmatch/",
+      "destination": "/en/projects/",
       "permanent": true
     },
     {
@@ -157,6 +157,66 @@
     },
     {
       "source": "/en/projects/kern-search/",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/de/projects/garmopol-web",
+      "destination": "/de/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/de/projects/garmopol-web/",
+      "destination": "/de/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/garmopol-web",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/garmopol-web/",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/de/projects/authcodegenerator",
+      "destination": "/de/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/de/projects/authcodegenerator/",
+      "destination": "/de/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/authcodegenerator",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/authcodegenerator/",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/de/projects/specmatch",
+      "destination": "/de/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/de/projects/specmatch/",
+      "destination": "/de/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/specmatch",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/specmatch/",
       "destination": "/en/projects/",
       "permanent": true
     }

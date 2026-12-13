@@ -22,16 +22,16 @@ story:
     text: "Numerologie, chinesische Metaphysik, Astrologie, Human Design, Kabbala, Nine Star Ki, Maya und Astrocartographie stehen nebeneinander, jedes mit eigenem Bereich in der Auswertung."
   - title: "Die eigenen Linien auf der Weltkarte"
     text: "Die Astrocartographie legt für jeden Planeten MC, IC, AC und DC über die Karte, markiert den Geburtsort und zeigt, wo sich mehrere Linien kreuzen."
-  - title: "Ein Bauplan fürs eigene Business"
-    text: "Aus der Auswertung werden konkrete Hinweise: wie man am besten arbeitet, wann ein Launch passt, welche Tage Rückenwind haben und wo auf der Welt die eigenen Linien verlaufen. Gerechnet wird im Browser, die Geburtsdaten bleiben auf dem Gerät, in fünf Sprachen."
+  - title: "Auswertung, Planer und Business-Ansicht"
+    text: "Neben dem Bericht gibt es eine Tagesansicht, einen Planer mit Monatschart, eine Business-Ansicht und das PDF zum Mitnehmen. Berechnet wird im Browser, die Oberfläche gibt es in fünf Sprachen."
 ---
 
 Die Soul Codes App ist das Produkt von Elite Leaders: eine Beratungs-App, die aus wenigen Geburtsangaben einen ausführlichen Report über acht Systeme erstellt. Seit dem Start am 15. September 2026 läuft sie auf soulcodes.app, der Zugang wird in Paketen über Digistore24 verkauft.
 
 Die Auswertung selbst ist eine einzige, sehr große Web-Datei, die alles im Browser berechnet. Planetenpositionen kommen aus astronomy-engine, die Deutungstexte liegen als Textbanken in der App. Davor steht ein schlanker Node.js-Server ohne npm-Abhängigkeiten, mit SQLite für Konten und Pakete, betrieben in Docker hinter Caddy.
 
-Ich arbeite im Team mit an der App und am Server. Von mir stammen unter anderem die spanische, portugiesische und französische Fassung mit allen Deutungsbanken, Korrekturen an der Astrocartographie-Karte und die Suchmaschinen-Anbindung der Startseite mit strukturierten Daten, Sitemap und IndexNow.
+Ich arbeite im Team an der App und am Server mit. Von mir stammen unter anderem die spanische, portugiesische und französische Fassung mit allen Deutungsbanken, Korrekturen an der Astrocartographie-Karte und die Suchmaschinen-Anbindung der Startseite mit strukturierten Daten, Sitemap und IndexNow.
 
 Ende Oktober habe ich die Oberfläche der App in fünf Runden neu gestaltet: Eingabeformular, Bericht, Sprachwahl und Zusatzmodule, dazu ein PDF-Report im Kapitel-Stil mit Deckblatt und einer Trennseite pro System sowie ein neues App-Icon.
 
-Im November ist die App weiter gewachsen: Sophia, eine KI-Assistentin, beantwortet Fragen zur eigenen Auswertung in jeder der fünf Sprachen, mit einer festen Kostengrenze pro Konto und Tag. Dazu kamen ein täglicher Numerologie-Bereich, ein Planer mit Monatschart, ein Namensgeber, ein Partner-Vergleich und eine Business Suite für Kursteilnehmer.
+Im November ist die App weiter gewachsen: Sophia, ein KI-Assistent, beantwortet Fragen zur eigenen Auswertung in jeder der fünf Sprachen, mit einer festen Kostengrenze pro Konto und Tag. Dazu kamen ein Tagesbereich, ein Planer mit Monatschart, ein Namensgeber, ein Partner-Vergleich und eine Business Suite für Kursteilnehmer.

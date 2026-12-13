@@ -2,7 +2,7 @@
 title: agentfenster
 summary: "Kontrollraum für Klick-Agenten unter Windows: der Agent arbeitet auf einem unsichtbaren zweiten Desktop, live beobachtbar und jederzeit übernehmbar."
 stack: ["Python", "Win32", "MCP", "ConPTY"]
-role: Mitentwicklung im Zweierteam
+role: Mitarbeit im Zweierteam, Hauptentwickler ist Philipp
 repo: https://github.com/clemensjl/agentfenster-mcp
 live: https://agentfenster.com
 image: /images/projects/agentfenster.jpg

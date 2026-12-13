@@ -1,0 +1,132 @@
+---
+// Bereich MX Royale: dunkle Flaeche, vier echte Aufnahmen als Fensterstapel zum Durchblaettern.
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang, type UiKey } from '../i18n';
+import { shot } from '../lib/shots';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'projects'>;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const d = project.data;
+const slug = project.id.split('/')[1];
+const shots = [0, 1, 2, 3].map((i) => ({
+  ...shot(d.preview ?? slug, i),
+  cap: t(`mx.cap${i}` as UiKey),
+  alt: t(`mx.alt${i}` as UiKey),
+}));
+---
+
+<section class="sec mx" id={slug} aria-labelledby={`${slug}-title`}>
+  <div class="container mx-grid">
+    <div class="mx-text">
+      <h2 id={`${slug}-title`} style={`view-transition-name: title-${slug}`}>{d.title}</h2>
+      <p>{d.summary}</p>
+      {d.role && <p class="mx-role">{d.role}</p>}
+      <dl class="sec-facts">
+        {d.facts.map((f) => (
+          <div><dd>{f.value}</dd><dt>{f.label}</dt></div>
+        ))}
+      </dl>
+      <div class="sec-links">
+        {d.live && <a class="btn play" href={d.live} rel="noopener" target="_blank">{t('mx.play')} <span class="arrow" aria-hidden="true">↗</span></a>}
+        <a class="btn" href={`/${lang}/projects/${slug}/`}>{t('home.caseStudy')} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <p class="mx-also">{t('mx.also')}</p>
+    </div>
+    <div class="stack-col" role="group" aria-roledescription={t('mx.stackRole')} aria-label={t('mx.stack')} data-mx-stack>
+      <div class="stack">
+        {shots.map((s, i) => (
+          <figure class="card" data-pos={i} data-cap={s.cap} aria-hidden={i ? 'true' : undefined}>
+            <div class="card-bar mono" aria-hidden="true">{s.cap}<span class="wc"><i class="w-min"></i><i class="w-max"></i><i class="w-x"></i></span></div>
+            <img src={s.src} srcset={s.srcset} sizes="(max-width: 899px) 88vw, 760px" width={s.width} height={s.height} loading="lazy" decoding="async" draggable="false" alt={s.alt} />
+          </figure>
+        ))}
+      </div>
+      <div class="stack-ctl">
+        <button type="button" aria-label={t('mx.prev')} data-mx-prev><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6" /></svg></button>
+        <button type="button" aria-label={t('mx.next')} data-mx-next><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6" /></svg></button>
+        <span class="mono count" data-mx-count>1 / {shots.length}</span>
+        <span class="cap" data-mx-cap>{shots[0].cap}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initMxStack } from '../scripts/mx-stack';
+  initMxStack();
+</script>
+
+<style>
+  .mx { --edge: #5f646c; background: var(--text); color: var(--bg); }
+  .mx :global(:focus-visible) { outline-color: var(--bg); }
+  .mx-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .stack-col { min-width: 0; }
+  .stack { --sx: 30px; --sy: 22px; display: grid; padding: calc(var(--sy) * 3) calc(var(--sx) * 3) 0 0; }
+  .card {
+    grid-area: 1 / 1;
+    position: relative;
+    margin: 0;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    background: var(--text);
+    transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease-out;
+  }
+  .card-bar { display: flex; align-items: center; height: 30px; padding: 0 12px; border-bottom: 1px solid var(--edge); font-size: 0.7rem; }
+  .card-bar .wc { margin-left: auto; gap: 12px; opacity: 0.7; }
+  .card-bar .wc i { width: 8px; height: 8px; }
+  .card-bar .wc :global(.w-x)::before, .card-bar .wc :global(.w-x)::after { top: 3px; }
+  .card img { width: 100%; height: auto; border-radius: 0 0 7px 7px; }
+  /* Karten weiter hinten dunkeln ab: eine deckende Flaeche, nur ihre Deckkraft aendert sich */
+  .card::after { content: ''; position: absolute; inset: 0; border-radius: 7px; background: var(--text); opacity: 0; transition: opacity 0.26s ease-out; pointer-events: none; }
+  .card[data-pos='0'] { z-index: 4; cursor: pointer; }
+  .card[data-pos='1'] { z-index: 3; transform: translate(var(--sx), calc(var(--sy) * -1)) scale(0.985); }
+  .card[data-pos='2'] { z-index: 2; transform: translate(calc(var(--sx) * 2), calc(var(--sy) * -2)) scale(0.97); }
+  .card[data-pos='3'] { z-index: 1; transform: translate(calc(var(--sx) * 3), calc(var(--sy) * -3)) scale(0.955); }
+  .card[data-pos='1']::after { opacity: 0.45; }
+  .card[data-pos='2']::after { opacity: 0.64; }
+  .card[data-pos='3']::after { opacity: 0.78; }
+  .card:global(.leaving) { transform: translate(-9%, 5%) rotate(-2.5deg); opacity: 0; transition-duration: 0.19s; }
+
+  .stack-ctl { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  .stack-ctl button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--bg);
+    border-radius: 6px;
+    background: none;
+    color: var(--bg);
+    cursor: pointer;
+    transition: transform 0.12s ease-out;
+  }
+  .stack-ctl button:hover { background: var(--bg); color: var(--text); }
+  .stack-ctl button:active { transform: scale(0.94); }
+  .stack-ctl svg { width: 18px; height: 18px; }
+  .count { margin-left: 10px; font-size: 0.76rem; }
+  .cap { margin-left: 6px; font-size: 0.9rem; color: var(--ink-dim); }
+
+  h2 { margin-bottom: 1.1rem; }
+  .mx-text p { max-width: 40ch; margin: 0; color: #dcdfe4; }
+  .mx-text .mx-role, .mx-text .mx-also { margin-top: 0.75rem; font-size: 0.9rem; color: var(--ink-dim); }
+  .mx-text :global(.sec-facts) { border-top-color: var(--edge); }
+  .mx-text :global(.sec-facts dt) { color: var(--ink-dim); }
+  .mx-text .btn { border-color: var(--bg); color: var(--bg); }
+  .mx-text .btn:hover { background: var(--bg); color: var(--text); }
+  .mx-text .play { background: var(--bg); color: var(--text); min-height: 52px; padding-inline: 1.5rem; }
+  .mx-text .play:hover { background: var(--agent); border-color: var(--agent); color: var(--accent-ink); }
+
+  /* Im Quelltext steht der Text vor dem Stapel (Ueberschrift zuerst), auf breiten Schirmen rechts davon */
+  .mx-text { order: 2; }
+  @media (max-width: 899.98px) {
+    .mx-grid { grid-template-columns: minmax(0, 1fr); }
+    .mx-text { order: 0; }
+  }
+  @media (max-width: 639.98px) { .stack { --sx: 12px; --sy: 12px; } }
+</style>

@@ -12,7 +12,7 @@ flagship: 0
 variant: stage
 preview: agent-deck
 facts:
-  - { value: "4.4.4", label: "aktuelle Version" }
+  - { value: "5.0.3", label: "aktuelle Version" }
   - { value: "6", label: "Coding-Agenten" }
 story:
   - title: "Ein Cockpit für alle Sessions"
@@ -35,6 +35,8 @@ Seit Version 3.4 gibt es den Master-Modus: Eine Session bekommt die Rolle Master
 
 Mit Version 4.4 wählt man Modell und Denkaufwand direkt beim Start, live aus dem, was die jeweilige CLI gerade anbietet. Veraltete Agent-CLIs aktualisiert Agent Deck beim Start selbst.
 
-Version 4.4.4 bringt das Board: Aufgaben stehen als Zettel in den Spalten To do, Als Nächstes, Arbeitet, Offen und Fertig. Ein Master verteilt die Zettel selbst an freie Sessions oder startet neue, und die Phase wandert mit, sobald eine Session loslegt, nachfragt oder fertig ist. Die Kontingent-Anzeige zeigt jetzt alle Konten, auch ohne laufende Session.
+Seit Version 4.4.4 gibt es das Board: Aufgaben stehen als Zettel in den Spalten To do, Als Nächstes, Arbeitet, Offen und Fertig. Ein Master verteilt die Zettel selbst an freie Sessions oder startet neue, und die Phase wandert mit, sobald eine Session loslegt, nachfragt oder fertig ist. Die Kontingent-Anzeige zeigt alle Konten, auch ohne laufende Session.
 
-Der Quellcode ist privat; der Installer und die Update-Metadaten liegen in einem öffentlichen Release-Repo. Aktuell bei Version 4.4.4.
+Mit Version 4.5 kam Senden dazu: Ein Auftrag geht an eine oder mehrere Sessions, über agentcall auch an Sessions im Team, und zu jedem Versand zeigt ein Popup den Stand je Ziel. Version 5.0 vom 12. Dezember bringt ein neues Design mit Reitern oben statt der Seitenleiste, einem Startmenü und neuem Logo. Außerdem legen sich unbenutzte, verdeckte Claude-Sessions nach einer einstellbaren Zeit schlafen und geben ihren Speicher frei, ihr Verlauf bleibt erhalten.
+
+Der Quellcode ist privat; der Installer und die Update-Metadaten liegen in einem öffentlichen Release-Repo. Aktuell bei Version 5.0.3.

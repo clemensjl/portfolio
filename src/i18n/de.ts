@@ -1,5 +1,5 @@
 export default {
-  'site.title': 'Clemens Jele – Agent-Tools, Apps, Browserspiel MX Royale',
+  'site.title': 'Clemens Jele: Agent-Tools, Apps, Browserspiel MX Royale',
   'site.description':
     'Schüler an der HTL Mössingerstraße in Klagenfurt. Ich baue praktische Tools: Desktop-Utilities, Web-Apps und Automatisierung rund um echte Workflows.',
   'nav.home': 'Start',
@@ -14,6 +14,49 @@ export default {
   'hero.ctaEmail': 'E-Mail schreiben',
   'hero.sub':
     'Schüler an der HTL Mössingerstraße. Ich baue Werkzeuge für KI-Agenten, Windows-Tools und vieles mehr.',
+  'hero.skip': 'Überspringen',
+  'hero.replay': 'Nochmal aufbauen',
+  'hero.done': 'Fertig',
+  'hero.agent': 'Agent',
+  'hero.winAlt': 'Agent Deck mit sechs laufenden Sessions, rechts das Terminal von Claude Code',
+  'hero.winDrag': 'Fenster verschieben: Pfeiltasten bewegen, Eingabetaste setzt zurück',
+  'hero.winHint': 'verschiebbar',
+  'hero.ph.name': 'Überschrift',
+  'hero.ph.text': 'Satz',
+  'hero.ph.win': 'Fenster',
+  'hero.ph.btn': 'Knopf',
+  'deck.demo':
+    'Ein oranger Rahmen heißt, ein Agent braucht mich. Grün heißt, er ist fertig. Rückfragen kommen als Dialog zum Anklicken, und ein Board verteilt Aufgaben von selbst an freie Sessions. Unten läuft eine kleine Nachbildung. Die Rückfrage beantwortest du.',
+  'deck.more': 'Mehr zu Agent Deck',
+  'deck.restart': 'Neu starten',
+  'deck.sessions': 'Sessions',
+  'deck.tech': 'Technik',
+  'af.you': 'Dein Bildschirm',
+  'af.youNote': 'Maus und Tastatur bleiben bei dir. Im Fenster siehst du live, was der Agent macht.',
+  'af.agent': 'Desktop des Agenten',
+  'af.invisible': 'unsichtbar',
+  'af.agentNote': 'Hier klickt und tippt der Agent.',
+  'af.steps': 'Vier Ansichten aus agentfenster',
+  'af.shotAlt': 'Aufnahme aus agentfenster',
+  'af.app': 'Programm',
+  'mx.stack': 'Aufnahmen aus MX Royale',
+  'mx.stackRole': 'Bildstapel',
+  'mx.prev': 'Vorherige Aufnahme',
+  'mx.next': 'Nächste Aufnahme',
+  'mx.play': 'Jetzt spielen',
+  'mx.also': 'Läuft auf mxroyale.com und auf CrazyGames.',
+  'mx.cap0': 'Menü',
+  'mx.cap1': 'Rennen',
+  'mx.cap2': 'Garage',
+  'mx.cap3': 'Streckeneditor',
+  'mx.alt0': 'Hauptmenü von MX Royale mit Zeitfahren im Sunvale MX Park',
+  'mx.alt1': 'Rennen in MX Royale, Blick von hinten auf das Fahrerfeld',
+  'mx.alt2': 'Garage in MX Royale mit Farbauswahl für das Motorrad',
+  'mx.alt3': 'Streckeneditor von MX Royale mit Hindernissen und Tempoangaben',
+  'soul.text':
+    'Web-App und Landingpage, gebaut als Auftrag im Team. Gerechnet wird im Browser, die Eingaben bleiben auf dem Gerät.',
+  'soul.alt': 'Landingpage der Soul Codes App mit Anmeldung und einer Übersicht der acht Systeme',
+  'reg.count': 'Einträge',
   'home.caseStudy': 'Projektseite',
   'home.ventureMore': 'Mehr zu Racep Labs',
   'home.moreTitle': 'Weitere Projekte',
@@ -71,14 +114,6 @@ export default {
   'footer.github': 'GitHub',
   'contact.phone': 'Anrufen',
   'contact.whatsapp': 'WhatsApp',
-  'now.title': 'Laufende Sessions',
-  'now.updated': 'Stand',
-  'now.working': 'Arbeitet',
-  'now.waiting': 'Wartet',
-  'now.done': 'Fertig',
-  'now.sum.working': 'aktiv',
-  'now.sum.waiting': 'wartend',
-  'now.sum.done': 'fertig',
   'timeline.kicker': 'Werdegang',
   'timeline.title': 'Bisher',
   'contact.reveal': 'Telefon und WhatsApp anzeigen',
@@ -114,3 +149,90 @@ export default {
   'legal.datenschutz.description': 'Wie diese Website mit personenbezogenen Daten umgeht.',
   'legal.stand': 'Stand',
 } as const;
+
+// Mini-Cockpit im Agent-Deck-Bereich. Zeilenarten: c Befehl (wird getippt), o Ausgabe, g gut, w Warnung.
+// Die Session mit `ask: true` stellt nach ihrer letzten Zeile die Rückfrage.
+export type CockpitLine = readonly ['c' | 'o' | 'g' | 'w', string];
+export interface Cockpit {
+  states: { a: string; b: string; f: string };
+  // Zusammenfassung in der Kopfzeile: "2 arbeiten, 1 braucht dich"
+  sum: { a1: string; aN: string; b: string; f: string };
+  sessions: { agent: string; project: string; icon: string; ask?: boolean; lines: CockpitLine[] }[];
+  ask: { who: string; text: string; live: string; answers: [string, string]; branches: [CockpitLine[], CockpitLine[]] };
+}
+
+export const cockpit: Cockpit = {
+  states: { a: 'arbeitet', b: 'braucht dich', f: 'fertig' },
+  sum: { a1: 'arbeitet', aN: 'arbeiten', b: 'braucht dich', f: 'fertig' },
+  sessions: [
+    {
+      agent: 'Claude Code',
+      project: 'mx-royale',
+      icon: 'claude',
+      lines: [
+        ['c', 'claude "Rangliste im Menü lädt doppelt"'],
+        ['o', 'Lese src/menu/rangliste.ts'],
+        ['o', 'Lese src/net/api.ts'],
+        ['o', 'Beim Öffnen laufen zwei Abrufe, einer reicht'],
+        ['o', 'Bearbeite src/menu/rangliste.ts'],
+        ['c', 'npm test'],
+        ['g', 'Alle Tests bestanden'],
+        ['c', 'git commit -m "Rangliste: nur ein Abruf beim Öffnen"'],
+        ['g', 'Commit erstellt'],
+      ],
+    },
+    {
+      agent: 'Codex',
+      project: 'agent-deck',
+      icon: 'codex',
+      ask: true,
+      lines: [
+        ['c', 'codex "Board: freie Session selbst wählen"'],
+        ['o', 'Lese src/board/verteiler.ts'],
+        ['o', 'Lese src/sessions/zustand.ts'],
+        ['o', 'Bearbeite src/board/verteiler.ts'],
+        ['c', 'npm test'],
+        ['w', 'verteiler.test.ts: ein Test schlägt fehl'],
+      ],
+    },
+    {
+      agent: 'Gemini CLI',
+      project: 'portfolio',
+      icon: 'gemini',
+      lines: [
+        ['c', 'gemini "Aufnahmen der Projekte verkleinern"'],
+        ['o', 'Lese public/images/shots'],
+        ['o', 'Wandle Aufnahmen in WebP um'],
+        ['o', 'Bearbeite src/lib/shots.ts'],
+        ['o', 'Trage srcset für drei Breiten ein'],
+        ['c', 'npm run build'],
+        ['g', 'Build ohne Fehler'],
+        ['o', 'Prüfe Seitengewicht'],
+        ['c', 'git commit -m "Aufnahmen als WebP mit srcset"'],
+        ['g', 'Commit erstellt'],
+      ],
+    },
+  ],
+  ask: {
+    who: 'Codex, agent-deck',
+    text: 'Ein Test schlägt fehl. Wie soll ich weitermachen?',
+    live: 'Rückfrage von Codex: Ein Test schlägt fehl. Wie soll ich weitermachen? Zwei Antworten stehen im Cockpit bereit.',
+    answers: ['Tests zuerst reparieren', 'Trotzdem committen'],
+    branches: [
+      [
+        ['o', 'Lese src/board/verteiler.test.ts'],
+        ['o', 'Der Test erwartet noch die alte Reihenfolge'],
+        ['o', 'Bearbeite src/board/verteiler.test.ts'],
+        ['c', 'npm test'],
+        ['g', 'Alle Tests bestanden'],
+        ['c', 'git commit -m "Board wählt freie Session selbst"'],
+        ['g', 'Commit erstellt'],
+      ],
+      [
+        ['c', 'git commit -m "Board wählt freie Session selbst"'],
+        ['g', 'Commit erstellt'],
+        ['w', 'Offen bleibt: verteiler.test.ts'],
+      ],
+    ],
+  },
+};

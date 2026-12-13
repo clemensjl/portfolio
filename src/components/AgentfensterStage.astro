@@ -1,0 +1,184 @@
+---
+// Bereich agentfenster: zwei Arbeitsflaechen nebeneinander. Links der eigene Bildschirm mit dem
+// Fenster von agentfenster (echte Aufnahmen, vier Ansichten aus `story`), rechts der unsichtbare
+// Desktop, auf dem der Agent klickt. Die Aufnahmen zeigen das Programm selbst, deshalb stehen sie
+// auf der Seite des eigenen Bildschirms: dort schaut man dem Agenten zu.
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../i18n';
+import { shot } from '../lib/shots';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'projects'>;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const d = project.data;
+const slug = project.id.split('/')[1];
+const steps = d.story ?? [];
+// Ohne Geschichte bleibt eine einzelne Aufnahme stehen
+const shots = (steps.length ? steps : [{ title: d.title, text: '' }]).map((s, i) => ({
+  ...shot(d.preview ?? slug, i),
+  alt: `${t('af.shotAlt')}: ${s.title}`,
+}));
+---
+
+<section class="sec af" id={slug} aria-labelledby={`${slug}-title`} data-af>
+  <div class="container">
+    <div class="af-head">
+      <h2 id={`${slug}-title`} style={`view-transition-name: title-${slug}`}>{d.title}</h2>
+      <p class="af-lede">{d.summary}</p>
+    </div>
+
+    <div class="stage">
+      <figure class="desk desk-you">
+        <figcaption><span class="desk-name">{t('af.you')}</span><span class="desk-note">{t('af.youNote')}</span></figcaption>
+        <div class="app">
+          <div class="app-bar mono" aria-hidden="true">{d.title}<span class="wc"><i class="w-min"></i><i class="w-max"></i><i class="w-x"></i></span></div>
+          <div class="app-view">
+            {shots.map((s, i) => (
+              <img class:list={[{ on: i === 0 }]} data-af-shot src={s.src} srcset={s.srcset} sizes="(max-width: 899px) 90vw, 820px" width={s.width} height={s.height} loading="lazy" decoding="async" alt={s.alt} aria-hidden={i ? 'true' : undefined} />
+            ))}
+          </div>
+        </div>
+      </figure>
+
+      <figure class="desk desk-agent">
+        <figcaption><span class="desk-name">{t('af.agent')}</span><span class="chip mono">{t('af.invisible')}</span><span class="desk-note">{t('af.agentNote')}</span></figcaption>
+        <div class="apps" aria-hidden="true">
+          <div class="box b1"><span class="mono">{t('af.app')}</span></div>
+          <div class="box b2"><span class="mono">{t('af.app')}</span></div>
+          <div class="box b3"><span class="mono">{t('af.app')}</span></div>
+          <div class="ptr">
+            <svg viewBox="0 0 22 24"><path d="M2 2v17.2l5-4.6 3.3 7.2 2.9-1.3-3.3-7.1h6.9z" /></svg>
+            <span class="ptr-tag">{t('hero.agent')}</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="af-foot">
+      {steps.length > 0 && (
+        <div class="af-steps">
+          <div class="af-tabs" role="tablist" aria-label={t('af.steps')}>
+            {steps.map((s, i) => (
+              <button class="af-tab" role="tab" type="button" id={`af-tab-${i}`} aria-controls={`af-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.title}</button>
+            ))}
+          </div>
+          {steps.map((s, i) => (
+            <p class="af-panel" role="tabpanel" id={`af-panel-${i}`} aria-labelledby={`af-tab-${i}`} hidden={i !== 0}>{s.text}</p>
+          ))}
+        </div>
+      )}
+      <div class="af-side">
+        <dl class="sec-facts">
+          {d.facts.map((f) => (
+            <div><dd>{f.value}</dd><dt>{f.label}</dt></div>
+          ))}
+        </dl>
+        <div class="sec-links">
+          {d.live && <a class="btn btn-primary" href={d.live} rel="noopener" target="_blank">{t('projects.live')} <span class="arrow" aria-hidden="true">↗</span></a>}
+          <a class="btn" href={`/${lang}/projects/${slug}/`}>{t('home.caseStudy')} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAgentfenster } from '../scripts/agentfenster';
+  initAgentfenster();
+</script>
+
+<style>
+  .af { background: var(--surface-2); }
+  .af-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .af-lede { margin: 0; color: var(--muted); max-width: 52ch; }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(0.75rem, 1.6vw, 1.5rem); align-items: stretch; }
+  .desk { position: relative; display: flex; flex-direction: column; margin: 0; min-width: 0; padding: clamp(0.75rem, 1.6vw, 1.25rem); border-radius: 8px; }
+  figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.75rem; margin-bottom: clamp(0.75rem, 1.4vw, 1.1rem); }
+  .desk-name { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .desk-note { flex-basis: 100%; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
+
+  /* Der eigene Bildschirm: fest, hell, mit Punktraster wie der Arbeitsbereich oben */
+  .desk-you {
+    border: 1px solid var(--text);
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+  .app { border: 1px solid var(--text); border-radius: 7px; background: var(--text); box-shadow: 0 22px 40px -28px rgb(20 22 26 / 0.55); overflow: hidden; }
+  .app-bar { display: flex; align-items: center; height: 32px; padding: 0 12px; background: var(--bg-raised); border-bottom: 1px solid var(--text); font-size: 0.72rem; font-weight: 500; }
+  .app-bar .wc { margin-left: auto; color: var(--muted); }
+  .app-view { display: grid; aspect-ratio: 16 / 10; }
+  .app-view img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.22s ease-out; }
+  .app-view img:global(.on) { opacity: 1; }
+
+  /* Der Desktop des Agenten: gestrichelt, weil ihn niemand sieht */
+  /* overflow: clip haelt die (unsichtbare) Flaeche des Zeigers im Rahmen: nichts verlaesst diesen Desktop */
+  .desk-agent { border: 1.5px dashed var(--agent); background: var(--bg-raised); overflow: clip; }
+  .chip { padding: 2px 7px; border-radius: 3px; background: var(--agent); color: var(--accent-ink); font-size: 0.68rem; line-height: 1.4; }
+  .apps { position: relative; flex: 1; min-height: 13rem; }
+  .box { position: absolute; border: 1.5px solid var(--border); border-radius: 5px; background: var(--bg); }
+  .box span { display: block; padding: 5px 8px; border-bottom: 1.5px solid var(--border); color: var(--muted); font-size: 0.66rem; }
+  /* Blauer Rahmen liegt als eigene Ebene darueber: nur seine Deckkraft aendert sich */
+  .box::after { content: ''; position: absolute; inset: -1.5px; border: 1.5px solid var(--agent); border-radius: 5px; opacity: 0; }
+  .b1 { left: 0; top: 0; width: 62%; height: 46%; }
+  .b2 { right: 0; top: 24%; width: 52%; height: 44%; }
+  .b3 { left: 10%; bottom: 0; width: 58%; height: 40%; }
+  .ptr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: translate(28%, 20%); }
+  .ptr svg { display: block; width: 22px; height: 24px; }
+  .ptr path { fill: var(--agent); stroke: var(--bg-raised); stroke-width: 1.5; stroke-linejoin: round; }
+  .ptr-tag { position: absolute; left: 15px; top: 20px; padding: 3px 8px 4px; background: var(--agent); color: var(--accent-ink); border-radius: 2px 6px 6px 6px; font-size: 0.7rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+
+  /* Der Zeiger besucht die drei Programme der Reihe nach; das besuchte bekommt den blauen Rahmen */
+  @media (prefers-reduced-motion: no-preference) {
+    .ptr { animation: af-ptr 7.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; animation-play-state: paused; }
+    .box::after { animation: af-box 7.5s linear infinite; animation-play-state: paused; }
+    .b2::after { animation-delay: 2.5s; }
+    .b3::after { animation-delay: 5s; }
+    .b2::after, .b3::after { animation-fill-mode: backwards; }
+    .af:global(.is-live) .ptr, .af:global(.is-live) .box::after { animation-play-state: running; }
+  }
+  @media (prefers-reduced-motion: reduce) { .b1::after { opacity: 1; } }
+  @keyframes af-ptr {
+    0%, 26% { transform: translate(28%, 20%); }
+    33%, 60% { transform: translate(54%, 44%); }
+    67%, 93% { transform: translate(30%, 72%); }
+    100% { transform: translate(28%, 20%); }
+  }
+  @keyframes af-box {
+    0%, 2% { opacity: 0; }
+    4%, 27% { opacity: 1; }
+    31%, 100% { opacity: 0; }
+  }
+
+  .af-foot { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 1.5rem clamp(0.75rem, 1.6vw, 1.5rem); margin-top: clamp(1rem, 2vw, 1.5rem); align-items: start; }
+  .af-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .af-tab {
+    min-height: 56px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+  }
+  .af-tab:hover { border-color: var(--text); }
+  .af-tab[aria-selected='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .af-panel { margin: 1rem 0 0; max-width: 62ch; color: var(--muted); min-height: 4.8em; }
+  .af-side :global(.sec-facts) { margin-top: 0; padding-top: 0; border-top: 0; }
+
+  @media (max-width: 899.98px) {
+    .af-head, .stage, .af-foot { grid-template-columns: minmax(0, 1fr); }
+    .apps { min-height: 11rem; }
+    .af-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

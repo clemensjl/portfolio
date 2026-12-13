@@ -1,0 +1,219 @@
+---
+// Bereich Agent Deck: ein kleines, bedienbares Cockpit mit drei Sessions.
+// Verhalten in src/scripts/cockpit.ts, Texte in src/i18n (cockpit), Fakten aus dem Content.
+import type { CollectionEntry } from 'astro:content';
+import DotIcon from './DotIcon.astro';
+import { useTranslations, cockpitText, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'projects'>;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const d = project.data;
+const slug = project.id.split('/')[1];
+const text = cockpitText(lang);
+---
+
+<section class="sec ad" id={slug} aria-labelledby={`${slug}-title`}>
+  <div class="container">
+    <div class="ad-head">
+      <div>
+        <h2 id={`${slug}-title`} style={`view-transition-name: title-${slug}`}>{d.title}</h2>
+        <p class="ad-text">{d.summary}</p>
+        <p class="ad-text">{t('deck.demo')}</p>
+      </div>
+      <div>
+        <dl class="sec-facts">
+          {d.facts.map((f) => (
+            <div><dd>{f.value}</dd><dt>{f.label}</dt></div>
+          ))}
+          <div class="tech"><dd>{d.stack.join(', ')}</dd><dt class="vh">{t('deck.tech')}</dt></div>
+        </dl>
+        <div class="sec-links">
+          {d.download && <a class="btn btn-primary" href={d.download} rel="noopener" target="_blank">{t('projects.download')} <span class="arrow" aria-hidden="true">↗</span></a>}
+          <a class="btn" href={`/${lang}/projects/${slug}/`}>{t('deck.more')} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck" data-cockpit>
+      <script type="application/json" is:inline set:html={JSON.stringify(text)} />
+      <div class="deck-bar">
+        <span class="ik"><DotIcon name="deck" /></span>
+        <strong>{d.title}</strong>
+        <span class="mono deck-status" data-deck-status>{`${text.sessions.length} ${t('deck.sessions')}`}</span>
+        <button class="mini" type="button" data-deck-restart>{t('deck.restart')}</button>
+      </div>
+      <div class="deck-body">
+        <div class="tabs" role="tablist" aria-label={t('deck.sessions')} aria-orientation="vertical">
+          {text.sessions.map((s, k) => (
+            <button class="tab" role="tab" type="button" id={`deck-tab-${k}`} aria-controls={`deck-panel-${k}`} aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1} data-state="a">
+              <span class="ik"><DotIcon name={s.icon} /></span>
+              <span class="tab-t"><span class="tab-n">{s.agent}</span><span class="tab-p mono">{s.project}</span></span>
+              <span class="tab-state"><span class="lamp"></span><span class="tab-state-text">{text.states.a}</span></span>
+              <canvas class="act" aria-hidden="true"></canvas>
+            </button>
+          ))}
+        </div>
+        <div class="deck-main">
+          {text.sessions.map((s, k) => (
+            <div class="term" role="tabpanel" id={`deck-panel-${k}`} aria-labelledby={`deck-tab-${k}`} tabindex="0" hidden={k !== 0}>
+              <div class="term-head">{s.agent}, {s.project}</div>
+            </div>
+          ))}
+          <div class="ask" role="group" aria-labelledby="deck-ask-text" data-deck-ask hidden>
+            <p class="ask-who mono">{text.ask.who}</p>
+            <p class="ask-text" id="deck-ask-text">{text.ask.text}</p>
+            <div class="ask-btns">
+              <button class="btn btn-primary" type="button" data-answer="0">{text.ask.answers[0]}</button>
+              <button class="btn" type="button" data-answer="1">{text.ask.answers[1]}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="vh" aria-live="polite" data-deck-live></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCockpit } from '../scripts/cockpit';
+  initCockpit();
+</script>
+
+<style>
+  .ad-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: end;
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+  h2 { margin-bottom: 1.1rem; }
+  .ad-text { color: var(--muted); max-width: 62ch; margin: 0; }
+  .ad-text + .ad-text { margin-top: 0.7rem; }
+  .sec-facts { margin-top: 0; }
+  .tech dd { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; }
+
+  .ik { display: inline-block; flex: none; width: 28px; height: 28px; }
+
+  .deck { background: var(--bg-raised); border: 1px solid var(--text); border-radius: 8px; overflow: hidden; box-shadow: 0 26px 44px -30px rgb(20 22 26 / 0.5); }
+  .deck-bar { display: flex; align-items: center; gap: 12px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--border); }
+  .deck-bar .ik { width: 20px; height: 20px; }
+  .deck-bar strong { font-weight: 600; font-size: 0.9rem; }
+  .deck-status { margin-left: auto; color: var(--muted); font-size: 0.75rem; text-align: right; }
+  .mini {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .mini:hover { background: var(--bg); border-color: var(--text); }
+
+  .deck-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+  .tabs { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-right: 1px solid var(--border); background: var(--bg); }
+  .tab {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-areas: 'ik t' 'z z';
+    gap: 8px 12px;
+    align-items: center;
+    min-height: 96px;
+    padding: 12px 104px 12px 12px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .tab:hover { background: var(--surface-2); }
+  .tab[aria-selected='true'] { background: var(--bg-raised); border-color: var(--border); }
+  /* Rahmenfarbe ist der Zustand: orange braucht dich, gruen fertig */
+  .tab[data-state='b'] { border-color: var(--needs); }
+  .tab[data-state='f'] { border-color: var(--done); }
+  .tab .ik { grid-area: ik; }
+  .tab-t { grid-area: t; display: flex; flex-direction: column; min-width: 0; }
+  .tab-n { font-weight: 600; font-size: 0.9rem; line-height: 1.2; }
+  .tab-p { font-size: 0.72rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab-state { grid-area: z; display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; }
+  .lamp { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--agent); }
+  .tab[data-state='a'] .lamp { animation: lamp 1.6s ease-in-out infinite; }
+  .tab[data-state='b'] .lamp { background: var(--needs); }
+  .tab[data-state='f'] .lamp { background: var(--done); }
+  @keyframes lamp { 50% { opacity: 0.25; } }
+  .act { position: absolute; right: 12px; top: 12px; width: 84px; height: 36px; }
+
+  .deck-main { position: relative; min-width: 0; background: var(--text); }
+  .term {
+    height: 340px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 18px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: #d9dee4;
+    overflow-wrap: anywhere;
+    scrollbar-color: #3a424d transparent;
+  }
+  .deck-main.asking .term { padding-bottom: calc(var(--ask-h, 160px) + 28px); }
+  .term:focus-visible { outline-color: var(--bg); outline-offset: -5px; }
+  .term :global(.term-head) { color: var(--ink-dim); margin-bottom: 8px; }
+  .term :global(.ln) { display: flex; gap: 10px; }
+  .term :global(.pr) { flex: none; width: 10px; color: var(--ink-dim); }
+  .term :global(.pk) { flex: none; width: 10px; display: inline-flex; align-items: center; height: 1.7em; }
+  .term :global(.pk)::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #56606c; }
+  .term :global(.ln.g .pk)::before { background: #37b46a; }
+  .term :global(.ln.w .pk)::before { background: #f0703a; }
+  .term :global(.ln.a), .term :global(.ln.c) { color: #f4f6f8; }
+
+  .ask {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 16px;
+    background: var(--bg-raised);
+    color: var(--text);
+    border: 2px solid var(--needs);
+    border-radius: 6px;
+    animation: ask-in 200ms var(--ease-out) both;
+  }
+  @keyframes ask-in { from { opacity: 0; transform: translateY(8px); } }
+  .ask-who { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 0.72rem; }
+  .ask-who::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--needs); }
+  .ask-text { margin: 4px 0 12px; font-weight: 600; }
+  .ask-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ask-btns .btn { padding-block: 0; font-size: 0.86rem; }
+
+  @media (max-width: 900px) {
+    .ad-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .deck-body { grid-template-columns: minmax(0, 1fr); }
+    .tabs { flex-direction: row; gap: 4px; padding: 8px; border-right: 0; border-bottom: 1px solid var(--border); }
+    .tab { flex: 1 1 0; min-width: 0; min-height: 88px; padding: 10px 8px; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'ik' 't' 'z'; gap: 6px; align-content: start; }
+    .tab .ik { width: 22px; height: 22px; }
+    .act { display: none; }
+    .tab-n { font-size: 0.78rem; }
+    .tab-p { font-size: 0.68rem; }
+    .tab-state { font-size: 0.7rem; gap: 6px; }
+    .term { height: 320px; padding: 14px; font-size: 0.74rem; }
+    .ask-btns .btn { flex: 1 1 auto; white-space: normal; text-align: center; justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .deck-status { display: none; }
+    .mini { margin-left: auto; }
+  }
+</style>

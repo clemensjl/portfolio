@@ -8,7 +8,7 @@ live: https://maerchenfuchs.com
 order: 1
 preview: maerchenfuchs
 facts:
-  - { value: "906", label: "Commits in der App" }
+  - { value: "977", label: "Commits in der App" }
   - { value: "3", label: "Gründer bei Racep Labs" }
 story:
   - title: "Jeden Abend eine neue Geschichte"
@@ -27,4 +27,4 @@ Dahinter steckt mehr als ein Textgenerator: Die Geschichten folgen altersgerecht
 
 Die App ist gebaut und läuft, das Bezahlmodell steht, eine getrennte Entwicklungsinstanz nimmt neue Features auf, bevor sie live gehen. Aktuell suchen wir die ersten Beta-Familien, bevor wir öffnen.
 
-Wir bauen Märchenfuchs zu dritt als Racep Labs. Ich verantworte die technische Umsetzung: die Flutter-App, das Supabase-Backend und die Story-Pipeline dahinter.
+Wir bauen Märchenfuchs zu dritt als Racep Labs. Ich arbeite an der technischen Umsetzung mit: an der Flutter-App, am Supabase-Backend und an der Story-Pipeline dahinter. Den größten Teil des Codes schreibt Philipp.

@@ -1,0 +1,54 @@
+---
+// Punkt-Ikone aus einem 5x5- oder 7x7-Raster. `name` ist ein Projekt-Slug oder ein Agentenname.
+// Unbekannte Namen bekommen die neutrale Ikone (leerer Rahmen), damit neue Projekte nie ohne Zeichen dastehen.
+interface Props {
+  name: string;
+}
+
+const patterns: Record<string, string> = {
+  // Cockpit
+  deck: '.xxx. x...x x.x.x x...x .xxx.',
+  claude: 'x.x.x .xxx. xxxxx .xxx. x.x.x',
+  codex: '.xxx. x...x x...x x...x .xxx.',
+  gemini: '..x.. .xxx. xxxxx .xxx. ..x..',
+  // Projekte, nach Slug
+  agentfenster: 'xxxxxxx xxxxxxx x.....x x.....x x.....x x.....x xxxxxxx',
+  'soul-codes': '.xx.xx. xxxxxxx xxxxxxx xxxxxxx .xxxxx. ..xxx.. ...x...',
+  'kern-clean': '.....x. ....x.. ...x... ..xxx.. .xxxxx. .x.x.x. .x.x.x.',
+  kernmind: 'xx...xx xx...xx ..x.x.. ...x... ..x.x.. xx...xx xx...xx',
+  'iris-rgb': '..xxx.. .x...x. x..x..x x.xxx.x x..x..x .x...x. ..xxx..',
+  agentshot: 'xx...xx x.....x ....... ...x... ....... x.....x xx...xx',
+  'perfect-tracking': '......x ......x ....x.x ....x.x ..x.x.x x.x.x.x x.x.x.x',
+  'hengst-client': 'xxxxxxx x..x..x x..x..x xxxxxxx x..x..x x..x..x xxxxxxx',
+  openpass: '..xxx.. .x...x. .x...x. xxxxxxx xxx.xxx xxx.xxx xxxxxxx',
+  'claude-skills': '....... ......x .....x. x...x.. .x.x... ..x.... .......',
+  // Armband-Impuls und Sprachwelle
+  hoerpuls: '....... ...x... ...x... ..x.x.. xx..x.x .....x. .......',
+  'agent-voice': '...x... .x.x.x. .xxxxx. xxxxxxx .xxxxx. .x.x.x. ...x...',
+  'panini-tracker': '..xxx.. .x.x.x. xx.x.xx x.xxx.x xx.x.xx .x.x.x. ..xxx..',
+  'racep-labs': 'xxx.... xxx.... xxx.... ....... ....xxx ....xxx ....xxx',
+  'agent-deck': 'xxxxxxx x.....x x.x.x.x x.....x x.x.x.x x.....x xxxxxxx',
+  'mx-royale': '....... ..x.... .xxx... xxxxx.x ......x .....xx xxxxxxx',
+};
+const fallback = '....... .xxxxx. .x...x. .x...x. .x...x. .xxxxx. .......';
+
+const rows = (patterns[Astro.props.name] ?? fallback).split(' ');
+const n = rows.length;
+const g = 4;
+const dots = rows.flatMap((row, y) =>
+  [...row].map((c, x) => ({ x: x * g + 2, y: y * g + 2, on: c === 'x', c: x + y })),
+);
+---
+
+<svg class="dot-icon" viewBox={`0 0 ${n * g} ${n * g}`} aria-hidden="true" focusable="false">
+  {dots.map((d) => (
+    <circle cx={d.x} cy={d.y} r={d.on ? 1.5 : 0.55} class={d.on ? 'on' : 'off'} style={d.on ? `--c:${d.c}` : undefined} />
+  ))}
+</svg>
+
+<style>
+  .dot-icon { display: block; width: 100%; height: 100%; overflow: visible; }
+  circle { transform-box: fill-box; transform-origin: center; }
+  .on { fill: currentColor; }
+  .off { fill: var(--dot); }
+</style>

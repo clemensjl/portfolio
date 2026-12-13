@@ -1,0 +1,112 @@
+---
+// Liste der weiteren Projekte: eine Zeile je Eintrag der Content Collection, mit Punkt-Ikone
+// nach Slug. Bei Hover und Tastaturfokus legt sich der Auswahlrahmen des Agenten um die Zeile.
+import type { CollectionEntry } from 'astro:content';
+import DotIcon from './DotIcon.astro';
+import { useTranslations, type Lang, type UiKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { lang, projects } = Astro.props;
+const t = useTranslations(lang);
+const rows = [
+  ...projects.map((p) => {
+    const slug = p.id.split('/')[1];
+    return {
+      slug,
+      href: `/${lang}/projects/${slug}/`,
+      title: p.data.title,
+      text: p.data.summary,
+      type: t(`projects.cat.${p.data.category}` as UiKey),
+    };
+  }),
+  // Das Startup liegt in einer eigenen Collection und hat eine eigene Seite
+  { slug: 'racep-labs', href: `/${lang}/startup/`, title: t('home.ventureRowTitle'), text: t('home.ventureRowText'), type: t('home.ventureRowMeta') },
+];
+---
+
+<section class="sec reg" id="more" aria-labelledby="more-title">
+  <div class="container">
+    <div class="reg-head">
+      <h2 id="more-title">{t('home.moreTitle')}</h2>
+      <span class="mono">{rows.length} {t('reg.count')}</span>
+    </div>
+    <ul class="rows">
+      {rows.map((r) => (
+        <li class="row">
+          <span class="ik"><DotIcon name={r.slug} /></span>
+          <h3><a href={r.href} style={`view-transition-name: title-${r.slug}`}>{r.title}</a></h3>
+          <p>{r.text}</p>
+          <span class="type mono">{r.type}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="all"><a class="btn" href={`/${lang}/projects/`}>{t('home.allProjects')} <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<style>
+  .reg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .reg-head .mono { color: var(--muted); }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 14rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem clamp(1rem, 2.4vw, 2rem);
+    min-height: 64px;
+    padding: 0.8rem 0.75rem;
+    /* gepunktete Trennlinie aus dem Punktraster */
+    background: radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 100% / 8px 3px repeat-x;
+  }
+  /* Auswahlrahmen mit vier Griffpunkten, wie ihn der Agent im Hero aufzieht */
+  .row::before {
+    content: '';
+    position: absolute;
+    inset: -4px -9px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease-out;
+    background:
+      linear-gradient(var(--agent), var(--agent)) 0 0 / 7px 7px no-repeat,
+      linear-gradient(var(--agent), var(--agent)) 100% 0 / 7px 7px no-repeat,
+      linear-gradient(var(--agent), var(--agent)) 0 100% / 7px 7px no-repeat,
+      linear-gradient(var(--agent), var(--agent)) 100% 100% / 7px 7px no-repeat,
+      linear-gradient(var(--agent), var(--agent)) 3px 3px / calc(100% - 6px) 1px no-repeat,
+      linear-gradient(var(--agent), var(--agent)) 3px calc(100% - 3px) / calc(100% - 6px) 1px no-repeat,
+      linear-gradient(var(--agent), var(--agent)) 3px 3px / 1px calc(100% - 6px) no-repeat,
+      linear-gradient(var(--agent), var(--agent)) calc(100% - 3px) 3px / 1px calc(100% - 6px) no-repeat;
+  }
+  .row:hover::before, .row:focus-within::before { opacity: 1; }
+  .ik { display: block; width: 28px; height: 28px; color: var(--text); }
+  h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+  h3 a { color: var(--text); }
+  /* der Link fuellt die ganze Zeile: eine grosse Trefferflaeche, ein Tabstopp */
+  h3 a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+  /* Fokus zeigt der Auswahlrahmen der Zeile (blau, 3:1 auf der Flaeche) */
+  h3 a:focus-visible { outline: none; }
+  h3 a:hover { text-decoration: none; }
+  .row:hover h3 a { color: var(--agent); }
+  .row p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+  .type { color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
+  /* Die Punkte der Ikone schlagen einmal diagonal durch */
+  @media (prefers-reduced-motion: no-preference) {
+    .row:hover .ik :global(.on), .row:focus-within .ik :global(.on) { animation: reg-wave 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--c) * 38ms); }
+  }
+  @keyframes reg-wave { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.7); } }
+  .all { margin: 2.25rem 0 0; }
+
+  @media (max-width: 759.98px) {
+    .row { grid-template-columns: 28px minmax(0, 1fr); align-items: start; padding: 0.9rem 0.5rem; }
+    .row::before { inset: -3px -4px; }
+    .ik { grid-row: 1 / span 2; margin-top: 2px; }
+    h3, .row p { grid-column: 2; }
+    /* die Rubrik steht auf der Projektseite, hier fehlt der Platz */
+    .type { display: none; }
+  }
+</style>

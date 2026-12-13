@@ -15,8 +15,7 @@ Keine nachgebauten Oberflaechen, keine Mockups.
 ## Verhalten
 
 `Shots.astro` haelt den bisherigen Vertrag: Wurzel `.pv` mit `data-preview` und `data-step="0..3"`.
-Die Showcase-Sektion schaltet `data-step` beim Scrollen, Kacheln mit `data-autoplay` schalten selbst
-durch. Desktop blendet die Bilder ineinander, Hochformat schiebt den aktiven Screen in die Mitte.
+Kacheln mit `data-autoplay` schalten `data-step` selbst durch. Desktop blendet die Bilder ineinander, Hochformat schiebt den aktiven Screen in die Mitte.
 
 ## Inhalt der Bilder
 

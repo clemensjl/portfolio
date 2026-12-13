@@ -1,5 +1,5 @@
-import de from './de';
-import en from './en';
+import de, { cockpit as cockpitDe } from './de';
+import en, { cockpit as cockpitEn } from './en';
 
 export const languages = { de: 'Deutsch', en: 'English' } as const;
 export type Lang = keyof typeof languages;
@@ -10,6 +10,9 @@ const ui: Record<Lang, Record<UiKey, string>> = { de, en };
 export function useTranslations(lang: Lang) {
   return (key: UiKey): string => ui[lang][key];
 }
+
+// Texte des Mini-Cockpits (Terminalzeilen, Rückfrage) je Sprache
+export const cockpitText = (lang: Lang) => (lang === 'de' ? cockpitDe : cockpitEn);
 
 export function otherLang(lang: Lang): Lang {
   return lang === 'de' ? 'en' : 'de';

@@ -9,7 +9,7 @@ order: 6
 featured: false
 ---
 
-A password manager is the one app where you have to trust the vendor the most and can check the least. OpenPass flips that around. The vault is encrypted on your device, the server only ever sees encrypted blobs, and that server is a single Rust binary you run yourself. On a Raspberry Pi, Docker Compose is all you need.
+A password manager is the one app where you have to trust the vendor the most and can check the least. OpenPass flips that around. The vault is encrypted on your device, the server only ever sees encrypted blobs, and that server is a single Rust binary you run yourself. It is meant for a Raspberry Pi with Docker Compose, which I have not tried on a Pi yet.
 
 The core is the cryptography: Argon2id for key derivation, XChaCha20-Poly1305 for the vault and ed25519 for signatures, each tested against fixed test vectors. Sync uses vector clocks and immutable revisions, so a conflict never overwrites anything. Both versions are kept instead.
 
