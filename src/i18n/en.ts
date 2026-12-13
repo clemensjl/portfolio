@@ -57,7 +57,7 @@ const en: Record<keyof typeof de, string> = {
   'mx.alt2': 'The MX Royale garage with colour options for the bike',
   'mx.alt3': 'The MX Royale track editor with obstacles and speed markers',
   'soul.text':
-    'A web app and landing page, built as client work in a team. Everything is calculated in the browser, so what you enter stays on your device.',
+    'A web app and landing page, built as client work in a team, with accounts, a free trial and paid plans.',
   'soul.alt': 'Landing page of the Soul Codes App with sign-up and an overview of the eight systems',
   'reg.count': 'entries',
   'home.caseStudy': 'Project page',

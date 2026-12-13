@@ -42,12 +42,11 @@ const software: Record<string, { category: string; os?: string }> = {
   'kern-clean': { category: 'UtilitiesApplication', os: 'Windows' },
   kernmind: { category: 'ProductivityApplication', os: 'Web browser' },
   'soul-codes': { category: 'LifestyleApplication', os: 'Web browser' },
-  specmatch: { category: 'ShoppingApplication', os: 'Web browser' },
   'panini-tracker': { category: 'EntertainmentApplication', os: 'Web browser' },
   'perfect-tracking': { category: 'HealthApplication' },
   openpass: { category: 'SecurityApplication' },
   'hengst-client': { category: 'GameApplication' },
-  authcodegenerator: { category: 'DeveloperApplication' },
+  'agent-voice': { category: 'UtilitiesApplication', os: 'Windows' },
   'claude-skills': { category: 'DeveloperApplication' },
 };
 const sw = software[slug];
@@ -74,8 +73,8 @@ const main =
         genre: lang === 'de' ? 'Motocross-Rennspiel' : 'Motocross racing',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       }
-    : slug === 'garmopol-web'
-      ? { '@type': 'WebSite', ...common }
+    : slug === 'hoerpuls'
+      ? { '@type': 'CreativeWork', ...common }
       : {
           '@type': 'SoftwareApplication',
           ...common,

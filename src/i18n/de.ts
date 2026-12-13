@@ -54,7 +54,7 @@ export default {
   'mx.alt2': 'Garage in MX Royale mit Farbauswahl für das Motorrad',
   'mx.alt3': 'Streckeneditor von MX Royale mit Hindernissen und Tempoangaben',
   'soul.text':
-    'Web-App und Landingpage, gebaut als Auftrag im Team. Gerechnet wird im Browser, die Eingaben bleiben auf dem Gerät.',
+    'Web-App und Landingpage, gebaut als Auftrag im Team, mit Konto, Testphase und Paketen.',
   'soul.alt': 'Landingpage der Soul Codes App mit Anmeldung und einer Übersicht der acht Systeme',
   'reg.count': 'Einträge',
   'home.caseStudy': 'Projektseite',

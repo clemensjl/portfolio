@@ -6,6 +6,15 @@
 // Agent Deck, KernMind und agentfenster haben inzwischen echte Vorschauen: ihre Bilder
 // kommen aus scripts/preview-shots.mjs, nicht mehr von hier.
 import { chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
+
+const font = (pkg, name) =>
+  readFileSync(`node_modules/@fontsource-variable/${pkg}/files/${name}-latin-wght-normal.woff2`).toString('base64');
+const fontCss = `
+  @font-face { font-family: 'Funnel Display'; font-weight: 300 800;
+    src: url(data:font/woff2;base64,${font('funnel-display', 'funnel-display')}) format('woff2'); }
+  @font-face { font-family: 'Funnel Sans'; font-weight: 300 800;
+    src: url(data:font/woff2;base64,${font('funnel-sans', 'funnel-sans')}) format('woff2'); }`;
 
 const covers = [
   {
@@ -13,13 +22,13 @@ const covers = [
     de: {
       kicker: 'Self-hosted · AGPL-3.0',
       title: 'OpenPass',
-      line: 'Passwort-Tresor, der auf dem Gerät verschlüsselt wird — der eigene Server sieht nur Blobs.',
+      line: 'Passwort-Tresor, der auf dem Gerät verschlüsselt wird, der eigene Server sieht nur Blobs.',
       foot: 'Pre-Audit-Alpha · noch nicht veröffentlicht',
     },
     en: {
       kicker: 'Self-hosted · AGPL-3.0',
       title: 'OpenPass',
-      line: 'A password vault encrypted on the device — your own server only ever sees blobs.',
+      line: 'A password vault encrypted on the device, your own server only ever sees blobs.',
       foot: 'Pre-audit alpha · not released yet',
     },
     chips: ['Rust', 'SQLite', 'Argon2id', 'XChaCha20', 'Tauri'],
@@ -43,26 +52,31 @@ const covers = [
 ];
 
 const css = `
+  ${fontCss}
   :root {
-    --bg: #16191d; --surface: #1e2228; --border: #30363d;
-    --text: #e6e9ec; --muted: #9aa3ad; --accent: #3fb950;
+    --bg: #F3F4F6; --surface: #FFFFFF; --border: #D5D8DD;
+    --text: #14161A; --muted: #4a4f57; --accent: #1F4DFF;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; width: 1200px; height: 675px; background: var(--bg); color: var(--text);
-    font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.5;
+    margin: 0; width: 1200px; height: 675px; color: var(--text);
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, rgba(20,22,26,0.14) 1.5px, transparent 1.6px);
+    background-size: 32px 32px; background-position: 16px 16px;
+    font-family: 'Funnel Sans', sans-serif; line-height: 1.5;
     display: flex; flex-direction: column; justify-content: center; padding: 0 84px;
   }
-  .rule { height: 1px; background: var(--border); margin-bottom: 40px; }
+  .rule { width: 72px; height: 6px; background: var(--accent); margin-bottom: 40px; }
   .kicker {
     font-family: Consolas, monospace; font-size: 20px; letter-spacing: 0.08em;
     text-transform: uppercase; color: var(--accent); margin-bottom: 22px;
   }
-  h1 { font-size: 64px; font-weight: 650; letter-spacing: -0.03em; margin: 0 0 18px; }
-  p { font-size: 27px; color: var(--muted); margin: 0; max-width: 900px; }
+  h1 { font-family: 'Funnel Display', sans-serif; font-size: 80px; font-weight: 700;
+       letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 18px; }
+  p { font-size: 28px; color: var(--muted); margin: 0; max-width: 900px; }
   .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 40px; }
   .chip {
-    font-family: Consolas, monospace; font-size: 19px; color: var(--muted);
+    font-family: Consolas, monospace; font-size: 19px; color: var(--text);
     border: 1px solid var(--border); background: var(--surface);
     border-radius: 999px; padding: 7px 17px;
   }
@@ -88,6 +102,7 @@ try {
           <div class="chips">${c.chips.map((s) => `<span class="chip">${s}</span>`).join('')}</div>
           <div class="foot">${t.foot}</div>
         </body>`);
+      await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: out });
       await page.close();
       console.log(out, 'geschrieben');
