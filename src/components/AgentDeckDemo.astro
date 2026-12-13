@@ -163,8 +163,9 @@ const text = cockpitText(lang);
 
   .deck-main { position: relative; min-width: 0; background: var(--text); }
   .term {
-    height: 340px;
+    height: 560px;
     overflow-y: auto;
+    scrollbar-width: none;
     overscroll-behavior: contain;
     padding: 16px 18px;
     font-family: var(--font-mono);
@@ -172,8 +173,8 @@ const text = cockpitText(lang);
     line-height: 1.7;
     color: #d9dee4;
     overflow-wrap: anywhere;
-    scrollbar-color: #3a424d transparent;
   }
+  .term::-webkit-scrollbar { display: none; }
   .deck-main.asking .term { padding-bottom: calc(var(--ask-h, 160px) + 28px); }
   .term:focus-visible { outline-color: var(--bg); outline-offset: -5px; }
   .term :global(.term-head) { color: var(--ink-dim); margin-bottom: 8px; }
@@ -214,7 +215,7 @@ const text = cockpitText(lang);
     .tab-n { font-size: 0.78rem; }
     .tab-p { font-size: 0.68rem; }
     .tab-state { font-size: 0.7rem; gap: 6px; }
-    .term { height: 320px; padding: 14px; font-size: 0.74rem; }
+    .term { height: 600px; padding: 14px; font-size: 0.74rem; }
     .ask-btns .btn { flex: 1 1 auto; white-space: normal; text-align: center; justify-content: center; }
   }
   @media (max-width: 480px) {
