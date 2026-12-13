@@ -19,8 +19,10 @@ export function initMxStack() {
         c.dataset.pos = String(p);
         if (p) c.setAttribute('aria-hidden', 'true'); else c.removeAttribute('aria-hidden');
       });
-      count.textContent = `${order[0] + 1} / ${cards.length}`;
-      cap.textContent = cards[order[0]].dataset.cap ?? '';
+      // nur bei echtem Wechsel schreiben: der Bereich ist aria-live und soll beim Laden nichts ansagen
+      const now = `${order[0] + 1} / ${cards.length}`, label = cards[order[0]].dataset.cap ?? '';
+      if (count.textContent !== now) count.textContent = now;
+      if (cap.textContent !== label) cap.textContent = label;
     };
     const forward = () => {
       if (busy) return;

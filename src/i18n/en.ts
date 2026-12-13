@@ -32,6 +32,8 @@ const en: Record<keyof typeof de, string> = {
     'An orange frame means an agent needs me. Green means it is done. Questions show up as a dialog you can click, and a board hands tasks to idle sessions on its own. Below is a small working replica. The question is yours to answer.',
   'deck.more': 'More about Agent Deck',
   'deck.restart': 'Restart',
+  'deck.pause': 'Pause',
+  'deck.resume': 'Resume',
   'deck.sessions': 'Sessions',
   'deck.tech': 'Built with',
   'af.you': 'Your screen',

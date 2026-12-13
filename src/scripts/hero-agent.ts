@@ -3,8 +3,9 @@
 // aendert nur opacity und transform. Ohne JS, mit prefers-reduced-motion und beim zweiten
 // Besuch der Sitzung steht sofort der Endzustand.
 //
-// Ablauf: Rahmen aufziehen, Name tippen, Satz einrasten, Fenster aufziehen, zwei Knoepfe
-// setzen, "Fertig" klicken, dann zieht sich der Zeiger in den Punkt des Logos zurueck.
+// Ablauf (rund 3 s): Das Fenster mit der Aufnahme ist sofort gemalt und wird an seinen Platz
+// gezogen, dann Name tippen, Satz einrasten, zwei Knoepfe setzen, "Fertig" klicken. Zum Schluss
+// zieht sich der Zeiger in den Punkt des Logos zurueck.
 
 type Rect = { x: number; y: number; w: number; h: number };
 const CANCEL = Symbol('cancel');
@@ -86,7 +87,7 @@ export function initHero() {
   };
   const click = async (id: number) => {
     agent.classList.add('down');
-    await wait(120, id);
+    await wait(110, id);
     agent.classList.remove('down');
   };
 
@@ -147,7 +148,7 @@ export function initHero() {
     const dot = document.querySelector<SVGElement>('[data-agent-home]');
     const target = dot ? rel(dot) : { x: pos.x, y: -40, w: 0, h: 0 };
     const x0 = pos.x, y0 = pos.y, x1 = target.x + target.w / 2 - 2, y1 = target.y + target.h / 2 - 2;
-    await tween(520, (t) => {
+    await tween(450, (t) => {
       const e = ease(t);
       setAgent(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e, 1 - 0.55 * e);
     }, id);
@@ -165,7 +166,7 @@ export function initHero() {
     root.classList.add('js-build');
     built.forEach((el) => el.classList.remove('is-in'));
     off = { x: 0, y: 0 };
-    applyWin();
+    win.style.transform = '';
     text.style.transform = '';
     chip.classList.remove('done');
     chip.classList.add('on');
@@ -175,26 +176,11 @@ export function initHero() {
     if (document.activeElement === replay) skip.focus();
     replay.hidden = true;
 
-    const H = rel(hero);
-    const R = { name: rel(h1), text: rel(text), win: rel(win), btn1: rel(btn1), btn2: rel(btn2), chip: rel(chip) };
-
-    // Gestrichelte Platzhalter zeigen, wohin die Teile kommen
-    phs.textContent = '';
-    const ph: Record<string, HTMLElement> = {};
-    (['name', 'text', 'win', 'btn1', 'btn2'] as const).forEach((k) => {
-      const r = R[k];
-      const d = document.createElement('div');
-      d.className = 'ph';
-      d.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
-      const label = part(k)?.dataset.label;
-      if (r.h > 40 && label) {
-        const s = document.createElement('span');
-        s.textContent = label;
-        d.appendChild(s);
-      }
-      phs.appendChild(d);
-      ph[k] = d;
-    });
+    // Das Fenster ist von Anfang an gemalt (groesster Inhalt, LCP) und steht nur versetzt daneben.
+    // Den Versatz gibt das CSS vor (.js-build .win), hier wird er nur ausgelesen.
+    const m = new DOMMatrixReadOnly(getComputedStyle(win).transform);
+    const wx = m.m41, wy = m.m42;
+    win.style.transform = `translate(${wx}px,${wy}px)`;
 
     // Name in Buchstaben zerlegen; fuer Screenreader bleibt er als Ganzes lesbar
     h1.setAttribute('aria-label', name);
@@ -212,24 +198,83 @@ export function initHero() {
       }
     });
 
-    const n = R.name, pad = 6;
-    setAgent(H.w + 30, H.h * 0.62);
+    // Gestrichelte Platzhalter zeigen, wohin die Teile kommen. Gemessen wird vor jedem Schritt neu:
+    // kommt eine Schrift erst waehrend des Ablaufs an, stimmen die Rahmen trotzdem.
+    const keys = ['name', 'text', 'win', 'btn1', 'btn2'] as const;
+    const els = { name: h1, text, win, btn1, btn2 };
+    const ph = {} as Record<(typeof keys)[number], HTMLElement>;
+    phs.textContent = '';
+    keys.forEach((k) => {
+      const d = document.createElement('div');
+      d.className = 'ph off';
+      const label = els[k].dataset.label;
+      if (label) d.appendChild(document.createElement('span')).textContent = label;
+      phs.appendChild(d);
+      ph[k] = d;
+    });
+    const measure = () => {
+      const R = { name: rel(h1), text: rel(text), win: rel(win), btn1: rel(btn1), btn2: rel(btn2), chip: rel(chip) };
+      // rel() misst samt transform: das Fenster zaehlt an seinem Zielplatz
+      const t = new DOMMatrixReadOnly(getComputedStyle(win).transform);
+      R.win.x -= t.m41; R.win.y -= t.m42;
+      keys.forEach((k) => {
+        const r = R[k];
+        ph[k].style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+        const s = ph[k].firstElementChild as HTMLElement | null;
+        if (s) s.hidden = r.h <= 40;
+      });
+      return R;
+    };
+
+    const H = rel(hero), pad = 6;
+    let R = measure();
+    setAgent(H.w + 30, R.win.y + wy + R.win.h * 0.3);
     agent.classList.add('on');
 
     (async () => {
-      await wait(120, id);
-      // 1. Auswahlrahmen fuer den Namen aufziehen
-      await moveTo(n.x - pad, n.y - pad, 400, id);
-      await wait(60, id);
+      // 1. Zum Fenster fliegen. Die Schriften bekommen dafuer hoechstens 300 ms (siehe fontsReady).
+      const gx = R.win.w * 0.5, gy = 22;
+      await Promise.all([moveTo(R.win.x + wx + gx, R.win.y + wy + gy, 320, id), fontsReady]);
+      if (id !== runId) throw CANCEL;
+      R = measure();
+      keys.forEach((k) => ph[k].classList.remove('off'));
+      // 2. Fenster an der Titelleiste an seinen Platz ziehen, rastet ein
+      let w = R.win;
+      drawFrame(w.x + wx, w.y + wy, w.w, w.h);
       frameOn();
       agent.classList.add('down');
-      await tween(320, (t) => {
-        const e = ease(t), w = (n.w + pad * 2) * e, h = (n.h + pad * 2) * e;
-        drawFrame(n.x - pad, n.y - pad, w, h);
-        setAgent(n.x - pad + w, n.y - pad + h);
+      await wait(40, id);
+      let fit = false;
+      await tween(340, (t) => {
+        let k = 1 - ease(t);
+        if (k * Math.hypot(wx, wy) < 7) k = 0;
+        if (k === 0 && !fit) {
+          fit = true;
+          ph.win.classList.add('off');
+          win.classList.add('is-in'); // Titel und Fensterknoepfe erscheinen
+          flashGuide(w.x, w.y + w.h, w.w, false);
+        }
+        win.style.transform = `translate(${wx * k}px,${wy * k}px)`;
+        drawFrame(w.x + wx * k, w.y + wy * k, w.w, w.h);
+        setAgent(w.x + wx * k + gx, w.y + wy * k + gy);
+      }, id);
+      win.style.transform = '';
+      agent.classList.remove('down');
+      await wait(40, id);
+      frameOff();
+      // 3. Auswahlrahmen fuer den Namen aufziehen
+      R = measure();
+      const n = R.name;
+      await moveTo(n.x - pad, n.y - pad, 220, id);
+      frameOn();
+      agent.classList.add('down');
+      await tween(200, (t) => {
+        const e = ease(t), fw = (n.w + pad * 2) * e, fh = (n.h + pad * 2) * e;
+        drawFrame(n.x - pad, n.y - pad, fw, fh);
+        setAgent(n.x - pad + fw, n.y - pad + fh);
       }, id);
       agent.classList.remove('down');
-      // 2. Name tippen
+      // 4. Name tippen
       ph.name.classList.add('off');
       h1.classList.add('is-in');
       caret.classList.add('on');
@@ -237,84 +282,60 @@ export function initHero() {
         ch.classList.add('on');
         const c = rel(ch);
         caret.style.transform = `translate(${c.x + c.w + 2}px,${c.y + c.h * 0.1}px) scale(1,${c.h * 0.8})`;
-        await wait(30 + Math.random() * 22, id);
+        await wait(18 + Math.random() * 12, id);
       }
-      await wait(90, id);
+      await wait(40, id);
       caret.classList.remove('on');
       frameOff();
-      // 3. Satz an seinen Platz ziehen, rastet ein
+      // 5. Satz an seinen Platz ziehen, rastet ein
+      R = measure();
       const s = R.text, ox = Math.min(64, H.w * 0.08), oy = 40;
       text.style.transform = `translate(${ox}px,${oy}px)`;
       text.classList.add('is-in');
       drawFrame(s.x + ox - pad, s.y + oy - pad, s.w + pad * 2, s.h + pad * 2);
-      const gx = s.w * 0.34, gy = s.h * 0.5;
-      await moveTo(s.x + ox + gx, s.y + oy + gy, 250, id);
-      await wait(60, id);
+      const tx = s.w * 0.34, ty = s.h * 0.5;
+      await moveTo(s.x + ox + tx, s.y + oy + ty, 160, id);
+      await wait(30, id);
       frameOn();
       agent.classList.add('down');
       let snapped = false;
-      await tween(400, (t) => {
+      await tween(280, (t) => {
         let k = 1 - ease(t);
         if (k * Math.hypot(ox, oy) < 9) k = 0;
         if (k === 0 && !snapped) {
           snapped = true;
           ph.text.classList.add('off');
-          flashGuide(n.x, n.y, s.y + s.h - n.y, true);
+          flashGuide(R.name.x, R.name.y, s.y + s.h - R.name.y, true);
         }
         text.style.transform = `translate(${ox * k}px,${oy * k}px)`;
         drawFrame(s.x + ox * k - pad, s.y + oy * k - pad, s.w + pad * 2, s.h + pad * 2);
-        setAgent(s.x + ox * k + gx, s.y + oy * k + gy);
+        setAgent(s.x + ox * k + tx, s.y + oy * k + ty);
       }, id);
       text.style.transform = '';
       agent.classList.remove('down');
-      await wait(70, id);
+      await wait(40, id);
       frameOff();
-      // 4. Fenster ueber den Griffpunkt unten rechts aufziehen
-      const w = R.win, s0 = 0.34;
-      win.style.transform = `scale(${s0})`;
-      win.classList.add('is-in');
-      drawFrame(w.x, w.y, w.w * s0, w.h * s0);
-      await moveTo(w.x + w.w * s0, w.y + w.h * s0, 280, id);
-      await wait(70, id);
-      frameOn();
-      agent.classList.add('down');
-      let fit = false;
-      await tween(480, (t) => {
-        let sc = s0 + (1 - s0) * ease(t);
-        if (sc > 0.975) sc = 1;
-        if (sc === 1 && !fit) {
-          fit = true;
-          ph.win.classList.add('off');
-          flashGuide(w.x, w.y + w.h, w.w, false);
-        }
-        win.style.transform = `scale(${sc})`;
-        drawFrame(w.x, w.y, w.w * sc, w.h * sc);
-        setAgent(w.x + w.w * sc, w.y + w.h * sc);
-      }, id);
-      win.style.transform = '';
-      agent.classList.remove('down');
-      await wait(90, id);
-      frameOff();
-      // 5. Zwei Knoepfe setzen
+      // 6. Zwei Knoepfe setzen
+      R = measure();
       let b = R.btn1;
-      await moveTo(b.x + b.w * 0.5, b.y + b.h * 0.55, 260, id);
-      await wait(90, id);
+      await moveTo(b.x + b.w * 0.5, b.y + b.h * 0.55, 150, id);
+      await wait(40, id);
       btn1.classList.add('is-in');
       ph.btn1.classList.add('off');
       await click(id);
       b = R.btn2;
-      await moveTo(b.x + b.w * 0.5, b.y + b.h * 0.55, 190, id);
-      await wait(70, id);
+      await moveTo(b.x + b.w * 0.5, b.y + b.h * 0.55, 120, id);
+      await wait(30, id);
       btn2.classList.add('is-in');
       ph.btn2.classList.add('off');
       await click(id);
-      // 6. "Fertig" klicken, dann zurueck ins Logo
+      // 7. "Fertig" klicken, dann zurueck ins Logo
       const c2 = R.chip;
-      await moveTo(c2.x + c2.w * 0.6, c2.y + c2.h * 0.55, 330, id);
-      await wait(140, id);
+      await moveTo(c2.x + c2.w * 0.6, c2.y + c2.h * 0.55, 200, id);
+      await wait(60, id);
       chip.classList.add('done');
       await click(id);
-      await wait(260, id);
+      await wait(120, id);
       finish();
       await retreat(++runId);
     })().catch((e) => {
@@ -322,7 +343,10 @@ export function initHero() {
     });
   };
 
-  skip.addEventListener('click', () => { runId++; finish(); hideAgent(); });
+  const abort = () => { runId++; finish(); hideAgent(); };
+  skip.addEventListener('click', abort);
+  // Waehrend des Aufbaus sind Teile noch unsichtbar: landet der Fokus im Hero, steht sofort alles da.
+  hero.addEventListener('focusin', (e) => { if (building && e.target !== skip) abort(); });
   replay.addEventListener('click', () => { if (!building && !reduced.matches) build(); });
 
   // Fenster verschieben: Zeiger (Titelleiste, mit Maus auch das Bild) oder Pfeiltasten auf der Titelleiste
@@ -356,18 +380,21 @@ export function initHero() {
     win.classList.add('dragging');
     moveWin(off.x, off.y, false);
   });
-  win.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    moveWin(e.clientX - drag.sx, e.clientY - drag.sy, true);
-  });
   const endDrag = (e: PointerEvent) => {
     if (!drag || e.pointerId !== drag.id) return;
     drag = null;
     win.classList.remove('dragging');
     frameOff(700);
   };
+  win.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    // Taste ausserhalb losgelassen, ohne dass pointerup ankam
+    if (e.buttons === 0) { endDrag(e); return; }
+    moveWin(e.clientX - drag.sx, e.clientY - drag.sy, true);
+  });
   win.addEventListener('pointerup', endDrag);
   win.addEventListener('pointercancel', endDrag);
+  win.addEventListener('lostpointercapture', endDrag);
   win.addEventListener('dragstart', (e) => e.preventDefault());
   const home = () => { if (building) return; moveWin(0, 0, false); frameOff(700); };
   // detail 0 = Tastatur (Eingabe/Leertaste), ein Mausklick soll das Fenster nicht zuruecksetzen
@@ -402,14 +429,21 @@ export function initHero() {
     }).observe(hero);
   }
 
-  const start = () => {
-    if (!root.classList.contains('js-build') || reduced.matches) { finish(); return; }
-    try { build(); } catch { runId++; finish(); hideAgent(); }
-  };
-  // Erst starten, wenn die Schrift des Namens da ist: sonst stimmen die gemessenen Rahmen nicht.
-  const family = getComputedStyle(h1).fontFamily.split(',')[0];
-  const ready = document.fonts?.load
-    ? Promise.race([document.fonts.load(`700 1em ${family}`), new Promise((r) => setTimeout(r, 1200))])
+  // Die Schriften von Name und Fliesstext bekommen hoechstens 300 ms; der Ablauf beginnt sofort
+  // mit dem Fenster und misst die Textrahmen erst danach.
+  const font = (el: Element, weight: number) => `${weight} 1em ${getComputedStyle(el).fontFamily.split(',')[0]}`;
+  const fontsReady: Promise<unknown> = document.fonts?.load
+    ? Promise.race([
+        Promise.all([document.fonts.load(font(h1, 700)), document.fonts.load(font(text, 400))]).catch(() => {}),
+        new Promise((r) => setTimeout(r, 300)),
+      ])
     : Promise.resolve();
-  ready.then(start, start);
+
+  // Nur bauen, wenn der Hero auch zu sehen ist: kein Sprungziel in der Adresse, nicht weggescrollt.
+  const visible = () => {
+    const r = hero.getBoundingClientRect();
+    return r.top < innerHeight * 0.5 && r.bottom > Math.min(r.height, innerHeight) * 0.5;
+  };
+  if (!root.classList.contains('js-build') || reduced.matches || location.hash || !visible()) finish();
+  else { try { build(); } catch { abort(); } }
 }

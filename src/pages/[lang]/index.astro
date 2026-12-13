@@ -57,13 +57,13 @@ const jsonLd = {
 
 <Base lang={lang} title={t('site.title')} description={t('site.description')} path="/">
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-  <!-- Hero-Aufbau: einmal je Sitzung und nie mit reduzierter Bewegung. Die Klasse blendet den
+  <!-- Hero-Aufbau: einmal je Sitzung, nie mit reduzierter Bewegung oder Sprungziel in der Adresse. Die Klasse blendet den
        Hero-Inhalt nur aus, solange der Ablauf laeuft; kommt das Skript nicht an, faellt sie wieder weg. -->
   <script slot="head" is:inline>
     (function () {
       var seen = false;
       try { seen = !!sessionStorage.getItem('hero-built'); } catch (e) {}
-      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var root = document.documentElement;
       root.classList.add('js-build');
       addEventListener('load', function () {

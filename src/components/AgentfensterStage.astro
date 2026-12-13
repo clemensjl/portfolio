@@ -74,7 +74,7 @@ const shots = (steps.length ? steps : [{ title: d.title, text: '' }]).map((s, i)
       <div class="af-side">
         <dl class="sec-facts">
           {d.facts.map((f) => (
-            <div><dd>{f.value}</dd><dt>{f.label}</dt></div>
+            <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
           ))}
         </dl>
         <div class="sec-links">

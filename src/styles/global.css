@@ -176,6 +176,7 @@ a:hover { text-decoration: underline; }
 .sec { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
 .sec-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.92rem; }
 .sec-facts div { display: flex; gap: 0.5rem; align-items: baseline; }
+/* Im Quelltext steht dt vor dd (gueltiges dl); zu sehen ist der Wert zuerst */
 .sec-facts dt { color: var(--muted); order: 2; }
 .sec-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sec-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }

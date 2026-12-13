@@ -1,6 +1,7 @@
 // Mini-Cockpit im Agent-Deck-Bereich: drei Sessions, deren Terminals getaktet nachlaufen.
 // Eine stellt eine Rueckfrage als Dialog; die Antwort landet im Terminal und die Session
-// arbeitet weiter. Laeuft nur, solange der Bereich sichtbar und der Tab im Vordergrund ist.
+// arbeitet weiter. Laeuft nur, solange der Bereich sichtbar, der Tab im Vordergrund und nicht
+// pausiert ist (Knopf in der Kopfleiste; mit prefers-reduced-motion beginnt es pausiert).
 // Texte kommen als JSON aus der Komponente (src/i18n), hier steht nur das Verhalten.
 import type { Cockpit, CockpitLine } from '../i18n/de';
 
@@ -38,8 +39,10 @@ export function initCockpit() {
   const color = { off: css.getPropertyValue('--dot').trim(), on: css.getPropertyValue('--text').trim(), now: css.getPropertyValue('--agent').trim() };
 
   let sessions: Session[] = [];
+  const pause = deck.querySelector<HTMLButtonElement>('[data-deck-pause]');
   let inView = false;
-  const running = () => inView && !document.hidden;
+  let paused = false;
+  const running = () => inView && !document.hidden && !paused;
 
   const fresh = (k: number): Session => ({
     queue: [...text.sessions[k].lines], i: 0, state: 'a', asks: !!text.sessions[k].ask, asked: false,
@@ -101,6 +104,7 @@ export function initCockpit() {
       let i = 0;
       clearInterval(s.typing);
       s.typing = window.setInterval(() => {
+        if (paused) return;
         i += 1;
         body.textContent = value.slice(0, i);
         if (i >= value.length) { clearInterval(s.typing); s.typing = 0; }
@@ -211,6 +215,16 @@ export function initCockpit() {
     later(k, 700);
   });
   deck.querySelector('[data-deck-restart]')?.addEventListener('click', restart);
+  const setPaused = (on: boolean) => {
+    paused = on;
+    deck.classList.toggle('is-paused', on);
+    if (pause) {
+      pause.setAttribute('aria-pressed', String(on));
+      pause.textContent = (on ? pause.dataset.resume : pause.dataset.pause) ?? '';
+    }
+    resume();
+  };
+  pause?.addEventListener('click', () => setPaused(!paused));
 
   // Unter 900px liegen die Tabs nebeneinander
   const narrow = matchMedia('(max-width: 900px)');
@@ -219,6 +233,7 @@ export function initCockpit() {
   orient();
 
   restart();
+  if (reduced.matches) setPaused(true);
   new IntersectionObserver((entries) => {
     inView = entries[entries.length - 1].isIntersecting;
     resume();

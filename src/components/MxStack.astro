@@ -28,7 +28,7 @@ const shots = [0, 1, 2, 3].map((i) => ({
       {d.role && <p class="mx-role">{d.role}</p>}
       <dl class="sec-facts">
         {d.facts.map((f) => (
-          <div><dd>{f.value}</dd><dt>{f.label}</dt></div>
+          <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
         ))}
       </dl>
       <div class="sec-links">
@@ -49,8 +49,10 @@ const shots = [0, 1, 2, 3].map((i) => ({
       <div class="stack-ctl">
         <button type="button" aria-label={t('mx.prev')} data-mx-prev><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6" /></svg></button>
         <button type="button" aria-label={t('mx.next')} data-mx-next><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6" /></svg></button>
-        <span class="mono count" data-mx-count>1 / {shots.length}</span>
-        <span class="cap" data-mx-cap>{shots[0].cap}</span>
+        <span class="now" aria-live="polite" aria-atomic="true">
+          <span class="mono count" data-mx-count>1 / {shots.length}</span>{' '}
+          <span class="cap" data-mx-cap>{shots[0].cap}</span>
+        </span>
       </div>
     </div>
   </div>
@@ -109,6 +111,7 @@ const shots = [0, 1, 2, 3].map((i) => ({
   .stack-ctl button:hover { background: var(--bg); color: var(--text); }
   .stack-ctl button:active { transform: scale(0.94); }
   .stack-ctl svg { width: 18px; height: 18px; }
+  .now { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .count { margin-left: 10px; font-size: 0.76rem; }
   .cap { margin-left: 6px; font-size: 0.9rem; color: var(--ink-dim); }
 

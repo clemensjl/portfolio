@@ -2,7 +2,8 @@
 // Hero der Startseite: Name, Satz, Knoepfe und ein verschiebbares Fenster mit Agent Deck.
 // Ein Agenten-Zeiger baut alles einmal sichtbar auf (src/scripts/hero-agent.ts). Der Inhalt
 // steht von Anfang an im HTML; die Klasse html.js-build (gesetzt im <head> der Startseite)
-// blendet ihn nur fuer die Dauer des Ablaufs aus.
+// blendet Name, Satz und Knoepfe nur fuer die Dauer des Ablaufs aus. Das Fenster mit der
+// Aufnahme ist immer sofort gemalt (groesster Inhalt des ersten Bildschirms).
 import { useTranslations, GITHUB_URL, EMAIL_HREF, type Lang } from '../i18n';
 import { shot } from '../lib/shots';
 
@@ -89,6 +90,7 @@ const winTitle = version ? `Agent Deck ${version}` : 'Agent Deck';
     --hero-bottom: 4rem;
     position: relative;
     /* seitlich abschneiden (der Zeiger kommt von rechts herein), nach oben offen: er faehrt ins Logo */
+    overflow-x: hidden;
     overflow-x: clip;
     border-bottom: 1px solid var(--text);
     background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
@@ -231,6 +233,12 @@ const winTitle = version ? `Agent Deck ${version}` : 'Agent Deck';
   [data-build] { transition: opacity 0.16s ease-out; }
   :global(.js-build) [data-build] { opacity: 0; }
   :global(.js-build) [data-build].is-in { opacity: 1; }
+  /* Das Fenster ist nie ausgeblendet: es steht versetzt bereit, der Zeiger zieht es an seinen Platz.
+     Titel und Fensterknoepfe kommen beim Einrasten dazu. Den Versatz liest das Skript von hier. */
+  :global(.js-build) .win { opacity: 1; }
+  :global(.js-build) .win:not(.is-in) { transform: translate(22px, 30px); }
+  .win-bar > * { transition: opacity 0.16s ease-out; }
+  :global(.js-build) .win:not(.is-in) .win-bar > * { opacity: 0; }
   :global(.js-build) [data-build] :global(.ch) { opacity: 0; }
   :global(.js-build) [data-build] :global(.ch.on) { opacity: 1; }
 

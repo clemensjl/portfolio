@@ -29,6 +29,8 @@ export default {
     'Ein oranger Rahmen heißt, ein Agent braucht mich. Grün heißt, er ist fertig. Rückfragen kommen als Dialog zum Anklicken, und ein Board verteilt Aufgaben von selbst an freie Sessions. Unten läuft eine kleine Nachbildung. Die Rückfrage beantwortest du.',
   'deck.more': 'Mehr zu Agent Deck',
   'deck.restart': 'Neu starten',
+  'deck.pause': 'Pause',
+  'deck.resume': 'Weiter',
   'deck.sessions': 'Sessions',
   'deck.tech': 'Technik',
   'af.you': 'Dein Bildschirm',

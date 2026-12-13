@@ -28,9 +28,9 @@ const text = cockpitText(lang);
       <div>
         <dl class="sec-facts">
           {d.facts.map((f) => (
-            <div><dd>{f.value}</dd><dt>{f.label}</dt></div>
+            <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
           ))}
-          <div class="tech"><dd>{d.stack.join(', ')}</dd><dt class="vh">{t('deck.tech')}</dt></div>
+          <div class="tech"><dt class="vh">{t('deck.tech')}</dt><dd>{d.stack.join(', ')}</dd></div>
         </dl>
         <div class="sec-links">
           {d.download && <a class="btn btn-primary" href={d.download} rel="noopener" target="_blank">{t('projects.download')} <span class="arrow" aria-hidden="true">↗</span></a>}
@@ -45,6 +45,7 @@ const text = cockpitText(lang);
         <span class="ik"><DotIcon name="deck" /></span>
         <strong>{d.title}</strong>
         <span class="mono deck-status" data-deck-status>{`${text.sessions.length} ${t('deck.sessions')}`}</span>
+        <button class="mini mini-pause" type="button" aria-pressed="false" data-deck-pause data-pause={t('deck.pause')} data-resume={t('deck.resume')}>{t('deck.pause')}</button>
         <button class="mini" type="button" data-deck-restart>{t('deck.restart')}</button>
       </div>
       <div class="deck-body">
@@ -119,6 +120,10 @@ const text = cockpitText(lang);
     cursor: pointer;
   }
   .mini:hover { background: var(--bg); border-color: var(--text); }
+  /* feste Breite: der Wechsel zwischen Pause und Weiter verschiebt nichts */
+  .mini-pause { min-width: 5.25rem; }
+  .mini-pause[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .deck:global(.is-paused) .lamp { animation-play-state: paused; }
 
   .deck-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
   .tabs { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-right: 1px solid var(--border); background: var(--bg); }
@@ -214,6 +219,8 @@ const text = cockpitText(lang);
   }
   @media (max-width: 480px) {
     .deck-status { display: none; }
-    .mini { margin-left: auto; }
+    .deck-bar strong { white-space: nowrap; }
+    .mini { padding: 0 10px; }
+    .mini-pause { margin-left: auto; min-width: 5.1rem; }
   }
 </style>
