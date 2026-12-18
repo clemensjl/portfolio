@@ -11,6 +11,20 @@ export interface PcBuild {
   geizhals?: string;
 }
 
+export interface GeizhalsList {
+  id: string;
+  url: string;
+  label?: Record<Lang, string>;
+}
+
+export const geizhalsLists: GeizhalsList[] = [
+  { id: 'WL-5075700', url: 'https://geizhals.at/?cat=WL-5075700&hloc=at&nocookie=1' },
+  { id: 'WL-5115775', url: 'https://geizhals.at/?cat=WL-5115775&hloc=at&nocookie=1' },
+  { id: 'WL-4522060', url: 'https://geizhals.at/?cat=WL-4522060&hloc=at&nocookie=1' },
+  { id: 'WL-5119066', url: 'https://geizhals.at/?cat=WL-5119066&hloc=at&nocookie=1' },
+  { id: 'WL-5137171', url: 'https://geizhals.at/?cat=WL-5137171&hloc=at&nocookie=1' },
+];
+
 export const pcBuilds: PcBuild[] = [
   {
     id: 'clemens-neu',
@@ -18,8 +32,8 @@ export const pcBuilds: PcBuild[] = [
     when: { de: 'Juli 2026', en: 'July 2026' },
     title: { de: 'Eigener PC (Neubau)', en: 'Own PC (rebuild)' },
     detail: {
-      de: 'Lian-Li-Gehäuse, Arctic-AIO-Wasserkühlung, komplettes Neu-Setup.',
-      en: 'Lian Li case, Arctic AIO liquid cooling, full rebuild.',
+      de: 'Upgrade-Basis möglichst günstig erweitert, einzelne Teile geflippt (z. B. RTX 4070 SUPER). Lian-Li-Gehäuse, Arctic-AIO-Wasserkühlung.',
+      en: 'Budget-minded upgrade of existing hardware with flipped parts (e.g. RTX 4070 SUPER). Lian Li case, Arctic AIO liquid cooling.',
     },
     alt: {
       de: 'Schwarzer PC in einem Lian-Li-Gehäuse mit Arctic-AIO-Wasserkühlung und roter Beleuchtung.',
@@ -43,8 +57,8 @@ export const pcBuilds: PcBuild[] = [
   {
     id: 'pati',
     image: '/images/pc/pati.webp',
-    when: { de: 'Freundes-Build', en: 'Build for a friend' },
-    title: { de: 'Build für Pati', en: 'Build for Pati' },
+    when: { de: 'August 2026', en: 'August 2026' },
+    title: { de: 'Build für Patrick', en: 'Build for Patrick' },
     detail: {
       de: 'Mesh-Gehäuse mit Arctic-Luftkühler, drei Frontlüftern und RGB-RAM.',
       en: 'Mesh case with Arctic air cooler, three front fans and RGB RAM.',

@@ -1,6 +1,6 @@
 ---
 // PC-Builds-Galerie, gepflegt in src/data/builds.ts.
-import { pcBuilds } from '../data/builds';
+import { pcBuilds, geizhalsLists } from '../data/builds';
 import { useTranslations, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -40,6 +40,19 @@ const t = useTranslations(lang);
       </li>
     ))}
   </ul>
+  <div class="lists" data-reveal>
+    <p class="lists-title mono">{t('builds.listsTitle')}</p>
+    <p class="lists-note">{t('builds.listsNote')}</p>
+    <ul class="list-links">
+      {geizhalsLists.map((l) => (
+        <li>
+          <a class="mono" href={l.url} rel="noopener" target="_blank">
+            {l.label ? l.label[lang] : `Geizhals ${l.id}`} <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </div>
 
 <style>
@@ -82,6 +95,37 @@ const t = useTranslations(lang);
     border-bottom: 1px solid var(--border);
   }
   .gh:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  .lists {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .lists-title {
+    margin: 0 0 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .lists-note {
+    margin: 0 0 1rem;
+    max-width: 44rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .list-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.25rem;
+  }
+  .list-links a {
+    font-size: 0.82rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .list-links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
   @media (max-width: 900px) {
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
