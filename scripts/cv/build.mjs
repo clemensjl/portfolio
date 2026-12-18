@@ -11,6 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const load = (p) => import(pathToFileURL(path.join(root, p)).href);
 const { timeline } = await load('src/data/timeline.ts');
 const { awards } = await load('src/data/awards.ts');
+const { press } = await load('src/data/press.ts');
 const { certificates } = await load('src/data/certificates.ts');
 const { coding, withAi } = await load('src/data/skills.ts');
 
@@ -59,7 +60,7 @@ const L = {
     role: 'Schüler, Elektronik und IT. Baut Software und KI-Werkzeuge.',
     born: 'Jahrgang 2010',
     profile: 'Ich gehe an die HTL Mössingerstraße in Klagenfurt (Biber-der-Informatik-Schulsieger 2025/26, 4× Technicus-Preisträger) und baue nebenher Software und KI-Werkzeuge. Selbst programmiere ich Java (Schule seit 2024), Python, JavaScript, HTML-Grundlagen und arbeite täglich mit Git/GitHub. Größeren Produktionscode setze ich mit Coding-Agenten um; ich verantworte Problemwahl, Produktdesign, Spezifikation, Sicherheitspriorisierung, echtes Testen und Release-Entscheidungen.',
-    h: { profile: 'Profil', edu: 'Ausbildung', awards: 'Auszeichnungen', exp: 'Erfahrung', proj: 'Ausgewählte Projekte', skills: 'Kenntnisse', certs: 'Zertifikate' },
+    h: { profile: 'Profil', edu: 'Ausbildung', awards: 'Auszeichnungen', press: 'Presse & Beiträge', exp: 'Erfahrung', proj: 'Ausgewählte Projekte', skills: 'Kenntnisse', certs: 'Zertifikate' },
     code: 'Selbst programmiert', ai: 'Mit KI-Agenten',
     eduNow: 'seit Herbst 2024',
     page: 'Seite',
@@ -69,7 +70,7 @@ const L = {
     role: 'Student, electronics and IT. Builds software and AI tooling.',
     born: 'Born 2010',
     profile: 'I attend HTL Mössingerstraße in Klagenfurt, Austria (Bebras school winner 2025/26, 4× Technicus Award podium) and build software and AI tooling on the side. By hand, I write Java (school curriculum since 2024), Python, JavaScript, basic HTML and use Git/GitHub daily. Larger production codebases are built with coding agents; I own problem selection, product design, specs, security trade-offs, real-world testing and shipping.',
-    h: { profile: 'Profile', edu: 'Education', awards: 'Awards', exp: 'Experience', proj: 'Selected projects', skills: 'Skills', certs: 'Certificates' },
+    h: { profile: 'Profile', edu: 'Education', awards: 'Awards', press: 'Press & Writing', exp: 'Experience', proj: 'Selected projects', skills: 'Skills', certs: 'Certificates' },
     code: 'Written by hand', ai: 'With AI agents',
     eduNow: 'since autumn 2024',
     page: 'Page',
@@ -82,6 +83,7 @@ function html(lang) {
     `<div class="row"><div class="when">${esc(when).replace(/\n/g, '<br>')}</div><div><h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}${extra}</div></div>`;
   const edu = row(entries.edu.when[lang].replace(/^Herbst 2024$/, c.eduNow).replace(/^Autumn 2024$/, c.eduNow), entries.edu.title[lang], lang === 'de' ? 'Abteilung Elektronik und IT. Unterrichtet wird u. a. Java.' : 'Electronics and IT department. Java is taught there, among other things.');
   const awardRows = awards.map((a) => row(`${a.when[lang]}\n${a.result[lang].replace(/ €/g, '\u00A0€')}`, a.title[lang], a.detail[lang])).join('');
+  const pressRows = press.map((p) => `<div class="cert"><span>${esc(p.when[lang])}</span><span><a href="${esc(p.url)}">${esc(p.title)}</a> <span class="outlet">(${esc(p.outlet)})</span></span></div>`).join('');
   const jobs = entries.jobs.map(({ e, text }) => row(e.when[lang], e.title[lang], (text ?? e.text)[lang])).join('');
   const proj = flagships[lang].map((d) => row(short(d.live ?? d.repo ?? '') || 'Windows · v5.1.2', d.title, d.summary, `<p class="meta">${esc(d.role ?? '')}${d.role ? ' · ' : ''}${esc(d.stack.join(', '))}</p>`)).join('');
   const done = certificates.filter((x) => x.status === 'done');
@@ -97,9 +99,9 @@ p{margin:0}
 header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8mm;padding-bottom:5mm;border-bottom:.6mm solid #1b2029;margin-bottom:6mm}
 .role{margin-top:2.5mm;color:#46505e;font-size:10pt}
 .contact{font:400 8pt/1.55 'Mono',monospace;text-align:right;color:#2c3440}
-section{margin-bottom:6.2mm}
+section{margin-bottom:5.2mm}
 section.proj{break-inside:avoid}
-.row{display:grid;grid-template-columns:30mm 1fr;gap:5mm;margin-bottom:3.2mm;break-inside:avoid}
+.row{display:grid;grid-template-columns:30mm 1fr;gap:5mm;margin-bottom:2.8mm;break-inside:avoid}
 .when{font:400 8pt/1.5 'Mono',monospace;color:#5b6573;padding-top:.5mm;overflow-wrap:anywhere}
 .row p{color:#333b47}
 .meta{font:400 7.8pt/1.45 'Mono',monospace;color:#6a7482!important;margin-top:.8mm!important}
@@ -108,8 +110,10 @@ section.proj{break-inside:avoid}
 .skills b{font:400 8pt/1.5 'Mono',monospace;color:#5b6573}
 .skills p+p{margin-top:1mm}
 .certs{columns:1}
-.cert{display:grid;grid-template-columns:30mm 1fr;gap:5mm;margin-bottom:1.6mm}
+.cert{display:grid;grid-template-columns:30mm 1fr;gap:5mm;margin-bottom:1.5mm}
 .cert span:first-child{font:400 8pt/1.5 'Mono',monospace;color:#5b6573}
+.cert a{color:#1b2029;text-decoration:none;border-bottom:.25mm solid #b9c1cc}
+.outlet{color:#5b6573;font-size:8.6pt}
 </style></head><body>
 <header><div><h1>Clemens Jele</h1><p class="role">${esc(c.role)} ${esc(c.born)}</p></div>
 <div class="contact">${esc(email)}<br>${site}<br>${esc(short(linkedin))}<br>${esc(short(github))}</div></header>
@@ -122,6 +126,7 @@ section.proj{break-inside:avoid}
 <div class="skills"><b>${c.code}</b><p>${coding[lang].map((i) => `${esc(i.name)} (${esc(i.detail)})`).join(', ')}</p>
 <b>${c.ai}</b><p>${withAi[lang].map((i) => esc(i.title)).join('; ')}</p></div></section>
 <section><h2>${c.h.certs}</h2>${done.map((x) => `<div class="cert"><span>${esc(x.issuer.replace('Anthropic Academy', 'Anthropic'))}</span><span>${esc(x.name)}</span></div>`).join('')}</section>
+<section><h2>${c.h.press}</h2>${pressRows}</section>
 </body></html>`;
 }
 
