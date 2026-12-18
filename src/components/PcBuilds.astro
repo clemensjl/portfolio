@@ -1,0 +1,91 @@
+---
+// PC-Builds-Galerie, gepflegt in src/data/builds.ts.
+import { pcBuilds } from '../data/builds';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="pb">
+  <p class="kicker" data-reveal>{t('builds.kicker')}</p>
+  <h2 id="builds-title" data-reveal>{t('builds.title')}</h2>
+  <p class="lede" data-reveal style="--i:1">{t('builds.lede')}</p>
+  <ul class="grid">
+    {pcBuilds.map((b, i) => (
+      <li data-reveal style={`--i:${Math.min(i, 3)}`}>
+        <figure>
+          <div class="frame">
+            <img
+              src={b.image}
+              alt={b.alt[lang]}
+              width="900"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>
+            <span class="mono when">{b.when[lang]}</span>
+            <h3>{b.title[lang]}</h3>
+            <p>{b.detail[lang]}</p>
+            {b.geizhals && (
+              <a class="mono gh" href={b.geizhals} rel="noopener" target="_blank">
+                {t('builds.geizhals')} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .kicker { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
+  h2 { margin-bottom: 1rem; }
+  .lede { margin: 0 0 clamp(1.5rem, 4vh, 2.25rem); max-width: 44rem; }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  figure { margin: 0; }
+  .frame {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .frame:hover img { transform: scale(1.02); }
+  figcaption { padding-top: 0.85rem; }
+  .when { display: block; color: var(--muted); font-size: 0.8rem; margin-bottom: 0.3rem; }
+  h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+  figcaption p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+  .gh {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .gh:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
