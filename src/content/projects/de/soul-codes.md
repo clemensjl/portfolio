@@ -1,20 +1,18 @@
 ---
 title: Soul Codes App
-summary: "Web-App für Elite Leaders: aus Name, Geburtsdatum, Uhrzeit und Ort entsteht eine Auswertung über acht Systeme, von Human Design bis Astrocartographie, in fünf Sprachen."
+summary: "Bezahlte Kundenarbeit (Engineering-Case-Study) für Ilse Grabner / Elite Leaders: Node.js/SQLite/Docker-Web-App mit Magic-Link-Auth, automatischem Digistore24-Provisioning, Double-Opt-in, cookie-freier Analytics, 5-Sprachen-i18n und KI-Kostenlimit."
 stack: ["JavaScript", "Node.js", "SQLite", "Docker"]
-role: Kundenprojekt, Entwicklung im Team
+role: Bezahltes Kundenprojekt (IT-Techniker im Team)
 live: https://soulcodes.app
 image: /images/projects/soul-codes.jpg
-imageAlt: "Soul Codes App: Auswertung einer Demo-Person mit den Bereichen Human Design, Numerologie, Astrologie, Astrocartographie, chinesische Metaphysik, Kabbala, Maya und keltisches Baumhoroskop."
+imageAlt: "Soul Codes App: Oberfläche einer produktiven Web-App mit Mehrsprachigkeit und automatisiertem Zugang."
 category: client
 order: 2
-featured: true
-flagship: 3
-variant: stage
+featured: false
 preview: soul-codes
 facts:
-  - { value: "8", label: "Systeme" }
-  - { value: "5", label: "Sprachen" }
+  - { value: "5", label: "Sprachen (i18n)" }
+  - { value: "0", label: "npm-Abhängigkeiten im Server" }
 story:
   - title: "Vier Angaben, acht Systeme"
     text: "Name, Geburtsdatum, Uhrzeit und Ort genügen. Daraus rechnet die App Human Design, Numerologie, Astrologie, Astrocartographie, chinesische Metaphysik, Kabbala, Maya und das keltische Baumhoroskop."
@@ -26,12 +24,10 @@ story:
     text: "Neben dem Bericht gibt es eine Tagesansicht, einen Planer mit Monatschart, eine Business-Ansicht und das PDF zum Mitnehmen. Berechnet wird im Browser, die Oberfläche gibt es in fünf Sprachen."
 ---
 
-Die Soul Codes App ist das Produkt von Elite Leaders: eine Beratungs-App, die aus wenigen Geburtsangaben einen ausführlichen Report über acht Systeme erstellt. Seit dem Start am 15. September 2026 läuft sie auf soulcodes.app, der Zugang wird in Paketen über Digistore24 verkauft.
+Die Soul Codes App ist ein bezahltes Kundenprojekt für Ilse Grabner (School of motivation & happiness / Elite Leaders), live seit dem 15. September 2026 auf soulcodes.app. Für mich steht hier die technische Umsetzung einer produktiven Web-App im Vordergrund, nicht das inhaltliche Produktkonzept.
 
-Die Auswertung selbst ist eine einzige, sehr große Web-Datei, die alles im Browser berechnet. Planetenpositionen kommen aus astronomy-engine, die Deutungstexte liegen als Textbanken in der App. Davor steht ein schlanker Node.js-Server ohne npm-Abhängigkeiten, mit SQLite für Konten und Pakete, betrieben in Docker hinter Caddy.
+Vor einem browserseitigen Frontend steht ein schlanker Node.js-Server ohne npm-Abhängigkeiten mit SQLite für Konten und Pakete, betrieben in Docker hinter Caddy. Der Zugang wird in Paketen über Digistore24 verkauft.
 
-Ich arbeite im Team an der App und am Server mit. Von mir stammen unter anderem die spanische, portugiesische und französische Fassung mit allen Deutungsbanken, Korrekturen an der Astrocartographie-Karte und die Suchmaschinen-Anbindung der Startseite mit strukturierten Daten, Sitemap und IndexNow.
+Mein Schwerpunkt im Team lag auf Betrieb, Sicherheit, Internationalisierung und Auslieferung: passwortlose Anmeldung per Magic-Link, automatische Kontenerstellung nach dem Kauf via Digistore24-Webhooks, Double-Opt-in-Fluss, Zugangsmails über Brevo und Resend, cookie-freie Besucheranalyse sowie Promocodes für Partnerinnen. Dazu kamen die spanische, portugiesische und französische Fassung, Korrekturen an der Kartenansicht, strukturierte Daten/Sitemap/IndexNow für die Suche und ein tägliches Kostenlimit pro Konto für den integrierten KI-Chat.
 
-Ende Oktober habe ich die Oberfläche der App in fünf Runden neu gestaltet: Eingabeformular, Bericht, Sprachwahl und Zusatzmodule, dazu ein PDF-Report im Kapitel-Stil mit Deckblatt und einer Trennseite pro System sowie ein neues App-Icon.
-
-Im November ist die App weiter gewachsen: Sophia, ein KI-Assistent, beantwortet Fragen zur eigenen Auswertung in jeder der fünf Sprachen, mit einer festen Kostengrenze pro Konto und Tag. Dazu kamen ein Tagesbereich, ein Planer mit Monatschart, ein Namensgeber, ein Partner-Vergleich und eine Business Suite für Kursteilnehmer.
+Ende Oktober wurde die Oberfläche in fünf Runden überarbeitet, inklusive mehrseitigem PDF-Export und neuem App-Icon.

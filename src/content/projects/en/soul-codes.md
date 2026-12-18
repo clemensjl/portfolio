@@ -1,20 +1,18 @@
 ---
 title: Soul Codes App
-summary: "A web app for Elite Leaders: name, birth date, birth time and birthplace become a reading across eight systems, from Human Design to astrocartography, in five languages."
+summary: "Paid client work (engineering case study) for Ilse Grabner / Elite Leaders: Node.js/SQLite/Docker web app featuring magic-link auth, automated Digistore24 provisioning, double opt-in, cookie-free analytics, 5-language i18n and LLM cost caps."
 stack: ["JavaScript", "Node.js", "SQLite", "Docker"]
-role: Client project, built in a team
+role: Paid client project (IT technician in a team)
 live: https://soulcodes.app
 image: /images/projects/soul-codes.jpg
-imageAlt: "Soul Codes App: a reading for a demo person with sections for Human Design, numerology, astrology, astrocartography, Chinese metaphysics, Kabbalah, Maya and the Celtic tree horoscope."
+imageAlt: "Soul Codes App: interface of a production web app with multi-language support and automated access."
 category: client
 order: 2
-featured: true
-flagship: 3
-variant: stage
+featured: false
 preview: soul-codes
 facts:
-  - { value: "8", label: "systems" }
-  - { value: "5", label: "languages" }
+  - { value: "5", label: "languages (i18n)" }
+  - { value: "0", label: "npm dependencies on server" }
 story:
   - title: "Four inputs, eight systems"
     text: "Name, birth date, birth time and birthplace are all it needs. From these the app calculates Human Design, numerology, astrology, astrocartography, Chinese metaphysics, Kabbalah, Maya and the Celtic tree horoscope."
@@ -26,12 +24,10 @@ story:
     text: "Besides the report there is a daily view, a planner with a monthly chart, a business view and a PDF to take along. Everything is calculated in the browser, and the interface comes in five languages."
 ---
 
-The Soul Codes App is the product of Elite Leaders: a consulting app that turns a few birth details into a detailed report across eight systems. It has been live at soulcodes.app since its launch on 15 September 2026, and access is sold in packages through Digistore24.
+The Soul Codes App is a paid client project for Ilse Grabner (School of motivation & happiness / Elite Leaders), live at soulcodes.app since 15 September 2026. The focus of this entry is the engineering of a production web app rather than the subject matter of the product itself.
 
-The reading itself is one very large web file that does all the calculations in the browser. Planet positions come from astronomy-engine, and the interpretation texts are stored as text banks inside the app. In front of it sits a lean Node.js server with no npm dependencies, using SQLite for accounts and packages and running in Docker behind Caddy.
+In front of a browser-based frontend sits a lean Node.js server with zero npm dependencies, using SQLite for accounts and packages and running in Docker behind Caddy. Access is sold in packages through Digistore24.
 
-I work on the app and the server as part of the team. My work includes the Spanish, Portuguese and French versions with all interpretation banks, fixes to the astrocartography map, and the search engine setup for the landing page with structured data, a sitemap and IndexNow.
+My work in the team focused on operations, authentication, internationalisation and delivery: passwordless magic-link sign-in, automatic account provisioning via Digistore24 webhooks, double opt-in flow, transactional email through Brevo and Resend, cookie-free visitor analytics and partner promo codes. I also handled the Spanish, Portuguese and French versions, map rendering fixes, structured data/sitemap/IndexNow SEO setup and a daily per-account cost cap for the integrated AI chat.
 
-In late October I redesigned the app interface over five rounds: the input form, the report, the language picker and the add-on modules. I also made a chapter-style PDF report with a cover page and a divider page for each system, plus a new app icon.
-
-The app kept growing in November. Sophia, an AI assistant, answers questions about your own reading in all five languages, with a fixed cost limit per account and day. New sections followed: a daily view, a planner with a monthly chart, a name finder, a partner comparison and a business suite for course participants.
+In late October the interface was reworked over five rounds, including a multi-page PDF export and a new app icon.

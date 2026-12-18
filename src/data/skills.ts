@@ -8,11 +8,15 @@ interface Capability { title: string; text: string; proof: string }
 export const coding: Record<Lang, Item[]> = {
   de: [
     { name: 'Java', detail: 'Seit 2024 im Unterricht an der HTL' },
+    { name: 'Python', detail: 'Eigene Skripte und Werkzeuge' },
+    { name: 'JavaScript', detail: 'Web- und App-Entwicklung' },
     { name: 'HTML', detail: 'Grundlagen' },
     { name: 'Git und GitHub', detail: 'Jeden Tag: Repos, Branches, Releases' },
   ],
   en: [
     { name: 'Java', detail: 'In class at HTL since 2024' },
+    { name: 'Python', detail: 'Scripts and tools' },
+    { name: 'JavaScript', detail: 'Web and app development' },
     { name: 'HTML', detail: 'The basics' },
     { name: 'Git and GitHub', detail: 'Every day: repos, branches, releases' },
   ],

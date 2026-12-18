@@ -2,7 +2,7 @@
 title: Märchenfuchs
 summary: App für personalisierte Gutenachtgeschichten für Kinder.
 role: Mitgründer, Entwicklung
-status: Vor dem Start, geschlossene Beta
+status: Vor dem Start (EU-LLM & Recht/Sicherheit offen)
 stack: ["Flutter", "Dart", "Supabase", "Riverpod", "Stripe"]
 live: https://maerchenfuchs.com
 order: 1
@@ -25,6 +25,6 @@ Märchenfuchs erzählt Kindern Gutenachtgeschichten, die es so nur einmal gibt: 
 
 Dahinter steckt mehr als ein Textgenerator: Die Geschichten folgen altersgerechten Erzählmustern, und Eltern behalten die Kontrolle über Themen und Länge. Damit die Qualität nicht vom Zufall abhängt, prüft eine eigene Bewertungsstufe jede Geschichte gegen eine feste Rubrik, mit einem Satz Referenzfälle als Maßstab.
 
-Die App ist gebaut und läuft, das Bezahlmodell steht, eine getrennte Entwicklungsinstanz nimmt neue Features auf, bevor sie live gehen. Aktuell suchen wir die ersten Beta-Familien, bevor wir öffnen.
+Aktuell pausiert vor dem öffentlichen Start, bis die Themen EU-LLM, Rechtstexte und Sicherheits-Checks sauber abgeschlossen sind.
 
-Wir bauen Märchenfuchs zu dritt als Racep Labs. Ich verantworte die technische Umsetzung: die Flutter-App, das Supabase-Backend und die Story-Pipeline dahinter.
+Wir bauen Märchenfuchs zu dritt als Racep Labs (Philipp leitet das App-Repo). Ich arbeite im Team an Produkt, Review und Sicherheit mit.

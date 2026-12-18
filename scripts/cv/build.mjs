@@ -1,15 +1,16 @@
 // Erzeugt public/cv/clemens-jele-lebenslauf.pdf und clemens-jele-cv.pdf (A4) aus den Daten der Website.
 // Aufruf: node scripts/cv/build.mjs   (Node >= 22.18, Playwright mit Chromium)
 // Bewusst ohne Telefon, Wohnadresse und Foto.
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
-import yaml from 'js-yaml';
+import { parse as parseYaml } from 'yaml';
 import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const load = (p) => import(pathToFileURL(path.join(root, p)).href);
 const { timeline } = await load('src/data/timeline.ts');
+const { awards } = await load('src/data/awards.ts');
 const { certificates } = await load('src/data/certificates.ts');
 const { coding, withAi } = await load('src/data/skills.ts');
 
@@ -32,13 +33,11 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 function project(lang, slug) {
   const raw = readFileSync(path.join(root, `src/content/projects/${lang}/${slug}.md`), 'utf8');
-  return yaml.load(raw.split(/^---\s*$/m)[1]);
+  return parseYaml(raw.split(/^---\s*$/m)[1]);
 }
+const cvProjectSlugs = ['agent-deck', 'agentfenster', 'mx-royale', 'soul-codes'];
 const flagships = ['de', 'en'].reduce((acc, lang) => {
-  acc[lang] = readdirSync(path.join(root, `src/content/projects/${lang}`))
-    .map((f) => project(lang, f.replace(/\.md$/, '')))
-    .filter((d) => d.flagship !== undefined)
-    .sort((a, b) => a.flagship - b.flagship);
+  acc[lang] = cvProjectSlugs.map((slug) => project(lang, slug));
   return acc;
 }, {});
 
@@ -59,8 +58,8 @@ const L = {
     file: 'clemens-jele-lebenslauf.pdf', lang: 'de', title: 'Lebenslauf Clemens Jele',
     role: 'Schüler, Elektronik und IT. Baut Software und KI-Werkzeuge.',
     born: 'Jahrgang 2010',
-    profile: 'Ich gehe an die HTL Mössingerstraße in Klagenfurt und baue nebenher Software: Desktop-Werkzeuge, Web-Apps und Werkzeuge rund um KI-Agenten. Mein Code entsteht überwiegend mit Coding-Agenten; ich plane, steuere und prüfe das Ergebnis im echten Programm.',
-    h: { profile: 'Profil', edu: 'Ausbildung', exp: 'Erfahrung', proj: 'Hauptprojekte', skills: 'Kenntnisse', certs: 'Zertifikate' },
+    profile: 'Ich gehe an die HTL Mössingerstraße in Klagenfurt (Biber-der-Informatik-Schulsieger 2025/26, 4× Technicus-Preisträger) und baue nebenher Software und KI-Werkzeuge. Selbst programmiere ich Java (Schule seit 2024), Python, JavaScript, HTML-Grundlagen und arbeite täglich mit Git/GitHub. Größeren Produktionscode setze ich mit Coding-Agenten um; ich verantworte Problemwahl, Produktdesign, Spezifikation, Sicherheitspriorisierung, echtes Testen und Release-Entscheidungen.',
+    h: { profile: 'Profil', edu: 'Ausbildung', awards: 'Auszeichnungen', exp: 'Erfahrung', proj: 'Ausgewählte Projekte', skills: 'Kenntnisse', certs: 'Zertifikate' },
     code: 'Selbst programmiert', ai: 'Mit KI-Agenten',
     eduNow: 'seit Herbst 2024',
     page: 'Seite',
@@ -69,8 +68,8 @@ const L = {
     file: 'clemens-jele-cv.pdf', lang: 'en', title: 'CV Clemens Jele',
     role: 'Student, electronics and IT. Builds software and AI tooling.',
     born: 'Born 2010',
-    profile: 'I attend HTL Mössingerstraße in Klagenfurt, Austria, and build software on the side: desktop tools, web apps and tooling around AI agents. Most of my code is written with coding agents; I plan, steer and check the result in the running program.',
-    h: { profile: 'Profile', edu: 'Education', exp: 'Experience', proj: 'Main projects', skills: 'Skills', certs: 'Certificates' },
+    profile: 'I attend HTL Mössingerstraße in Klagenfurt, Austria (Bebras school winner 2025/26, 4× Technicus Award podium) and build software and AI tooling on the side. By hand, I write Java (school curriculum since 2024), Python, JavaScript, basic HTML and use Git/GitHub daily. Larger production codebases are built with coding agents; I own problem selection, product design, specs, security trade-offs, real-world testing and shipping.',
+    h: { profile: 'Profile', edu: 'Education', awards: 'Awards', exp: 'Experience', proj: 'Selected projects', skills: 'Skills', certs: 'Certificates' },
     code: 'Written by hand', ai: 'With AI agents',
     eduNow: 'since autumn 2024',
     page: 'Page',
@@ -80,10 +79,11 @@ const L = {
 function html(lang) {
   const c = L[lang];
   const row = (when, title, text, extra = '') =>
-    `<div class="row"><div class="when">${esc(when)}</div><div><h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}${extra}</div></div>`;
+    `<div class="row"><div class="when">${esc(when).replace(/\n/g, '<br>')}</div><div><h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}${extra}</div></div>`;
   const edu = row(entries.edu.when[lang].replace(/^Herbst 2024$/, c.eduNow).replace(/^Autumn 2024$/, c.eduNow), entries.edu.title[lang], lang === 'de' ? 'Abteilung Elektronik und IT. Unterrichtet wird u. a. Java.' : 'Electronics and IT department. Java is taught there, among other things.');
+  const awardRows = awards.map((a) => row(`${a.when[lang]}\n${a.result[lang].replace(/ €/g, '\u00A0€')}`, a.title[lang], a.detail[lang])).join('');
   const jobs = entries.jobs.map(({ e, text }) => row(e.when[lang], e.title[lang], (text ?? e.text)[lang])).join('');
-  const proj = flagships[lang].map((d) => row(short(d.live ?? d.repo ?? ''), d.title, d.summary, `<p class="meta">${esc(d.role ?? '')}${d.role ? ' · ' : ''}${esc(d.stack.join(', '))}</p>`)).join('');
+  const proj = flagships[lang].map((d) => row(short(d.live ?? d.repo ?? '') || 'Windows · v5.1.2', d.title, d.summary, `<p class="meta">${esc(d.role ?? '')}${d.role ? ' · ' : ''}${esc(d.stack.join(', '))}</p>`)).join('');
   const done = certificates.filter((x) => x.status === 'done');
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(c.title)}</title><style>
 ${fonts}
@@ -115,6 +115,7 @@ section.proj{break-inside:avoid}
 <div class="contact">${esc(email)}<br>${site}<br>${esc(short(linkedin))}<br>${esc(short(github))}</div></header>
 <section><h2>${c.h.profile}</h2><p class="profile">${esc(c.profile)}</p></section>
 <section><h2>${c.h.edu}</h2>${edu}</section>
+<section><h2>${c.h.awards}</h2>${awardRows}</section>
 <section><h2>${c.h.exp}</h2>${jobs}</section>
 <section class="proj"><h2>${c.h.proj}</h2>${proj}</section>
 <section><h2>${c.h.skills}</h2>

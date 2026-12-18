@@ -2,6 +2,7 @@
 title: Agent Deck
 summary: "A Windows cockpit for coding agents: run Claude Code, Codex, Gemini CLI, Grok, Antigravity and OpenCode side by side, each session in its own terminal with its own account."
 stack: ["Electron", "React", "TypeScript", "node-pty"]
+role: Co-creator, product and releases (Agent Labs team)
 download: https://github.com/clemensjl/agent-deck-releases/releases
 image: /images/projects/agent-deck.jpg
 imageAlt: "Agent Deck: a session asks a question through a clickable dialog, with the sidebar of demo projects and profiles on the left."
@@ -12,7 +13,7 @@ flagship: 0
 variant: stage
 preview: agent-deck
 facts:
-  - { value: "5.0.3", label: "current version" }
+  - { value: "5.1.2", label: "current version" }
   - { value: "6", label: "coding agents" }
 story:
   - title: "One cockpit for every session"
@@ -39,4 +40,4 @@ Version 4.4.4 added the board: tasks sit as cards in the columns To do, Next, Wo
 
 Version 4.5 added Send: one task can go to one or several sessions, and through agentcall also to sessions on the team, with a popup showing the status for each target. Version 5.0, released on 12 December, brings a new design with tabs along the top instead of a sidebar, a start menu and a new logo. Idle sessions that are hidden from view now go to sleep after a configurable time and free their memory, and their history is kept.
 
-The source code is private. The installer and update metadata live in a public release repository. Current version: 5.0.3.
+The source code is private. The installer and update metadata live in a public release repository. Current version: 5.1.2.

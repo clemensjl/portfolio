@@ -1,0 +1,52 @@
+---
+// Wettbewerbe und Auszeichnungen, gepflegt in src/data/awards.ts.
+import { awards } from '../data/awards';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="aw">
+  <p class="kicker" data-reveal>{t('awards.kicker')}</p>
+  <h2 id="awards-title" data-reveal>{t('awards.title')}</h2>
+  <p class="lede" data-reveal style="--i:1">{t('awards.lede')}</p>
+  <ol>
+    {awards.map((a, i) => (
+      <li data-reveal style={`--i:${Math.min(i, 4)}`}>
+        <div class="meta">
+          <span class="mono when">{a.when[lang]}</span>
+          <span class="mono result">{a.result[lang]}</span>
+        </div>
+        <div>
+          <h3>{a.title[lang]}</h3>
+          <p>{a.detail[lang]}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .kicker { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
+  h2 { margin-bottom: 1rem; }
+  .lede { margin: 0 0 clamp(1.5rem, 4vh, 2.25rem); max-width: 40rem; }
+  ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  li {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .meta { display: flex; flex-direction: column; gap: 0.25rem; }
+  .when { color: var(--muted); font-size: 0.85rem; }
+  .result { color: var(--text); font-size: 0.82rem; font-weight: 600; }
+  h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  li p { margin: 0; color: var(--muted); max-width: 38rem; }
+  @media (max-width: 640px) {
+    li { grid-template-columns: 1fr; gap: 0.35rem; }
+    .meta { flex-direction: row; flex-wrap: wrap; gap: 0.75rem; align-items: baseline; }
+  }
+</style>

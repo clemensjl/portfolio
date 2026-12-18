@@ -44,12 +44,13 @@ const software: Record<string, { category: string; os?: string }> = {
   'soul-codes': { category: 'LifestyleApplication', os: 'Web browser' },
   'panini-tracker': { category: 'EntertainmentApplication', os: 'Web browser' },
   'perfect-tracking': { category: 'HealthApplication' },
-  openpass: { category: 'SecurityApplication' },
   'hengst-client': { category: 'GameApplication' },
   'agent-voice': { category: 'UtilitiesApplication', os: 'Windows' },
   'claude-skills': { category: 'DeveloperApplication' },
 };
 const sw = software[slug];
+const teamProjects = new Set(['agent-deck', 'agentfenster', 'agentshot', 'agent-voice', 'mx-royale', 'soul-codes']);
+const personRef = { '@type': 'Person', '@id': 'https://jele.at/#clemens', name: 'Clemens Jele', url: 'https://jele.at/' };
 const common = {
   '@id': `${pageUrl}#app`,
   name: d.title,
@@ -57,7 +58,7 @@ const common = {
   url: d.live ?? pageUrl,
   mainEntityOfPage: pageUrl,
   inLanguage: lang,
-  author: { '@type': 'Person', '@id': 'https://jele.at/#clemens', name: 'Clemens Jele', url: 'https://jele.at/' },
+  ...(teamProjects.has(slug) ? { contributor: personRef } : { author: personRef }),
   ...(ogImage ? { image: `${site}${ogImage}` } : {}),
   ...(d.repo ? { codeRepository: d.repo } : {}),
   ...(d.download ? { downloadUrl: d.download } : {}),
