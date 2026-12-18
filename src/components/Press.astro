@@ -1,0 +1,58 @@
+---
+// Presse- und Schulbeiträge, gepflegt in src/data/press.ts.
+import { press } from '../data/press';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="pr">
+  <p class="kicker" data-reveal>{t('press.kicker')}</p>
+  <h2 id="press-title" data-reveal>{t('press.title')}</h2>
+  <p class="lede" data-reveal style="--i:1">{t('press.lede')}</p>
+  <ol>
+    {press.map((item, i) => (
+      <li data-reveal style={`--i:${Math.min(i, 4)}`}>
+        <div class="meta">
+          <span class="mono when">{item.when[lang]}</span>
+          <span class="mono outlet">{item.outlet}</span>
+        </div>
+        <div>
+          <h3>
+            <a href={item.url} rel="noopener" target="_blank">
+              {item.title} <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </h3>
+          <p>{item.detail[lang]}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .kicker { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
+  h2 { margin-bottom: 1rem; }
+  .lede { margin: 0 0 clamp(1.5rem, 4vh, 2.25rem); max-width: 40rem; }
+  ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  li {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .meta { display: flex; flex-direction: column; gap: 0.25rem; }
+  .when { color: var(--muted); font-size: 0.85rem; }
+  .outlet { color: var(--text); font-size: 0.82rem; font-weight: 600; }
+  h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  h3 a { color: var(--text); }
+  h3 a:hover { color: var(--accent); text-decoration: none; }
+  li p { margin: 0; color: var(--muted); max-width: 38rem; }
+  @media (max-width: 640px) {
+    li { grid-template-columns: 1fr; gap: 0.35rem; }
+    .meta { flex-direction: row; flex-wrap: wrap; gap: 0.75rem; align-items: baseline; }
+  }
+</style>

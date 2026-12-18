@@ -7,6 +7,7 @@ import AiSkills from '../../components/AiSkills.astro';
 import CodingSkills from '../../components/CodingSkills.astro';
 import Certificates from '../../components/Certificates.astro';
 import Awards from '../../components/Awards.astro';
+import Press from '../../components/Press.astro';
 import Timeline from '../../components/Timeline.astro';
 
 // Wichtig: klassische Funktionsform. Ein Arrow-Export (`export const getStaticPaths = () => …`)
@@ -58,6 +59,9 @@ const paragraphs: Record<Lang, string[]> = {
   </main>
   <section class="container ki" aria-labelledby="awards-title">
     <Awards lang={lang} />
+  </section>
+  <section class="container ki" id="presse" aria-labelledby="press-title">
+    <Press lang={lang} />
   </section>
   <section class="container ki" aria-labelledby="timeline-title">
     <Timeline lang={lang} />
