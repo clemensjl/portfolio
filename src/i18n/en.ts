@@ -129,7 +129,7 @@ const en: Record<keyof typeof de, string> = {
   'builds.title': 'PC Builds & Setups',
   'builds.lede': 'Parts selection, assembly, OS setup and troubleshooting – mostly on AM4 and preferably AM5. Three water-cooled builds, plus 10+ torn-down and rebuilt school PCs. For my own rig I upgrade as cost-effectively as possible from existing parts, including flipped deals such as an RTX 4070 SUPER.',
   'builds.geizhals': 'Geizhals list',
-  'builds.listsTitle': 'Geizhals wishlists',
+  'builds.listsTitle': 'More Geizhals wishlists',
   'builds.listsNote': 'Custom configurations tuned to each person’s needs and current market prices (including the RAM and storage shortage).',
   'timeline.kicker': 'Background',
   'timeline.title': 'So far',

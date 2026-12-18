@@ -126,7 +126,7 @@ export default {
   'builds.title': 'PC-Builds & Setups',
   'builds.lede': 'Konfiguration, Aufbau, Software-Setup und Fehlersuche – am liebsten auf AM4 und vor allem AM5. Drei Builds mit Wasserkühlung, dazu über zehn zerlegte und wieder aufgebaute Schul-PCs. Meinen eigenen PC upgrade ich möglichst günstig mit dem, was ich habe, inklusive geflippter Teile wie einer RTX 4070 SUPER.',
   'builds.geizhals': 'Geizhals-Liste',
-  'builds.listsTitle': 'Geizhals-Wunschlisten',
+  'builds.listsTitle': 'Weitere Geizhals-Wunschlisten',
   'builds.listsNote': 'Wunschkonfigurationen abgestimmt auf die jeweiligen Anforderungen und die aktuelle Preislage (inkl. RAM- und Speicherkrise).',
   'timeline.kicker': 'Werdegang',
   'timeline.title': 'Bisher',

@@ -18,11 +18,16 @@ export interface GeizhalsList {
 }
 
 export const geizhalsLists: GeizhalsList[] = [
-  { id: 'WL-5075700', url: 'https://geizhals.at/?cat=WL-5075700&hloc=at&nocookie=1' },
-  { id: 'WL-5115775', url: 'https://geizhals.at/?cat=WL-5115775&hloc=at&nocookie=1' },
-  { id: 'WL-4522060', url: 'https://geizhals.at/?cat=WL-4522060&hloc=at&nocookie=1' },
-  { id: 'WL-5119066', url: 'https://geizhals.at/?cat=WL-5119066&hloc=at&nocookie=1' },
-  { id: 'WL-5137171', url: 'https://geizhals.at/?cat=WL-5137171&hloc=at&nocookie=1' },
+  {
+    id: 'WL-5115775',
+    url: 'https://geizhals.at/?cat=WL-5115775&hloc=at&nocookie=1',
+    label: { de: 'Wunschkonfiguration (Reddit-User)', en: 'Custom build list (Reddit user)' },
+  },
+  {
+    id: 'WL-5137171',
+    url: 'https://geizhals.at/?cat=WL-5137171&hloc=at&nocookie=1',
+    label: { de: 'Wunschkonfiguration', en: 'Custom build list' },
+  },
 ];
 
 export const pcBuilds: PcBuild[] = [
@@ -39,6 +44,7 @@ export const pcBuilds: PcBuild[] = [
       de: 'Schwarzer PC in einem Lian-Li-Gehäuse mit Arctic-AIO-Wasserkühlung und roter Beleuchtung.',
       en: 'Black PC in a Lian Li case with Arctic AIO liquid cooling and red lighting.',
     },
+    geizhals: 'https://geizhals.at/?cat=WL-4522060&hloc=at&nocookie=1',
   },
   {
     id: 'leon',
@@ -67,6 +73,7 @@ export const pcBuilds: PcBuild[] = [
       de: 'Schwarzer Mesh-PC mit drei beleuchteten Frontlüftern, Arctic-Luftkühler und RGB-Arbeitsspeicher.',
       en: 'Black mesh PC with three lit front fans, Arctic air cooler and RGB memory.',
     },
+    geizhals: 'https://geizhals.at/?cat=WL-5075700&hloc=at&nocookie=1',
   },
   {
     id: 'clemens-alt',
@@ -81,5 +88,6 @@ export const pcBuilds: PcBuild[] = [
       de: 'Schwarzer Lian-Li-PC mit weißen Frontlüftern, Luftkühler und Radeon-Grafikkarte.',
       en: 'Black Lian Li PC with white front fans, air cooler and Radeon graphics card.',
     },
+    geizhals: 'https://geizhals.at/?cat=WL-5119066&hloc=at&nocookie=1',
   },
 ];
