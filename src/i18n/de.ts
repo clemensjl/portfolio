@@ -210,11 +210,11 @@ export const cockpit: Cockpit = {
       ],
     },
     {
-      agent: 'Gemini CLI',
+      agent: 'Antigravity',
       project: 'portfolio',
-      icon: 'gemini',
+      icon: 'antigravity',
       lines: [
-        ['c', 'gemini "Aufnahmen der Projekte verkleinern"'],
+        ['c', 'agy "Aufnahmen der Projekte verkleinern"'],
         ['o', 'Lese public/images/shots'],
         ['o', 'Wandle Aufnahmen in WebP um'],
         ['o', 'Bearbeite src/lib/shots.ts'],

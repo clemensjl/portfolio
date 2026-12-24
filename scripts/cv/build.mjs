@@ -85,7 +85,7 @@ function html(lang) {
   const awardRows = awards.map((a) => row(`${a.when[lang]}\n${a.result[lang].replace(/ €/g, '\u00A0€')}`, a.title[lang], a.detail[lang])).join('');
   const pressRows = press.map((p) => `<div class="cert"><span>${esc(p.when[lang])}</span><span><a href="${esc(p.url)}">${esc(p.title)}</a> <span class="outlet">(${esc(p.outlet)})</span></span></div>`).join('');
   const jobs = entries.jobs.map(({ e, text }) => row(e.when[lang], e.title[lang], (text ?? e.text)[lang])).join('');
-  const proj = flagships[lang].map((d) => row(short(d.live ?? d.repo ?? '') || 'Windows · v5.1.2', d.title, d.summary, `<p class="meta">${esc(d.role ?? '')}${d.role ? ' · ' : ''}${esc(d.stack.join(', '))}</p>`)).join('');
+  const proj = flagships[lang].map((d) => row(short(d.live ?? d.repo ?? '') || `Windows · v${d.facts[0].value}`, d.title, d.summary, `<p class="meta">${esc(d.role ?? '')}${d.role ? ' · ' : ''}${esc(d.stack.join(', '))}</p>`)).join('');
   const done = certificates.filter((x) => x.status === 'done');
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(c.title)}</title><style>
 ${fonts}

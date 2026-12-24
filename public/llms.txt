@@ -11,7 +11,7 @@ Die Seite gibt es auf Deutsch und Englisch. The site is available in German and 
 
 ## Hauptprojekte / Main projects
 
-- [Agent Deck](https://jele.at/de/projects/agent-deck/): Windows-Cockpit für Coding-Agenten (v5.1.2, Co-Creator im Agent-Labs-Team).
+- [Agent Deck](https://jele.at/de/projects/agent-deck/): Windows-Cockpit für Coding-Agenten (v5.3.1, Co-Creator im Agent-Labs-Team).
 - [agentfenster](https://jele.at/de/projects/agentfenster/): Klick-Agenten auf einem unsichtbaren zweiten Windows-Desktop (Mitentwicklung im Zweierteam). https://agentfenster.com
 - [MX Royale](https://jele.at/de/projects/mx-royale/): Kostenloses 3D-Motocross im Browser (Teamprojekt mit Philipp und Raphael). https://mxroyale.com
 - [Soul Codes App](https://jele.at/de/projects/soul-codes/): Bezahltes Kundenprojekt / Engineering-Case-Study (Node.js/SQLite/Docker, Magic-Link-Auth, Digistore24-Webhooks, Double-Opt-in, 5-Sprachen-i18n, KI-Kostenlimit).

@@ -29,4 +29,4 @@ Technisch ist Lifemate ein Monorepo mit zwei Frontends (eine Web-App für Deskto
 
 Lifemate ist mein eigenes Projekt bei Racep Labs, von der Architektur bis zum Deployment.
 
-Das Backend läuft derzeit nicht, weil die Cloud-Kosten für ein Projekt ohne echte Nutzer zu hoch waren. Lifemate gewann beim Technicus Award den 1. Platz (1. Klasse Oberstufe, alleine) und den 2. Platz (2. Klasse Oberstufe, mit Paul, 400 € Preisgeld) – und war danach die wichtigste Gründer-Lektion: Wettbewerbserfolg ersetzt keine echte Nutzung, deshalb wurde das Backend bewusst abgeschaltet.
+Das Backend läuft derzeit nicht, weil die Cloud-Kosten für ein Projekt ohne echte Nutzer zu hoch waren. Lifemate gewann beim Technicus Award den 1. Platz (1. Klasse Oberstufe, alleine) und den 2. Platz (2. Klasse Oberstufe, mit Paul, 400 € Preisgeld). Danach war es meine wichtigste Gründer-Lektion: Wettbewerbserfolg ersetzt keine echte Nutzung, deshalb wurde das Backend bewusst abgeschaltet.

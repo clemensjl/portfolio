@@ -18,4 +18,4 @@ Gespeichertes lässt sich nicht nur durchsuchen, sondern befragen: Der Chat bean
 
 Für das Modell hinter der Suche ist man nicht festgelegt: Gemini, OpenAI, Claude, Groq und OpenRouter funktionieren, und wer gar nichts nach außen geben will, hängt ein lokales Ollama-Modell an. Gesammelt wird über eine Chrome-Erweiterung oder eine Windows-App mit globalem Hotkey; der gesamte Bestand lässt sich mit einem Klick als JSON oder Markdown exportieren.
 
-Deployment per Ein-Klick auf Vercel mit Turso als Datenbank, alternativ lokal über Docker Compose.
+Deployment per Ein-Klick auf Vercel mit Turso als Datenbank, alternativ lokal über Docker Compose. Das Repository ist inzwischen archiviert: Der Code bleibt offen und nutzbar, neue Funktionen kommen derzeit nicht dazu.

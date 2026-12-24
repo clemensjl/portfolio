@@ -1,6 +1,6 @@
 ---
 title: Claude Skills
-summary: "19 Agent Skills für Claude Code, Cursor und Codex: Rechtstexte je Rechtsordnung, Compliance in der Umsetzung und Prüfungen für UX und Design."
+summary: "20 Agent Skills für Claude Code, Cursor und Codex: Rechtstexte je Rechtsordnung, Compliance in der Umsetzung und Prüfungen für UX und Design."
 stack: ["Agent Skills", "Markdown"]
 repo: https://github.com/clemensjl/claude-skills
 image: /images/projects/claude-skills.png
@@ -13,7 +13,7 @@ Agent Skills geben einem Coding-Agenten Fachwissen und feste Regeln mit, die er 
 
 Neun `legal-*`-Skills schreiben Impressum, Datenschutzerklärung und AGB für Österreich, Deutschland, die Schweiz, Frankreich, Italien, Großbritannien, die USA, Australien und die EU-Ebene, mit den Paragrafen, die dort tatsächlich gelten. Vier weitere übernehmen die technische Umsetzung (Cookie-Consent, Vendor-Prüfung, Löschfristen, AI Act), drei kümmern sich um E-Rechnung, österreichisches Steuerrecht und korrekte Lokalisierung von Namen, Adressen und Zahlen.
 
-Drei Skills drehen sich um Produktqualität: ein Regelwerk für Bedienbarkeit, Formulare, Barrierefreiheit, Checkout und Kündigung mit Verbotsliste für Dark Patterns, ein Audit auf fehlende UX-Details vor dem Release und ein Skill, der KI-generierte Oberflächen entslopt.
+Drei Skills drehen sich um Produktqualität: ein Regelwerk für Bedienbarkeit, Formulare, Barrierefreiheit, Checkout und Kündigung mit Verbotsliste für Dark Patterns, ein Audit auf fehlende UX-Details vor dem Release und ein Skill, der KI-generierte Oberflächen entslopt. Der neueste heißt `ki-sichtbarkeit` und untersucht, warum ChatGPT eine Website zitiert oder verwirft.
 
 Die rechtlichen Inhalte sind gegen Primärquellen geprüft, nicht aus dem Modellgedächtnis geschrieben. Wo eine Angabe nicht belegt werden konnte, setzt der Skill einen sichtbaren Marker, statt zu raten; jeder erzeugte Text trägt den Hinweis, dass er keine Rechtsberatung ersetzt.
 

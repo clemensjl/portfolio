@@ -70,4 +70,16 @@ export const timeline: { when: Record<Lang, string>; title: Record<Lang, string>
     text: { de: 'Ein Kalorien-Tracker, der österreichische Lebensmittel kennt.', en: 'A calorie tracker that knows Austrian food.' },
     href: 'projects/perfect-tracking/',
   },
+  {
+    when: { de: 'November 2026', en: 'November 2026' },
+    title: { de: 'MX Royale geht online', en: 'MX Royale goes live' },
+    text: { de: 'Das Motocross-Spiel mit Philipp und Raphael startet in die offene Beta, auf mxroyale.com und auf CrazyGames.', en: 'The motocross game I build with Philipp and Raphael enters open beta on mxroyale.com and CrazyGames.' },
+    href: 'projects/mx-royale/',
+  },
+  {
+    when: { de: 'Dezember 2026', en: 'December 2026' },
+    title: { de: 'Agent Deck 5 und HörPuls', en: 'Agent Deck 5 and HörPuls' },
+    text: { de: 'Agent Deck bekommt ein neues Design und einen eigenen Browser für jede Claude-Session. HörPuls, ein Armband für gehörlose Menschen, ist für den Technicus Award 2027 angemeldet.', en: 'Agent Deck gets a new design and a browser of its own for every Claude session. HörPuls, a wristband for deaf people, is registered for the Technicus Award 2027.' },
+    href: 'projects/hoerpuls/',
+  },
 ];

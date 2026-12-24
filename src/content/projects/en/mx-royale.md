@@ -27,8 +27,8 @@ story:
 
 MX Royale is a motocross game that runs entirely in the browser. It is meant to feel like a real bike: turn in too early and you take off sideways, pop off the lip and you fly higher, hold a big whip all the way to the landing and you end up in the dirt.
 
-Underneath is custom bike physics running at 240 steps per second, rendered with Three.js. On top of that come 17 tracks, time trials with a ghost rider, races against AI riders, a daily challenge, accounts with a leaderboard, online races through our own server, where everyone joins one shared lobby and empty spots are filled with bots, and clips to share, all in five languages.
+Underneath is custom bike physics running at 240 steps per second, rendered with Three.js. On top of that come 15 race tracks and 2 freeride maps, time trials with a ghost rider, races against AI riders, a daily challenge, accounts with a leaderboard, a friends list with chat and clips to share, all in five languages. In public online races, players from mxroyale.com and CrazyGames meet in one shared lobby, and bots fill the empty spots.
 
 The game is a team effort. Philipp builds most of the physics, tracks and online play, and Raphael takes care of the menus and the game's presence on CrazyGames. My part: the bike models (I prepared the KTM 450 EXC in Blender and brought it into the game, along with the Stark Varg), the garage and the starting gate menu, crashes where the rider is thrown off, dirt effects, smoother opponents in online races, the leaderboard in the menu and the new crown logo.
 
-MX Royale is playable on mxroyale.com, and since late November on CrazyGames as well.
+MX Royale has been in open beta since 26 November 2026, free on mxroyale.com and on CrazyGames.

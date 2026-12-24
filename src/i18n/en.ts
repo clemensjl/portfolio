@@ -204,11 +204,11 @@ export const cockpit: Cockpit = {
       ],
     },
     {
-      agent: 'Gemini CLI',
+      agent: 'Antigravity',
       project: 'portfolio',
-      icon: 'gemini',
+      icon: 'antigravity',
       lines: [
-        ['c', 'gemini "Shrink the project screenshots"'],
+        ['c', 'agy "Shrink the project screenshots"'],
         ['o', 'Reading public/images/shots'],
         ['o', 'Converting screenshots to WebP'],
         ['o', 'Editing src/lib/shots.ts'],

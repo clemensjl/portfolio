@@ -29,4 +29,4 @@ Under the hood, Lifemate is a monorepo with two frontends on one shared codebase
 
 Lifemate is my own project at Racep Labs, from architecture to deployment.
 
-The backend is switched off because cloud costs were too high for a project without real users. Lifemate won 1st place (grade 9, solo) and 2nd place (grade 10, with Paul, €400 prize) at the Technicus Award – and became my clearest founder lesson: an award win is not product-market fit, so we shut the backend down deliberately.
+The backend is switched off because cloud costs were too high for a project without real users. Lifemate won 1st place (grade 9, solo) and 2nd place (grade 10, with Paul, €400 prize) at the Technicus Award. It also became my clearest founder lesson: an award win is not product-market fit, so we shut the backend down deliberately.

@@ -28,10 +28,6 @@ npm run previews   # Projekt- und OG-Bilder aus den Vorschauen (braucht Dev-Serv
 
 Deploy: Vercel, Projekt `portfolio` mit den Domains `jele.at`, `www.jele.at` und `portfolio.jele.at`.
 
-## Offen
-
-- **Rollenangabe bei OpenPass** (`role: Eigenentwicklung`) ist ungeprüft gesetzt — das lokale Repo hat noch keinen Commit, also gibt es keine Autorenschaft zum Belegen. Bestätigen oder korrigieren.
-
 ## License
 
 Der Code steht unter der [MIT License](LICENSE). Texte, Bilder, Logos und Projektdarstellungen unter `src/content` und `public` fallen nicht darunter, alle Rechte bleiben bei Clemens Jele.
