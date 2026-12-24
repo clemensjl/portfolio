@@ -2,7 +2,7 @@
 // Clemens muss liefern, dann hier eintragen und Footer-Link freischalten.
 
 // Wohnort, von Clemens am 04.12. freigegeben (nur Ort, keine Strasse). § 5 Abs 1 Z 2 ECG verlangt eigentlich die geografische Anschrift: offene Rechtsfrage.
-export const WOHNORT = 'Grafenstein';
+export const WOHNORT: string = 'Grafenstein';
 
 // Gesetzliche Vertretung (Eltern), falls genannt werden soll, z. B. "Vor- und Nachname der Obsorgeberechtigten". Leer = keine Zeile.
 export const VERTRETUNG = '';
